@@ -1,0 +1,57 @@
+{
+ "id": "R19",
+ "task": "Generate string prefixes",
+ "task_id": "HumanEval/14",
+ "pair": [
+  "S",
+  "V"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return a list of all prefixes, with the shortest to longest order unspecified in the input string.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Syntactic",
+    "span": "all prefixes, with the shortest to longest order unspecified",
+    "explanation": "The order could be an attached modifier or a separate missing detail.",
+    "intended_reading": "Return prefixes from shortest to longest.",
+    "alternative_reading": "Return prefixes in their structural nesting order.",
+    "alternative_implementation": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    return [string[:i] for i in range(len(string), 0, -1)]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 892,
+     "n_tests": 906,
+     "first_witness": [
+      "asdfgh"
+     ]
+    }
+   },
+   {
+    "type": "Vagueness",
+    "span": "order unspecified",
+    "explanation": "The direction and empty-input behavior are omitted.",
+    "intended_reading": "Shortest to longest and an empty list for empty input.",
+    "alternative_reading": "Longest to shortest and [\"\"] for empty input.",
+    "alternative_implementation": "from typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    if not string:\n        return ['']\n    return [string[:i] for i in range(len(string), 0, -1)]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 894,
+     "n_tests": 906,
+     "first_witness": [
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

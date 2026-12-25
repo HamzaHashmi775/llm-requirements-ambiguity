@@ -1,0 +1,57 @@
+{
+ "id": "R15",
+ "task": "Construct a palindrome",
+ "task_id": "HumanEval/10",
+ "pair": [
+  "S",
+  "V"
+ ],
+ "original_prompt": "\n\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \n    \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"\n",
+ "ambiguous_prompt": "def is_palindrome(string: str) -> bool:\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string and describe which string part \"\n    \"comes before its palindromic suffix.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Syntactic",
+    "span": "begins with a supplied string",
+    "explanation": "This could attach to the result or to the search process.",
+    "intended_reading": "The result must begin with the complete supplied string.",
+    "alternative_reading": "The result starts from the supplied string and may add a prefix.",
+    "alternative_implementation": "def is_palindrome(string: str) -> bool:\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    candidate = string[::-1] + string\n    return candidate\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 783,
+     "n_tests": 785,
+     "first_witness": [
+      "x"
+     ]
+    }
+   },
+   {
+    "type": "Vagueness",
+    "span": "shortest palindrome",
+    "explanation": "It does not specify how ties or an empty supplied string are handled.",
+    "intended_reading": "Among palindromes beginning with the string, minimize length.",
+    "alternative_reading": "Among candidate palindromes, prefer the first one in the list.",
+    "alternative_implementation": "def is_palindrome(string: str) -> bool:\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    if not string:\n        return 'a'\n    candidates = [string + string[i::-1] for i in range(len(string))]\n    palindromes = [x for x in candidates if is_palindrome(x)]\n    return palindromes[0] if palindromes else string[::-1] + string\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 53,
+     "n_tests": 785,
+     "first_witness": [
+      ""
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

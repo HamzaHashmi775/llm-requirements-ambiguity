@@ -1,0 +1,57 @@
+{
+ "id": "R12",
+ "task": "Parse nested parentheses",
+ "task_id": "HumanEval/6",
+ "pair": [
+  "L",
+  "M"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input is a string represented as multiple key groups of nested parentheses separated by spaces.\n    For each group, output a nesting level of parentheses. E.g. (()()) has maximum two levels.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Lexical",
+    "span": "key groups",
+    "explanation": "Key may mean deepest, first, or most important.",
+    "intended_reading": "The key level is the maximum nesting depth.",
+    "alternative_reading": "The key level is the first nesting depth reached.",
+    "alternative_implementation": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    def first_depth(s):\n        depth = 0\n        for ch in s:\n            depth += 1 if ch == '(' else -1\n            if depth > 0:\n                return depth\n        return 0\n    return [first_depth(s) for s in paren_string.split()]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 63,
+     "n_tests": 69,
+     "first_witness": [
+      "(()()) ((())) () ((())()())"
+     ]
+    }
+   },
+   {
+    "type": "Semantic",
+    "span": "For each group",
+    "explanation": "For each group could mean one result per group or the depth of each nested level.",
+    "intended_reading": "Return one maximum depth per group.",
+    "alternative_reading": "Return the depth values for all nested levels in the string.",
+    "alternative_implementation": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    depth = 0\n    for ch in paren_string:\n        if ch == '(':\n            depth += 1\n            result.append(depth)\n        elif ch == ')':\n            depth -= 1\n    return result\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 67,
+     "n_tests": 69,
+     "first_witness": [
+      "(()()) ((())) () ((())()())"
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

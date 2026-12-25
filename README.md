@@ -7,8 +7,11 @@ ambiguity types combined in one requirement**.
 
 ## Method
 
-Two subsets were built: 6 HumanEval tasks (R1–R6) and 12 BigCodeBench tasks (B1–B12), covering
+Two subsets were built: 19 HumanEval tasks (R1–R19) and 12 BigCodeBench tasks (B1–B12), covering
 every possible pair of the four ambiguity types (Lexical, Syntactic, Semantic, Vagueness).
+
+The 19-task HumanEval expansion has original records and verified combined alternatives.
+Model generation/evaluation/recognition results require Claude Code authentication.
 
 For each task:
 - an Opus **injection agent** rewrote the clear requirement;
@@ -22,7 +25,8 @@ R4, B3, B9). Witness tests were added where the original tests could not detect 
 (B2, B6, B7).
 
 Claude Opus 5.5 and Sonnet 5.5 then generated 5 solutions each for the original and the
-combined version of every task: 360 generations in all. Every call went through Claude Code
+combined version of every task: 620 generations for the 19-task HumanEval plus 12-task
+BigCodeBench setup (380 HumanEval and 240 BigCodeBench). Every call went through Claude Code
 (`claude -p`) on a Claude Pro subscription and is cached in `results/cache/` for
 reproducibility.
 

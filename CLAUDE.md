@@ -413,6 +413,7 @@ Run order: `download_data.py` → `prepare_tasks.py` → `rewrite.py` (+ human r
   BCB 48/48 agree with the judge (100% agreement; paper reported 96% on 50 samples).
   Recognition (12 tasks): Opus P 0.67 / R 0.83, Sonnet P 0.61 / R 0.92. B1–B6 review grades
   restored into the new review CSV; B7–B12 rows (24) still to review.
+
 - 2026-11-20: **Result tables as images** (`python src/make_tables.py` → `results/figures/`):
   Table 4 Pass@K (Orig. + Δ Comb., all and valid tasks), Table 5 conflict rate, Table 6
   recognition (Pre/Rec/Una/Det/Loc/Tac), extensions Table 7 localization per type and Table 8

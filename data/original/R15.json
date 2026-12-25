@@ -1,0 +1,4745 @@
+{
+ "id": "R15",
+ "task": "Construct a palindrome",
+ "task_id": "HumanEval/10",
+ "pair": [
+  "S",
+  "V"
+ ],
+ "kind": "io",
+ "entry_point": "make_palindrome",
+ "original_prompt": "\n\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \n    \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"\n",
+ "reference_solution": "\n\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n\n    if is_palindrome(string):\n        return string\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            return string + string[i-1::-1]\n\n",
+ "single_type_exemplars": {
+  "Lexical": {
+   "prompt": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \n    \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that contains a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"",
+   "explanation": "\"contains\": Could mean the supplied string must be a prefix of the resulting palindrome, or it could mean the supplied string can be a substring anywhere within the resulting palindrome. Ambiguous here, as the broader interpretation (substring anywhere) conflicts with the specific algorithm described, which only finds palindromes *beginning with* the supplied string."
+  },
+  "Syntactic": {
+   "prompt": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \n    \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"",
+   "explanation": "Ambiguous sentence structure in docstring: it is unclear whether \"that comes before the palindromic suffix\" modifies only the immediately preceding phrase (\"string prefix\") or the entire preceding instruction (\"Append to the end of the string reverse of a string prefix\")."
+  },
+  "Semantic": {
+   "prompt": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test whether the supplied string is a palindrome \n    \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Return the shortest palindrome that can be made starting with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"",
+   "explanation": "The ambiguous phrase \"starting with a supplied string\" can be interpreted as (A) the palindrome must begin with the supplied string as its initial sequence, or (B) the palindrome can be formed using the supplied string as a base, but the supplied string does not necessarily need to be the starting sequence, leading to different interpretations of the function's behavior."
+  },
+  "Vagueness": {
+   "prompt": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string could be a palindrome \n    \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\"Find the shortest possible palindrome related to the supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"",
+   "explanation": "Ambiguous Phrase:\n\"Find the shortest possible palindrome related to the supplied string.\"\n\nAmbiguous Explanation:\nThe phrase \"related to the supplied string\" introduces ambiguity as it does not specify how the resulting palindrome should relate to the input string. It could be interpreted as either using all characters from the input string or only a subset of them, leading to different implementation outcomes."
+  }
+ },
+ "atol": 0,
+ "n_base": 5,
+ "tests": [
+  {
+   "input": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "input": [
+    "x"
+   ],
+   "expected": "x"
+  },
+  {
+   "input": [
+    "xyz"
+   ],
+   "expected": "xyzyx"
+  },
+  {
+   "input": [
+    "xyx"
+   ],
+   "expected": "xyx"
+  },
+  {
+   "input": [
+    "jerry"
+   ],
+   "expected": "jerryrrej"
+  },
+  {
+   "input": [
+    "race"
+   ],
+   "expected": "racecar"
+  },
+  {
+   "input": [
+    "level"
+   ],
+   "expected": "level"
+  },
+  {
+   "input": [
+    "tenet"
+   ],
+   "expected": "tenet"
+  },
+  {
+   "input": [
+    "noon"
+   ],
+   "expected": "noon"
+  },
+  {
+   "input": [
+    "redder"
+   ],
+   "expected": "redder"
+  },
+  {
+   "input": [
+    "refer"
+   ],
+   "expected": "refer"
+  },
+  {
+   "input": [
+    "dewed"
+   ],
+   "expected": "dewed"
+  },
+  {
+   "input": [
+    "madam"
+   ],
+   "expected": "madam"
+  },
+  {
+   "input": [
+    "malayalam"
+   ],
+   "expected": "malayalam"
+  },
+  {
+   "input": [
+    "radar"
+   ],
+   "expected": "radar"
+  },
+  {
+   "input": [
+    "r"
+   ],
+   "expected": "r"
+  },
+  {
+   "input": [
+    "rrefrerace"
+   ],
+   "expected": "rrefreracecarerferr"
+  },
+  {
+   "input": [
+    "erace"
+   ],
+   "expected": "eracecare"
+  },
+  {
+   "input": [
+    "raracece"
+   ],
+   "expected": "raracececarar"
+  },
+  {
+   "input": [
+    "rrrefrear"
+   ],
+   "expected": "rrrefrearaerferrr"
+  },
+  {
+   "input": [
+    "raceredder"
+   ],
+   "expected": "raceredderecar"
+  },
+  {
+   "input": [
+    "araracecae"
+   ],
+   "expected": "araracecaeacecarara"
+  },
+  {
+   "input": [
+    "rradar"
+   ],
+   "expected": "rradarr"
+  },
+  {
+   "input": [
+    "racrrefreraceereddrce"
+   ],
+   "expected": "racrrefreraceereddrcecrddereecarerferrcar"
+  },
+  {
+   "input": [
+    "levevl"
+   ],
+   "expected": "levevlvevel"
+  },
+  {
+   "input": [
+    "lracrrefreraceereddrceevel"
+   ],
+   "expected": "lracrrefreraceereddrceeveleveecrddereecarerferrcarl"
+  },
+  {
+   "input": [
+    "rrefreracrefere"
+   ],
+   "expected": "rrefreracreferefercarerferr"
+  },
+  {
+   "input": [
+    "rardar"
+   ],
+   "expected": "rardaradrar"
+  },
+  {
+   "input": [
+    "levevltenet"
+   ],
+   "expected": "levevltenetlvevel"
+  },
+  {
+   "input": [
+    "racrrefreraceeredrdrce"
+   ],
+   "expected": "racrrefreraceeredrdrcecrdrdereecarerferrcar"
+  },
+  {
+   "input": [
+    "racrrefracrrefreraceereddrceaceereddrce"
+   ],
+   "expected": "racrrefracrrefreraceereddrceaceereddrcecrddereecaecrddereecarerferrcarferrcar"
+  },
+  {
+   "input": [
+    "ararracrrefreraceeredrdrceacecae"
+   ],
+   "expected": "ararracrrefreraceeredrdrceacecaecrdrdereecarerferrcarrara"
+  },
+  {
+   "input": [
+    "noradarolevevln"
+   ],
+   "expected": "noradarolevevlnlveveloradaron"
+  },
+  {
+   "input": [
+    "rrefreralevevlce"
+   ],
+   "expected": "rrefreralevevlceclvevelarerferr"
+  },
+  {
+   "input": [
+    "racrrefreraceereddrcerrefrerace"
+   ],
+   "expected": "racrrefreraceereddrcerrefreracecarerferrecrddereecarerferrcar"
+  },
+  {
+   "input": [
+    "onoon"
+   ],
+   "expected": "onoono"
+  },
+  {
+   "input": [
+    "rrefreraracecee"
+   ],
+   "expected": "rrefreraraceceececararerferr"
+  },
+  {
+   "input": [
+    "tene"
+   ],
+   "expected": "tenet"
+  },
+  {
+   "input": [
+    "racrrefddrce"
+   ],
+   "expected": "racrrefddrcecrddferrcar"
+  },
+  {
+   "input": [
+    "dedwed"
+   ],
+   "expected": "dedwedewded"
+  },
+  {
+   "input": [
+    "erradarrace"
+   ],
+   "expected": "erradarracecarradarre"
+  },
+  {
+   "input": [
+    "acece"
+   ],
+   "expected": "acececa"
+  },
+  {
+   "input": [
+    "leevel"
+   ],
+   "expected": "leeveleveel"
+  },
+  {
+   "input": [
+    "racrrefrracrrefracrrefreraceereddrceaceereddrceacrrefreraceereddrceaceereddrce"
+   ],
+   "expected": "racrrefrracrrefracrrefreraceereddrceaceereddrceacrrefreraceereddrceaceereddrcecrddereecaecrddereecarerferrcaecrddereecaecrddereecarerferrcarferrcarrferrcar"
+  },
+  {
+   "input": [
+    "rr"
+   ],
+   "expected": "rr"
+  },
+  {
+   "input": [
+    "rrefreracrdewede"
+   ],
+   "expected": "rrefreracrdewedewedrcarerferr"
+  },
+  {
+   "input": [
+    "rrrarteneacecee"
+   ],
+   "expected": "rrrarteneaceceececaenetrarrr"
+  },
+  {
+   "input": [
+    "malaylalam"
+   ],
+   "expected": "malaylalamalalyalam"
+  },
+  {
+   "input": [
+    "rarcrrefreraceereddrcerrefrerace"
+   ],
+   "expected": "rarcrrefreraceereddrcerrefreracecarerferrecrddereecarerferrcrar"
+  },
+  {
+   "input": [
+    "rrraertracrrefracrrefreraceereddrceaceereddrceeneacededwedcee"
+   ],
+   "expected": "rrraertracrrefracrrefreraceereddrceaceereddrceeneacededwedceecdewdedecaeneecrddereecaecrddereecarerferrcarferrcartrearrr"
+  },
+  {
+   "input": [
+    "erradarracerradarracee"
+   ],
+   "expected": "erradarracerradarraceecarradarrecarradarre"
+  },
+  {
+   "input": [
+    "lveevel"
+   ],
+   "expected": "lveeveleveevl"
+  },
+  {
+   "input": [
+    "rrefreracreerradarracefere"
+   ],
+   "expected": "rrefreracreerradarraceferefecarradarreercarerferr"
+  },
+  {
+   "input": [
+    "lracrrefreraceereddrceeveltenet"
+   ],
+   "expected": "lracrrefreraceereddrceeveltenetleveecrddereecarerferrcarl"
+  },
+  {
+   "input": [
+    "rrraertracrrefraclracrrefreraceereddrceeveltenetrrefreraceereddrceaceereddrceeneacededwedcee"
+   ],
+   "expected": "rrraertracrrefraclracrrefreraceereddrceeveltenetrrefreraceereddrceaceereddrceeneacededwedceecdewdedecaeneecrddereecaecrddereecarerferrtenetleveecrddereecarerferrcarlcarferrcartrearrr"
+  },
+  {
+   "input": [
+    "rardaar"
+   ],
+   "expected": "rardaaraadrar"
+  },
+  {
+   "input": [
+    "erradarracerrlracrrefreraceereddrceeveladarracee"
+   ],
+   "expected": "erradarracerrlracrrefreraceereddrceeveladarraceecarradaleveecrddereecarerferrcarlrrecarradarre"
+  },
+  {
+   "input": [
+    "levevllevevl"
+   ],
+   "expected": "levevllevevlvevellvevel"
+  },
+  {
+   "input": [
+    "rrerradarracerradarraceeefreracrefere"
+   ],
+   "expected": "rrerradarracerradarraceeefreracreferefercarerfeeecarradarrecarradarrerr"
+  },
+  {
+   "input": [
+    "maadam"
+   ],
+   "expected": "maadamadaam"
+  },
+  {
+   "input": [
+    "ded"
+   ],
+   "expected": "ded"
+  },
+  {
+   "input": [
+    "CIB"
+   ],
+   "expected": "CIBIC"
+  },
+  {
+   "input": [
+    "rarcrrefreraceereddrcerrrefrefrace"
+   ],
+   "expected": "rarcrrefreraceereddrcerrrefrefracecarferferrrecrddereecarerferrcrar"
+  },
+  {
+   "input": [
+    "lvevl"
+   ],
+   "expected": "lvevl"
+  },
+  {
+   "input": [
+    "re"
+   ],
+   "expected": "rer"
+  },
+  {
+   "input": [
+    "lracrrefreraceedewedreddrceevel"
+   ],
+   "expected": "lracrrefreraceedewedreddrceeveleveecrdderdewedeecarerferrcarl"
+  },
+  {
+   "input": [
+    "rrraertracrrefraclracrrefreraceereddrceeveltenetrrefreraceereddrceaceerceddrceeneacededwedcee"
+   ],
+   "expected": "rrraertracrrefraclracrrefreraceereddrceeveltenetrrefreraceereddrceaceerceddrceeneacededwedceecdewdedecaeneecrddecreecaecrddereecarerferrtenetleveecrddereecarerferrcarlcarferrcartrearrr"
+  },
+  {
+   "input": [
+    "racrraefracrrefreraceereddrcerrraertracrrefracrrefreraceereddrceaceereddrceeneacededwedceeaceereddrce"
+   ],
+   "expected": "racrraefracrrefreraceereddrcerrraertracrrefracrrefreraceereddrceaceereddrceeneacededwedceeaceereddrcecrddereecaeecdewdedecaeneecrddereecaecrddereecarerferrcarferrcartrearrrecrddereecarerferrcarfearrcar"
+  },
+  {
+   "input": [
+    "rdewedr"
+   ],
+   "expected": "rdewedr"
+  },
+  {
+   "input": [
+    "rrraertracrrefraclracrrefreracceereddrceeveltenetrrefreraceereddrceaceerceddrceeneacededwedcee"
+   ],
+   "expected": "rrraertracrrefraclracrrefreracceereddrceeveltenetrrefreraceereddrceaceerceddrceeneacededwedceecdewdedecaeneecrddecreecaecrddereecarerferrtenetleveecrddereeccarerferrcarlcarferrcartrearrr"
+  },
+  {
+   "input": [
+    "mraceredderadam"
+   ],
+   "expected": "mraceredderadamadaredderecarm"
+  },
+  {
+   "input": [
+    "onnoon"
+   ],
+   "expected": "onnoonno"
+  },
+  {
+   "input": [
+    "lenet"
+   ],
+   "expected": "lenetenel"
+  },
+  {
+   "input": [
+    "lrrraertracrrefracrrefreraceereddrceaceereddrceeneacededwedceeveevel"
+   ],
+   "expected": "lrrraertracrrefracrrefreraceereddrceaceereddrceeneacededwedceeveeveleveeveecdewdedecaeneecrddereecaecrddereecarerferrcarferrcartrearrrl"
+  },
+  {
+   "input": [
+    "racrraefracrrefreraceereddrcerrraertracrrefracerrefreraceereddrceaceereddrceeneacededwedceeaceereddrce"
+   ],
+   "expected": "racrraefracrrefreraceereddrcerrraertracrrefracerrefreraceereddrceaceereddrceeneacededwedceeaceereddrcecrddereecaeecdewdedecaeneecrddereecaecrddereecarerferrecarferrcartrearrrecrddereecarerferrcarfearrcar"
+  },
+  {
+   "input": [
+    "malalam"
+   ],
+   "expected": "malalam"
+  },
+  {
+   "input": [
+    "erac"
+   ],
+   "expected": "eracare"
+  },
+  {
+   "input": [
+    "malaararacecaelam"
+   ],
+   "expected": "malaararacecaelamaleacecararaalam"
+  },
+  {
+   "input": [
+    "levelevellonoon"
+   ],
+   "expected": "levelevellonoonollevelevel"
+  },
+  {
+   "input": [
+    "acracrrefreraceeredrdrcee"
+   ],
+   "expected": "acracrrefreraceeredrdrceecrdrdereecarerferrcarca"
+  },
+  {
+   "input": [
+    "errradarracerradarracee"
+   ],
+   "expected": "errradarracerradarraceecarradarrecarradarrre"
+  },
+  {
+   "input": [
+    "rarcrrefreraceereddrccerrrefrefrace"
+   ],
+   "expected": "rarcrrefreraceereddrccerrrefrefracecarferferrreccrddereecarerferrcrar"
+  },
+  {
+   "input": [
+    "malatenetlam"
+   ],
+   "expected": "malatenetlamaltenetalam"
+  },
+  {
+   "input": [
+    "levelevellonoonracrrefddrce"
+   ],
+   "expected": "levelevellonoonracrrefddrcecrddferrcarnoonollevelevel"
+  },
+  {
+   "input": [
+    "malatenetlamrardaar"
+   ],
+   "expected": "malatenetlamrardaaraadrarmaltenetalam"
+  },
+  {
+   "input": [
+    "rrefreralevevlmalalamce"
+   ],
+   "expected": "rrefreralevevlmalalamcecmalalamlvevelarerferr"
+  },
+  {
+   "input": [
+    "malalllam"
+   ],
+   "expected": "malalllamalllalam"
+  },
+  {
+   "input": [
+    "rraddar"
+   ],
+   "expected": "rraddarr"
+  },
+  {
+   "input": [
+    "acracrrerardaarcee"
+   ],
+   "expected": "acracrrerardaarceecraadrarerrcarca"
+  },
+  {
+   "input": [
+    "lracrrefrereddrceeveltenet"
+   ],
+   "expected": "lracrrefrereddrceeveltenetleveecrddererferrcarl"
+  },
+  {
+   "input": [
+    "CCIB"
+   ],
+   "expected": "CCIBICC"
+  },
+  {
+   "input": [
+    "racelevevlredder"
+   ],
+   "expected": "racelevevlredderlvevelecar"
+  },
+  {
+   "input": [
+    "redderradar"
+   ],
+   "expected": "redderradarredder"
+  },
+  {
+   "input": [
+    "mracereddreradam"
+   ],
+   "expected": "mracereddreradamadarerdderecarm"
+  },
+  {
+   "input": [
+    "rarcrrefreraceereddrrrefreralevevlmalalamcecerrefrerace"
+   ],
+   "expected": "rarcrrefreraceereddrrrefreralevevlmalalamcecerrefreracecarerferrececmalalamlvevelarerferrrddereecarerferrcrar"
+  },
+  {
+   "input": [
+    "rarcrrefreraceereddrcerlevelevellonoonracrrefddrcerrefrefrace"
+   ],
+   "expected": "rarcrrefreraceereddrcerlevelevellonoonracrrefddrcerrefrefracecarferferrecrddferrcarnoonollevelevelrecrddereecarerferrcrar"
+  },
+  {
+   "input": [
+    "errrefrerar"
+   ],
+   "expected": "errrefrerarerferrre"
+  },
+  {
+   "input": [
+    "malarrefreracraeerradarraceferelam"
+   ],
+   "expected": "malarrefreracraeerradarraceferelamalerefecarradarreearcarerferralam"
+  },
+  {
+   "input": [
+    "rlevevltenetrefreracrdewede"
+   ],
+   "expected": "rlevevltenetrefreracrdewedewedrcarerfertenetlvevelr"
+  },
+  {
+   "input": [
+    "rrraertracrrefraclracrrefreraceereddrceeveltenetrrefreraceereddrceaceereddrceeneaceredderdedwedcee"
+   ],
+   "expected": "rrraertracrrefraclracrrefreraceereddrceeveltenetrrefreraceereddrceaceereddrceeneaceredderdedwedceecdewdedredderecaeneecrddereecaecrddereecarerferrtenetleveecrddereecarerferrcarlcarferrcartrearrr"
+  },
+  {
+   "input": [
+    "rrraertracrrefraclracrrefreraceereddrceeveltenetrrerfreraceereddrceaceereddrceeneacededwedcee"
+   ],
+   "expected": "rrraertracrrefraclracrrefreraceereddrceeveltenetrrerfreraceereddrceaceereddrceeneacededwedceecdewdedecaeneecrddereecaecrddereecarerfrerrtenetleveecrddereecarerferrcarlcarferrcartrearrr"
+  },
+  {
+   "input": [
+    ""
+   ],
+   "expected": ""
+  },
+  {
+   "input": [
+    "rmraceredderadamefer"
+   ],
+   "expected": "rmraceredderadameferefemadaredderecarmr"
+  },
+  {
+   "input": [
+    "malalllnoonam"
+   ],
+   "expected": "malalllnoonamanoonlllalam"
+  },
+  {
+   "input": [
+    "zzzazyzzz"
+   ],
+   "expected": "zzzazyzzzyzazzz"
+  },
+  {
+   "input": [
+    "racecar"
+   ],
+   "expected": "racecar"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovolcanoconiosisoinoconaclovociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "babad"
+   ],
+   "expected": "babadabab"
+  },
+  {
+   "input": [
+    "abab"
+   ],
+   "expected": "ababa"
+  },
+  {
+   "input": [
+    "a"
+   ],
+   "expected": "a"
+  },
+  {
+   "input": [
+    "ab"
+   ],
+   "expected": "aba"
+  },
+  {
+   "input": [
+    "abc"
+   ],
+   "expected": "abcba"
+  },
+  {
+   "input": [
+    "abacabadabacaba"
+   ],
+   "expected": "abacabadabacaba"
+  },
+  {
+   "input": [
+    "aaaaa"
+   ],
+   "expected": "aaaaa"
+  },
+  {
+   "input": [
+    "aabc"
+   ],
+   "expected": "aabcbaa"
+  },
+  {
+   "input": [
+    "racababecar"
+   ],
+   "expected": "racababecaracebabacar"
+  },
+  {
+   "input": [
+    "abacabadabaccaba"
+   ],
+   "expected": "abacabadabaccabadabacaba"
+  },
+  {
+   "input": [
+    "zzzabzz"
+   ],
+   "expected": "zzzabzzbazzz"
+  },
+  {
+   "input": [
+    "abbc"
+   ],
+   "expected": "abbcbba"
+  },
+  {
+   "input": [
+    "m"
+   ],
+   "expected": "m"
+  },
+  {
+   "input": [
+    "abaacabadabacaba"
+   ],
+   "expected": "abaacabadabacabadabacaaba"
+  },
+  {
+   "input": [
+    "baad"
+   ],
+   "expected": "baadaab"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacabaazyzzz"
+   ],
+   "expected": "zzzabaacabadabacabaazyzzzyzaabacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "rababecar"
+   ],
+   "expected": "rababecaracebabar"
+  },
+  {
+   "input": [
+    "dbabad"
+   ],
+   "expected": "dbabadababd"
+  },
+  {
+   "input": [
+    "baabacabadabaccabaad"
+   ],
+   "expected": "baabacabadabaccabaadaabaccabadabacabaab"
+  },
+  {
+   "input": [
+    "P"
+   ],
+   "expected": "P"
+  },
+  {
+   "input": [
+    "zzabaazyzzz"
+   ],
+   "expected": "zzabaazyzzzyzaabazz"
+  },
+  {
+   "input": [
+    "p"
+   ],
+   "expected": "p"
+  },
+  {
+   "input": [
+    "aaab"
+   ],
+   "expected": "aaabaaa"
+  },
+  {
+   "input": [
+    "racabaacabadabacabaecar"
+   ],
+   "expected": "racabaacabadabacabaecaraceabacabadabacaabacar"
+  },
+  {
+   "input": [
+    "aapneumonoultranmicroscopicsilicovolcanoconiosis"
+   ],
+   "expected": "aapneumonoultranmicroscopicsilicovolcanoconiosisoinoconaclovociliscipocsorcimnartluonomuenpaa"
+  },
+  {
+   "input": [
+    "Pdbabad"
+   ],
+   "expected": "PdbabadababdP"
+  },
+  {
+   "input": [
+    "abacacbadabacaba"
+   ],
+   "expected": "abacacbadabacabadabcacaba"
+  },
+  {
+   "input": [
+    "pnababamicroscopicsilicovolcanoconiosis"
+   ],
+   "expected": "pnababamicroscopicsilicovolcanoconiosisoinoconaclovociliscipocsorcimababanp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovolcanoconiosi"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovolcanoconiosisoinoconaclovociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "aaa"
+   ],
+   "expected": "aaa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "baabacabadabaccabaadaaab"
+   ],
+   "expected": "baabacabadabaccabaadaaabaaadaabaccabadabacabaab"
+  },
+  {
+   "input": [
+    "mp"
+   ],
+   "expected": "mpm"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabiacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabiacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abacacbadabacabababad"
+   ],
+   "expected": "abacacbadabacabababadabababacabadabcacaba"
+  },
+  {
+   "input": [
+    "abacabaaaabdabacca"
+   ],
+   "expected": "abacabaaaabdabaccabadbaaaabacaba"
+  },
+  {
+   "input": [
+    "racabaacabadabacababcaecar"
+   ],
+   "expected": "racabaacabadabacababcaecaraceacbabacabadabacaabacar"
+  },
+  {
+   "input": [
+    "bbac"
+   ],
+   "expected": "bbacabb"
+  },
+  {
+   "input": [
+    "baabacabadabcabaccabaadaaab"
+   ],
+   "expected": "baabacabadabcabaccabaadaaabaaadaabaccabacbadabacabaab"
+  },
+  {
+   "input": [
+    "pnevolcanoconiosi"
+   ],
+   "expected": "pnevolcanoconiosisoinoconaclovenp"
+  },
+  {
+   "input": [
+    "Pdbababd"
+   ],
+   "expected": "PdbababdP"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "mm"
+   ],
+   "expected": "mm"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abaad"
+   ],
+   "expected": "abaadaaba"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovconiosis"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovconiosisoinocvociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pnababascopicsilicovolcanoconiosis"
+   ],
+   "expected": "pnababascopicsilicovolcanoconiosisoinoconaclovociliscipocsababanp"
+  },
+  {
+   "input": [
+    "abca"
+   ],
+   "expected": "abcacba"
+  },
+  {
+   "input": [
+    "zzabaazabacacbadabacabayzzz"
+   ],
+   "expected": "zzabaazabacacbadabacabayzzzyabacabadabcacabazaabazz"
+  },
+  {
+   "input": [
+    "raabacabaecar"
+   ],
+   "expected": "raabacabaecaraceabacabaar"
+  },
+  {
+   "input": [
+    "bbaracababecarc"
+   ],
+   "expected": "bbaracababecarcracebabacarabb"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "mmm"
+   ],
+   "expected": "mmm"
+  },
+  {
+   "input": [
+    "babbc"
+   ],
+   "expected": "babbcbbab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "mmmlicovolcanoconiosis"
+   ],
+   "expected": "mmmlicovolcanoconiosisoinoconaclovocilmmm"
+  },
+  {
+   "input": [
+    "abaadd"
+   ],
+   "expected": "abaaddaaba"
+  },
+  {
+   "input": [
+    "azzabaazyzzz"
+   ],
+   "expected": "azzabaazyzzzyzaabazza"
+  },
+  {
+   "input": [
+    "pnababascopicsilicovolcaanoconiosis"
+   ],
+   "expected": "pnababascopicsilicovolcaanoconiosisoinoconaaclovociliscipocsababanp"
+  },
+  {
+   "input": [
+    "rababecrar"
+   ],
+   "expected": "rababecrarcebabar"
+  },
+  {
+   "input": [
+    "pnebaabacabadabaccabaadaaabumonoultramicroscopicsilicovconiosis"
+   ],
+   "expected": "pnebaabacabadabaccabaadaaabumonoultramicroscopicsilicovconiosisoinocvociliscipocsorcimartluonomubaaadaabaccabadabacabaabenp"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconiosisbsisoinoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "ppneumonoacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "ppneumonoacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaonomuenpp"
+  },
+  {
+   "input": [
+    "mmmlicovolcanoconiosiabcas"
+   ],
+   "expected": "mmmlicovolcanoconiosiabcasacbaisoinoconaclovocilmmm"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosisoinoconaclovociliscsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "racabbabecar"
+   ],
+   "expected": "racabbabecaracebabbacar"
+  },
+  {
+   "input": [
+    "aaaa"
+   ],
+   "expected": "aaaa"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconniosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconniosisbsisoinnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pnababamicrosopicsilicovolcanoconiosis"
+   ],
+   "expected": "pnababamicrosopicsilicovolcanoconiosisoinoconaclovocilisciposorcimababanp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabiacaracababecarbadabaccababapicsilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramicroscoabiacaracababecarbadabaccababapicsilicovolcanoconiosiabcasacbaisoinoconaclovociliscipababaccabadabracebabacaracaibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "d"
+   ],
+   "expected": "d"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscopicsilicovconiosis"
+   ],
+   "expected": "apneumonoultramicroscopicsilicovconiosisoinocvociliscipocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "rpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluocnomuenpr"
+  },
+  {
+   "input": [
+    "mmpneumonoultramicroscoabioacabadabaccababapicsilicovolcanooniosis"
+   ],
+   "expected": "mmpneumonoultramicroscoabioacabadabaccababapicsilicovolcanooniosisoinoonaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpmm"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacabammmlicovolcanoconiosiabcas"
+   ],
+   "expected": "zzzabaacabadabacabammmlicovolcanoconiosiabcasacbaisoinoconaclovocilmmmabacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "aaaaabab"
+   ],
+   "expected": "aaaaababaaaaa"
+  },
+  {
+   "input": [
+    "zzzabaacababdabazyzzz"
+   ],
+   "expected": "zzzabaacababdabazyzzzyzabadbabacaabazzz"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacababdababaadazyzzz"
+   ],
+   "expected": "zzzabaacababdababaadazyzzzyzadaababadbabacaabazzz"
+  },
+  {
+   "input": [
+    "babbbc"
+   ],
+   "expected": "babbbcbbbab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabiacaracababecarbadabaccilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramicroscoabiacaracababecarbadabaccilicovolcanoconiosiabcasacbaisoinoconaclovociliccabadabracebabacaracaibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "babbcabca"
+   ],
+   "expected": "babbcabcacbacbbab"
+  },
+  {
+   "input": [
+    "ababad"
+   ],
+   "expected": "ababadababa"
+  },
+  {
+   "input": [
+    "babbcabcad"
+   ],
+   "expected": "babbcabcadacbacbbab"
+  },
+  {
+   "input": [
+    "abacacbadabacaaba"
+   ],
+   "expected": "abacacbadabacaabaacabadabcacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovolcnanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovolcnanoconiosisoinoconanclovociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneuababadmonoultramicroscopicsilicovconiosis"
+   ],
+   "expected": "pneuababadmonoultramicroscopicsilicovconiosisoinocvociliscipocsorcimartluonomdababauenp"
+  },
+  {
+   "input": [
+    "dd"
+   ],
+   "expected": "dd"
+  },
+  {
+   "input": [
+    "abbcabpneumonoultramicroscoabiacabadabaccababapicsilicovolcanoconiosiscad"
+   ],
+   "expected": "abbcabpneumonoultramicroscoabiacabadabaccababapicsilicovolcanoconiosiscadacsisoinoconaclovociliscipababaccabadabacaibaocsorcimartluonomuenpbacbba"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbsisoinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "baabacabca"
+   ],
+   "expected": "baabacabcacbacabaab"
+  },
+  {
+   "input": [
+    "raceacar"
+   ],
+   "expected": "raceacaracaecar"
+  },
+  {
+   "input": [
+    "zzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosisz"
+   ],
+   "expected": "zzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazz"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilibaad"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilibaadaabiliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pppneumonoacabadabaccababapicsilicovolcanoconiosisneumonoacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pppneumonoacabadabaccababapicsilicovolcanoconiosisneumonoacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaonomuensisoinoconaclovociliscipababaccabadabacaonomuenppp"
+  },
+  {
+   "input": [
+    "bbbabbbc"
+   ],
+   "expected": "bbbabbbcbbbabbb"
+  },
+  {
+   "input": [
+    "mmpnababamicroscopicsilicovolcanoconiosisP"
+   ],
+   "expected": "mmpnababamicroscopicsilicovolcanoconiosisPsisoinoconaclovociliscipocsorcimababanpmm"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabracabbabecarioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabracabbabecarioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosisoinoconaclovociliscsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoiracebabbacarbaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "aa"
+   ],
+   "expected": "aa"
+  },
+  {
+   "input": [
+    "ppneumonoacabadabaccababapicsilicovoilcanoconiosis"
+   ],
+   "expected": "ppneumonoacabadabaccababapicsilicovoilcanoconiosisoinoconacliovociliscipababaccabadabacaonomuenpp"
+  },
+  {
+   "input": [
+    "UBI"
+   ],
+   "expected": "UBIBU"
+  },
+  {
+   "input": [
+    "UBIracabaacabadabacababcaecarI"
+   ],
+   "expected": "UBIracabaacabadabacababcaecarIraceacbabacabadabacaabacarIBU"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsilicovolcis"
+   ],
+   "expected": "pneumonoacabadabaccababapicsilicovolcisiclovociliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "aaaaabzzabaazyzzzab"
+   ],
+   "expected": "aaaaabzzabaazyzzzabazzzyzaabazzbaaaaa"
+  },
+  {
+   "input": [
+    "WXcKAI"
+   ],
+   "expected": "WXcKAIAKcXW"
+  },
+  {
+   "input": [
+    "rar"
+   ],
+   "expected": "rar"
+  },
+  {
+   "input": [
+    "bbabad"
+   ],
+   "expected": "bbabadababb"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosisoinoconaclsisoinocvociliscipocsorcimartluonomuenpaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonaaaaoacabadabaccababapicsilicovolcis"
+   ],
+   "expected": "pneumonaaaaoacabadabaccababapicsilicovolcisiclovociliscipababaccabadabacaoaaaanomuenp"
+  },
+  {
+   "input": [
+    "baabaacabadabcabaccabab"
+   ],
+   "expected": "baabaacabadabcabaccababaccabacbadabacaabaab"
+  },
+  {
+   "input": [
+    "abacabadaabaccaba"
+   ],
+   "expected": "abacabadaabaccabaadabacaba"
+  },
+  {
+   "input": [
+    "apneumonoultramicrovolcanoconiosisnoconoiosisb"
+   ],
+   "expected": "apneumonoultramicrovolcanoconiosisnoconoiosisbsisoionoconsisoinoconaclovorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosisoinoconaclovociliscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenp"
+  },
+  {
+   "input": [
+    "aba"
+   ],
+   "expected": "aba"
+  },
+  {
+   "input": [
+    "apneunmonoultramisclibaad"
+   ],
+   "expected": "apneunmonoultramisclibaadaabilcsimartluonomnuenpa"
+  },
+  {
+   "input": [
+    "bc"
+   ],
+   "expected": "bcb"
+  },
+  {
+   "input": [
+    "UBIzzabaazyzzz"
+   ],
+   "expected": "UBIzzabaazyzzzyzaabazzIBU"
+  },
+  {
+   "input": [
+    "abacabaaaabdabacc"
+   ],
+   "expected": "abacabaaaabdabaccabadbaaaabacaba"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcas"
+   ],
+   "expected": "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcasacbaisoinoconaclovocilmmmabsiclovociliscipababaccabadabacaonomuenpacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "add"
+   ],
+   "expected": "adda"
+  },
+  {
+   "input": [
+    "mmpnababamicroscopicsilcicovolcanoconiosisP"
+   ],
+   "expected": "mmpnababamicroscopicsilcicovolcanoconiosisPsisoinoconaclovocicliscipocsorcimababanpmm"
+  },
+  {
+   "input": [
+    "rabaabecrar"
+   ],
+   "expected": "rabaabecrarcebaabar"
+  },
+  {
+   "input": [
+    "racabbar"
+   ],
+   "expected": "racabbarabbacar"
+  },
+  {
+   "input": [
+    "rapneumonoacabadabaccababapicsilicovolcisr"
+   ],
+   "expected": "rapneumonoacabadabaccababapicsilicovolcisrsiclovociliscipababaccabadabacaonomuenpar"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsiliecovolcanoconiosis"
+   ],
+   "expected": "pneumonoacabadabaccababapicsiliecovolcanoconiosisoinoconaclovoceiliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "rrar"
+   ],
+   "expected": "rrarr"
+  },
+  {
+   "input": [
+    "mmmlicovolcanoconiosiabcaracabbars"
+   ],
+   "expected": "mmmlicovolcanoconiosiabcaracabbarsrabbacaracbaisoinoconaclovocilmmm"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibad"
+   ],
+   "expected": "apneumonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibadabiliscipababaccabadabacaoibazzzyabacabadabcacabazaabazzocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "aracabbpneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosisabecar"
+   ],
+   "expected": "aracabbpneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosisabecaracebasisoinoconaclovociliscsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoibaocsorcimartluonomuenpbbacara"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaad"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadaabiliscabacabadabacabaipababaccabsisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "rpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbalibabaccabacbadabacaabaabscipababaccabadabacabaocsorcimartluocnomuenpr"
+  },
+  {
+   "input": [
+    "raracecarcabaacabadabacabaecar"
+   ],
+   "expected": "raracecarcabaacabadabacabaecaraceabacabadabacaabacracecarar"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsailicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsailicovolcanoconiosisoinoconaclovociliascsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovolcanoaosis"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovolcanoaosisoaonaclovociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abba"
+   ],
+   "expected": "abba"
+  },
+  {
+   "input": [
+    "pnoeumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "pnoeumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscipababaccabadabacabaocsorcimartluonomueonp"
+  },
+  {
+   "input": [
+    "aaabababbaracababecarc"
+   ],
+   "expected": "aaabababbaracababecarcracebabacarabbababaaa"
+  },
+  {
+   "input": [
+    "racababecaar"
+   ],
+   "expected": "racababecaaraacebabacar"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanobabbcconiosisacecar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanobabbcconiosisacecaracecasisoinoccbbabonaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "baabacabadabcabacaab"
+   ],
+   "expected": "baabacabadabcabacaabaacabacbadabacabaab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisoinoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacabbabdabazyzzz"
+   ],
+   "expected": "zzzabaacabbabdabazyzzzyzabadbabbacaabazzz"
+  },
+  {
+   "input": [
+    "mmmlirababecrarcovolcanoconiosiabcaracabbars"
+   ],
+   "expected": "mmmlirababecrarcovolcanoconiosiabcaracabbarsrabbacaracbaisoinoconaclovocrarcebabarilmmm"
+  },
+  {
+   "input": [
+    "ammmlicovolcanoconiosiabcasb"
+   ],
+   "expected": "ammmlicovolcanoconiosiabcasbsacbaisoinoconaclovocilmmma"
+  },
+  {
+   "input": [
+    "babba"
+   ],
+   "expected": "babbab"
+  },
+  {
+   "input": [
+    "pneumonoultramiroscopicsilicovolcanoaosis"
+   ],
+   "expected": "pneumonoultramiroscopicsilicovolcanoaosisoaonaclovociliscipocsorimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramirbadabaccababapicsilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramirbadabaccababapicsilicovolcanoconiosiabcasacbaisoinoconaclovociliscipababaccabadabrimartluonomuenp"
+  },
+  {
+   "input": [
+    "bbaracabaabacabadabcabacbaabaacabadabcabaccababcabaadaaabbabecarc"
+   ],
+   "expected": "bbaracabaabacabadabcabacbaabaacabadabcabaccababcabaadaaabbabecarcracebabbaaadaabacbabaccabacbadabacaabaabcabacbadabacabaabacarabb"
+  },
+  {
+   "input": [
+    "raceacrpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecardr"
+   ],
+   "expected": "raceacrpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecardracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenprcaecar"
+  },
+  {
+   "input": [
+    "rababecraar"
+   ],
+   "expected": "rababecraarcebabar"
+  },
+  {
+   "input": [
+    "canoconiosisnoconoiosisb"
+   ],
+   "expected": "canoconiosisnoconoiosisbsisoionoconsisoinoconac"
+  },
+  {
+   "input": [
+    "abaaabacabadabacaba"
+   ],
+   "expected": "abaaabacabadabacabaaaba"
+  },
+  {
+   "input": [
+    "mmpnababamicroscopicsilicovzzabaazyzzzolcanoconiosisP"
+   ],
+   "expected": "mmpnababamicroscopicsilicovzzabaazyzzzolcanoconiosisPsisoinoconaclozzzyzaabazzvociliscipocsorcimababanpmm"
+  },
+  {
+   "input": [
+    "rabaecraar"
+   ],
+   "expected": "rabaecraarceabar"
+  },
+  {
+   "input": [
+    "pppneumonoacabadabaccababapicsilicovolcanoconiosisneumonoacapbadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pppneumonoacabadabaccababapicsilicovolcanoconiosisneumonoacapbadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabpacaonomuensisoinoconaclovociliscipababaccabadabacaonomuenppp"
+  },
+  {
+   "input": [
+    "pnevolcanocoabcaniobabbcabcadsi"
+   ],
+   "expected": "pnevolcanocoabcaniobabbcabcadsisdacbacbbaboinacbaoconaclovenp"
+  },
+  {
+   "input": [
+    "abacabadaaabacaba"
+   ],
+   "expected": "abacabadaaabacabaaadabacaba"
+  },
+  {
+   "input": [
+    "bbaracababebaabacabcacarc"
+   ],
+   "expected": "bbaracababebaabacabcacarcracacbacabaabebabacarabb"
+  },
+  {
+   "input": [
+    "babbcbc"
+   ],
+   "expected": "babbcbcbbab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacabaabacabadabaccabaadaaabnoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacabaabacabadabaccabaadaaabnoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconbaaadaabaccabadabacabaabacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pppneumonoacabadabaccababapicsilicovolcanoconiocovolcanoconiosis"
+   ],
+   "expected": "pppneumonoacabadabaccababapicsilicovolcanoconiocovolcanoconiosisoinoconaclovocoinoconaclovociliscipababaccabadabacaonomuenppp"
+  },
+  {
+   "input": [
+    "abaaabacabadabacaaba"
+   ],
+   "expected": "abaaabacabadabacaabaacabadabacabaaaba"
+  },
+  {
+   "input": [
+    "pnev"
+   ],
+   "expected": "pnevenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovconiois"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovconioisioinocvociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "yzzzabaacabadabacabaazyzzz"
+   ],
+   "expected": "yzzzabaacabadabacabaazyzzzyzaabacabadabacaabazzzy"
+  },
+  {
+   "input": [
+    "mmmm"
+   ],
+   "expected": "mmmm"
+  },
+  {
+   "input": [
+    "apneumonoultramicrpneumonoacabadabaccababapicsiliecovolcanoconiosisoscopicsilimmcovconiosis"
+   ],
+   "expected": "apneumonoultramicrpneumonoacabadabaccababapicsiliecovolcanoconiosisoscopicsilimmcovconiosisoinocvocmmiliscipocsosisoinoconaclovoceiliscipababaccabadabacaonomuenprcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababacsisoinoconaclovociliscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "baabacabadabaccabaadaaaab"
+   ],
+   "expected": "baabacabadabaccabaadaaaabaaaadaabaccabadabacabaab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconaaaaioabacabaaaabdabaccsis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconaaaaioabacabaaaabdabaccsisccabadbaaaabacabaoiaaaanoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "baabacabadabaccabaadaaaaab"
+   ],
+   "expected": "baabacabadabaccabaadaaaaabaaaaadaabaccabadabacabaab"
+  },
+  {
+   "input": [
+    "abaca"
+   ],
+   "expected": "abacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanocon"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoasbacabadabaccababapicsilabcimcovolcanocon"
+   ],
+   "expected": "pneumonoultramicroscoasbacabadabaccababapicsilabcimcovolcanoconaclovocmicbaliscipababaccabadabacabsaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "mmpnababamicroscopicsilicovzzabzzolcanoconiosisP"
+   ],
+   "expected": "mmpnababamicroscopicsilicovzzabzzolcanoconiosisPsisoinoconaclozzbazzvociliscipocsorcimababanpmm"
+  },
+  {
+   "input": [
+    "baabba"
+   ],
+   "expected": "baabbaab"
+  },
+  {
+   "input": [
+    "rpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosis"
+   ],
+   "expected": "rpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosisoinoconaclsisoinocvociliscipocsorcimartluonomuenpaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpbabaccabacbadabacaabaabscipababaccabadabacabaocsorcimartluocnomuenpr"
+  },
+  {
+   "input": [
+    "zzabaazabacacbadabacabazz"
+   ],
+   "expected": "zzabaazabacacbadabacabazzabacabadabcacabazaabazz"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaaaaaaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaaaaaaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbsisoinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccaaaaaabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pnababascopicspneumonoultramicroscopicsilicovolcanoaosisilicovolcanocoosis"
+   ],
+   "expected": "pnababascopicspneumonoultramicroscopicsilicovolcanoaosisilicovolcanocoosisooconaclovocilisisoaonaclovociliscipocsorcimartluonomuenpscipocsababanp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabiacaracabazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramicroscoabiacaracabazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiosiabcasacbaisoinoconaclovociliccabadabracebzsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzabacaracaibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abbaa"
+   ],
+   "expected": "abbaabba"
+  },
+  {
+   "input": [
+    "zzzzz"
+   ],
+   "expected": "zzzzz"
+  },
+  {
+   "input": [
+    "baacbacabadabaccabaadaaaab"
+   ],
+   "expected": "baacbacabadabaccabaadaaaabaaaadaabaccabadabacabcaab"
+  },
+  {
+   "input": [
+    "apneuapneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbmonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibad"
+   ],
+   "expected": "apneuapneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbmonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibadabiliscipababaccabadabacaoibazzzyabacabadabcacabazaabazzocsorcimartluonombsisoinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpauenpa"
+  },
+  {
+   "input": [
+    "IuyepBB"
+   ],
+   "expected": "IuyepBBpeyuI"
+  },
+  {
+   "input": [
+    "aapneumonoultranmicroscopicasialicovolcanoconiosis"
+   ],
+   "expected": "aapneumonoultranmicroscopicasialicovolcanoconiosisoinoconaclovocilaisacipocsorcimnartluonomuenpaa"
+  },
+  {
+   "input": [
+    "abaaabacabadabacabazzzazyzzz"
+   ],
+   "expected": "abaaabacabadabacabazzzazyzzzyzazzzabacabadabacabaaaba"
+  },
+  {
+   "input": [
+    "amma"
+   ],
+   "expected": "amma"
+  },
+  {
+   "input": [
+    "abacabadabaaccaba"
+   ],
+   "expected": "abacabadabaaccabaccaabadabacaba"
+  },
+  {
+   "input": [
+    "baabaacabadabcabacbaabbacabab"
+   ],
+   "expected": "baabaacabadabcabacbaabbacababacabbaabcabacbadabacaabaab"
+  },
+  {
+   "input": [
+    "UBUI"
+   ],
+   "expected": "UBUIUBU"
+  },
+  {
+   "input": [
+    "zzzabaacabammpnababamicroscopicsilicovzzabzzolcanoconiosisPbdababaadazyzzz"
+   ],
+   "expected": "zzzabaacabammpnababamicroscopicsilicovzzabzzolcanoconiosisPbdababaadazyzzzyzadaababadbPsisoinoconaclozzbazzvociliscipocsorcimababanpmmabacaabazzz"
+  },
+  {
+   "input": [
+    "zzzabaacabbabdabazabzyzzz"
+   ],
+   "expected": "zzzabaacabbabdabazabzyzzzyzbazabadbabbacaabazzz"
+  },
+  {
+   "input": [
+    "abacabadabaaccacbaa"
+   ],
+   "expected": "abacabadabaaccacbaabcaccaabadabacaba"
+  },
+  {
+   "input": [
+    "raddar"
+   ],
+   "expected": "raddar"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoasbacabadrpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecarabaccababapicsilabcimcocanocon"
+   ],
+   "expected": "pneumonoultramicroscoasbacabadrpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecarabaccababapicsilabcimcocanoconacocmicbaliscipababaccabaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluocnomuenprdabacabsaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abacaa"
+   ],
+   "expected": "abacaacaba"
+  },
+  {
+   "input": [
+    "pneevolcanoconiosi"
+   ],
+   "expected": "pneevolcanoconiosisoinoconacloveenp"
+  },
+  {
+   "input": [
+    "pneuababadmonoultramicroscopicsilrababecaricovconiosis"
+   ],
+   "expected": "pneuababadmonoultramicroscopicsilrababecaricovconiosisoinocvociracebabarliscipocsorcimartluonomdababauenp"
+  },
+  {
+   "input": [
+    "reabaecraarbaad"
+   ],
+   "expected": "reabaecraarbaadaabraarceabaer"
+  },
+  {
+   "input": [
+    "pneumonoultramicnroscoabacabadabaccababapicsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicnroscoabacabadabaccababapicsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscipababaccabadabacabaocsorncimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoacabadacbaccababapicsiliecovolcanoconiosis"
+   ],
+   "expected": "pneumonoacabadacbaccababapicsiliecovolcanoconiosisoinoconaclovoceiliscipababaccabcadabacaonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoasbacabadabaccababapibcimcovolcanocon"
+   ],
+   "expected": "pneumonoultramicroscoasbacabadabaccababapibcimcovolcanoconaclovocmicbipababaccabadabacabsaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsilicovolaaacanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsilicovolaaacanoconiosisoinoconacaaalovociliscizizzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "ddbaabacabadabcabacaab"
+   ],
+   "expected": "ddbaabacabadabcabacaabaacabacbadabacabaabdd"
+  },
+  {
+   "input": [
+    "aaabababbaracabapneumonoultramicrpneumonoacaebadabaccababapicsiliecovolcanoconiosisoscopicsiblimmcovabaadconiosiscarc"
+   ],
+   "expected": "aaabababbaracabapneumonoultramicrpneumonoacaebadabaccababapicsiliecovolcanoconiosisoscopicsiblimmcovabaadconiosiscarcracsisoinocdaabavocmmilbiscipocsosisoinoconaclovoceiliscipababaccabadabeacaonomuenprcimartluonomuenpabacarabbababaaa"
+  },
+  {
+   "input": [
+    "pnevoaapneumonoultranmicroscopicasialicovolcanoconiosiscanoconiosi"
+   ],
+   "expected": "pnevoaapneumonoultranmicroscopicasialicovolcanoconiosiscanoconiosisoinoconacsisoinoconaclovocilaisacipocsorcimnartluonomuenpaaovenp"
+  },
+  {
+   "input": [
+    "baabacabbadabaccabaadaaaab"
+   ],
+   "expected": "baabacabbadabaccabaadaaaabaaaadaabaccabadabbacabaab"
+  },
+  {
+   "input": [
+    "mmmlicovolcanoconiosiabccaracabbars"
+   ],
+   "expected": "mmmlicovolcanoconiosiabccaracabbarsrabbacaraccbaisoinoconaclovocilmmm"
+  },
+  {
+   "input": [
+    "baadcbacabadabaccabaadaaaab"
+   ],
+   "expected": "baadcbacabadabaccabaadaaaabaaaadaabaccabadabacabcdaab"
+  },
+  {
+   "input": [
+    "pnevoaapneumonoultranmicroscopicasialicovolcanoconioosiscanoconiosi"
+   ],
+   "expected": "pnevoaapneumonoultranmicroscopicasialicovolcanoconioosiscanoconiosisoinoconacsisooinoconaclovocilaisacipocsorcimnartluonomuenpaaovenp"
+  },
+  {
+   "input": [
+    "rrababecrar"
+   ],
+   "expected": "rrababecrarcebabarr"
+  },
+  {
+   "input": [
+    "abacabadaabaccaaapneumonoultranmicroscopicsilicovolcanoconiosisba"
+   ],
+   "expected": "abacabadaabaccaaapneumonoultranmicroscopicsilicovolcanoconiosisbabsisoinoconaclovociliscipocsorcimnartluonomuenpaaaccabaadabacaba"
+  },
+  {
+   "input": [
+    "mmpcnababamicroscopicsilicovzzabzzolcanoconiosisP"
+   ],
+   "expected": "mmpcnababamicroscopicsilicovzzabzzolcanoconiosisPsisoinoconaclozzbazzvociliscipocsorcimababancpmm"
+  },
+  {
+   "input": [
+    "RgxE"
+   ],
+   "expected": "RgxExgR"
+  },
+  {
+   "input": [
+    "abaadracababecadrd"
+   ],
+   "expected": "abaadracababecadrdacebabacardaaba"
+  },
+  {
+   "input": [
+    "abacacbadabacabcababaad"
+   ],
+   "expected": "abacacbadabacabcababaadaababacbacabadabcacaba"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicsilabcimcovolcanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicsilabcimcovolcanoconaclovocmicbaliscipababaccaaacababadabacabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipocsorcimababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "abd"
+   ],
+   "expected": "abdba"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdar"
+   ],
+   "expected": "rpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdaradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcaabacabadaaabacabaconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcaabacabadaaabacabaconiosisoinocabacabaaadabacabaaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "bababacabca"
+   ],
+   "expected": "bababacabcacbacababab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcaabacabadbbabadaaabacabaconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcimcovolcaabacabadbbabadaaabacabaconiosisoinocabacabaaadababbdabacabaaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababacsisoinoconaclovocilisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenpscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovoolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovoolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaaloovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicnroscoabacababadovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicnroscoabacababadovolcanoconiosisoinoconaclovodababacabaocsorncimartluonomuenp"
+  },
+  {
+   "input": [
+    "pppneumonoacabadabaccababapicsilicovolcanocoiniosisneumonoacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pppneumonoacabadabaccababapicsilicovolcanocoiniosisneumonoacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaonomuensisoinioconaclovociliscipababaccabadabacaonomuenppp"
+  },
+  {
+   "input": [
+    "rrmmmlicovolcanoconiosiabcaracabbarsababecrar"
+   ],
+   "expected": "rrmmmlicovolcanoconiosiabcaracabbarsababecrarcebabasrabbacaracbaisoinoconaclovocilmmmrr"
+  },
+  {
+   "input": [
+    "aapneunmonoultramisclibaaddd"
+   ],
+   "expected": "aapneunmonoultramisclibaadddaabilcsimartluonomnuenpaa"
+  },
+  {
+   "input": [
+    "aad"
+   ],
+   "expected": "aadaa"
+  },
+  {
+   "input": [
+    "abacabadabacaa"
+   ],
+   "expected": "abacabadabacaacabadabacaba"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconicosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconicosisbsisocinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioaacabadabaccababapicsilicovolcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioaacabadabaccababapicsilicovolcanoconmiosisoimnoconaclovociliscipababaccabadabacaaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabca"
+   ],
+   "expected": "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcacbaisoinoconaclovocilmmmabsiclovociliscipababaccabadabacaonomuenpacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacasbadabaccababapicsilabcicovolcanobabbcconiosisacecar"
+   ],
+   "expected": "rpneumonoultramicroscoabacasbadabaccababapicsilabcicovolcanobabbcconiosisacecaracecasisoinoccbbabonaclovocicbaliscipababaccabadabsacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "abacabadabaaccrpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "abacabadabaaccrpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluocnomuenprccaabadabacaba"
+  },
+  {
+   "input": [
+    "pnn"
+   ],
+   "expected": "pnnp"
+  },
+  {
+   "input": [
+    "canoconiosisnoconoiommmmsisb"
+   ],
+   "expected": "canoconiosisnoconoiommmmsisbsismmmmoionoconsisoinoconac"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisacecar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisacecaracecasisoinsoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "bbarbabecarc"
+   ],
+   "expected": "bbarbabecarcracebabrabb"
+  },
+  {
+   "input": [
+    "apneumonoultramicbbaracababecarcbadabaaaaaaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisb"
+   ],
+   "expected": "apneumonoultramicbbaracababecarcbadabaaaaaaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbsisoinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccaaaaaabadabcracebabacarabbcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "raacababecar"
+   ],
+   "expected": "raacababecaracebabacaar"
+  },
+  {
+   "input": [
+    "pneumonoultramiacroscoabacabadabaccababapicsilabcimcovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramiacroscoabacabadabaccababapicsilabcimcovolcanoconiosisoinoconaclovocmicbaliscipababaccabadabacabaocsorcaimartluonomuenp"
+  },
+  {
+   "input": [
+    "abacabaaaabdazzabaazyzzzbacc"
+   ],
+   "expected": "abacabaaaabdazzabaazyzzzbaccabzzzyzaabazzadbaaaabacaba"
+  },
+  {
+   "input": [
+    "UBIzzbabaazyzzz"
+   ],
+   "expected": "UBIzzbabaazyzzzyzaababzzIBU"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsiliecovolcanoconiosais"
+   ],
+   "expected": "pneumonoacabadabaccababapicsiliecovolcanoconiosaisiasoinoconaclovoceiliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "zzabaazabacacbaadabacabazz"
+   ],
+   "expected": "zzabaazabacacbaadabacabazzabacabadaabcacabazaabazz"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnpneumonoultramicroscoabacabadabaccababapicsilicovolcanoconiosisoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnpneumonoultramicroscoabacabadabaccababapicsilicovolcanoconiosisoconiosisbsisoinocosisoinoconaclovociliscipababaccabadabacabaocsorcimartluonomuenpnsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneuababadmonoultramicrosis"
+   ],
+   "expected": "pneuababadmonoultramicrosisorcimartluonomdababauenp"
+  },
+  {
+   "input": [
+    "mmpnababamiicroscopicsilicovzzabaazyzzzolcanoconiosisP"
+   ],
+   "expected": "mmpnababamiicroscopicsilicovzzabaazyzzzolcanoconiosisPsisoinoconaclozzzyzaabazzvociliscipocsorciimababanpmm"
+  },
+  {
+   "input": [
+    "abacabadabcaccaba"
+   ],
+   "expected": "abacabadabcaccabaccacbadabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultrazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszbadabaccababapicsilabcimcovolcanoconn"
+   ],
+   "expected": "pneumonoultrazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszbadabaccababapicsilabcimcovolcanoconnoconaclovocmicbaliscipababaccabadabzsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzartluonomuenp"
+  },
+  {
+   "input": [
+    "baabacabadabcabaccabaadaaabpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosis"
+   ],
+   "expected": "baabacabadabcabaccabaadaaabpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosisoinoconaclovociliscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpbaaadaabaccabacbadabacabaab"
+  },
+  {
+   "input": [
+    "zzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadasilicovolcanoconmiosisz"
+   ],
+   "expected": "zzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadasilicovolcanoconmiosiszsisoimnoconaclovocilisadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazz"
+  },
+  {
+   "input": [
+    "rdracabbabecarar"
+   ],
+   "expected": "rdracabbabecararacebabbacardr"
+  },
+  {
+   "input": [
+    "rpneumoncoultramicroscoabacabadabaccababapicsilabciacovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumoncoultramicroscoabacabadabaccababapicsilabciacovolcanoconiosisacecaracecasisoinoconaclovocaicbaliscipababaccabadabacabaocsorcimartluocnomuenpr"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisbacabadabacaba"
+   ],
+   "expected": "apneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisbacabadabacabadabacabsisoinoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaczcababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabaddpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconpneumonopneumonoacabadabaccababapicsilicovolcisultramicroscoabioacabadabaccababapicsilicovolcanoconiosisiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaczcababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabaddpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconpneumonopneumonoacabadabaccababapicsilicovolcisultramicroscoabioacabadabaccababapicsilicovolcanoconiosisiosisoisisoinoconaclovociliscipababaccabadabacaoibaocsorcimartlusiclovociliscipababaccabadabacaonomuenponomuenpnoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababacsisoinoconaclovocilisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpddabacabaocsorcimartluonomuenpscipabazsisoimnoconaclovociliscipababaczcabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "ddbaabacabadabcabacaaab"
+   ],
+   "expected": "ddbaabacabadabcabacaaabaaacabacbadabacabaabdd"
+  },
+  {
+   "input": [
+    "aceacar"
+   ],
+   "expected": "aceacaracaeca"
+  },
+  {
+   "input": [
+    "abacabadabacaaabacabadaaabacaba"
+   ],
+   "expected": "abacabadabacaaabacabadaaabacabaaadabacabaaacabadabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicsilabcimcovolcaanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicsilabcimcovolcaanoconaaclovocmicbaliscipababaccaaacababadabacabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipocsorcimababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "zzzaraddarabazabzyzzz"
+   ],
+   "expected": "zzzaraddarabazabzyzzzyzbazabaraddarazzz"
+  },
+  {
+   "input": [
+    "abbacacbadabacabcababaad"
+   ],
+   "expected": "abbacacbadabacabcababaadaababacbacabadabcacabba"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconniabaacabadabacabaosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconniabaacabadabacabaosisbsisoabacabadabacaabainnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "abacabadaaabaaaaaabzzabaazyzzzabcaba"
+   ],
+   "expected": "abacabadaaabaaaaaabzzabaazyzzzabcabacbazzzyzaabazzbaaaaaabaaadabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcimcabdovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcimcabdovolcanoconiosisoinoconaclovodbacmicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccababapicsilabcimcovolcaanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccababapicsilabcimcovolcaanoconaaclovocmicbaliscipababaccaaacababadabacabdacbacbbabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipocsorcimababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "mmmlicovolrpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisacecarcanoconiosis"
+   ],
+   "expected": "mmmlicovolrpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisacecarcanoconiosisoinoconacracecasisoinsoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenprlovocilmmm"
+  },
+  {
+   "input": [
+    "pnnn"
+   ],
+   "expected": "pnnnp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabracabbabecarioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoco"
+   ],
+   "expected": "pneumonoultramicroscoabracabbabecarioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconaclovociliscsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoiracebabbacarbaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamracabaacabadabacabaecaricpnababascopicspneumonoultramicroscopicsilicovolcanoaosisilicovolcanocoosisroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicovolcaanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamracabaacabadabacabaecaricpnababascopicspneumonoultramicroscopicsilicovolcanoaosisilicovolcanocoosisroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicovolcaanoconaaclovocipababaccaaacababadabacabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipocsorsisooconaclovocilisisoaonaclovociliscipocsorcimartluonomuenpscipocsababanpciraceabacabadabacaabacarmababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcissiabcas"
+   ],
+   "expected": "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcissiabcasacbaissiclovociliscipababaccabadabacaonomuenpacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "abaabbadd"
+   ],
+   "expected": "abaabbaddabbaaba"
+  },
+  {
+   "input": [
+    "abaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisd"
+   ],
+   "expected": "abaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisdsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpaaba"
+  },
+  {
+   "input": [
+    "apneunmonoultramismclibaad"
+   ],
+   "expected": "apneunmonoultramismclibaadaabilcmsimartluonomnuenpa"
+  },
+  {
+   "input": [
+    "baabacabbaad"
+   ],
+   "expected": "baabacabbaadaabbacabaab"
+  },
+  {
+   "input": [
+    "IuyepB"
+   ],
+   "expected": "IuyepBpeyuI"
+  },
+  {
+   "input": [
+    "bbabaabcad"
+   ],
+   "expected": "bbabaabcadacbaababb"
+  },
+  {
+   "input": [
+    "mmmmm"
+   ],
+   "expected": "mmmmm"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabibabecarbadabaccababapicsilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramicroscoabibabecarbadabaccababapicsilicovolcanoconiosiabcasacbaisoinoconaclovociliscipababaccabadabracebabibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonaaaaoacabadabaccababapicsilicobvolcis"
+   ],
+   "expected": "pneumonaaaaoacabadabaccababapicsilicobvolcisiclovbociliscipababaccabadabacaoaaaanomuenp"
+  },
+  {
+   "input": [
+    "mmpnababamicroscsilicovolcanoconiosisP"
+   ],
+   "expected": "mmpnababamicroscsilicovolcanoconiosisPsisoinoconaclovociliscsorcimababanpmm"
+  },
+  {
+   "input": [
+    "aaaabab"
+   ],
+   "expected": "aaaababaaaa"
+  },
+  {
+   "input": [
+    "Pdbabzzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiaaaabababcad"
+   ],
+   "expected": "PdbabzzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiaaaabababcadacbababaaaaisoinoconaclovocilmmmabsiclovociliscipababaccabadabacaonomuenpacabadabacaabazzzbabdP"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabracabbabecarioacabadabaccaabacacbadabacaababoabapipneumonoultramicroscopicsilicovconiosiscsilicovolcansoco"
+   ],
+   "expected": "pneumonoultramicroscoabracabbabecarioacabadabaccaabacacbadabacaababoabapipneumonoultramicroscopicsilicovconiosiscsilicovolcansocosnaclovociliscsisoinocvociliscipocsorcimartluonomuenpipabaobabaacabadabcacabaaccabadabacaoiracebabbacarbaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapicsiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapicsiosisbsisoiscipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "mmmlicovolcanocpneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanocononpnevolcanoconiosiiosiabcaracabbars"
+   ],
+   "expected": "mmmlicovolcanocpneumonoultramicroscoabacabadabaccababapicsilabcimcovolcanocononpnevolcanoconiosiiosiabcaracabbarsrabbacaracbaisoiisoinoconaclovenpnonoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonomuenpconaclovocilmmm"
+  },
+  {
+   "input": [
+    "mmpcnababamiicroscopicsilicovzzabzzolcanoconiosisP"
+   ],
+   "expected": "mmpcnababamiicroscopicsilicovzzabzzolcanoconiosisPsisoinoconaclozzbazzvociliscipocsorciimababancpmm"
+  },
+  {
+   "input": [
+    "baabaacababacacbadabacabcababaadadabcabacbaabbacabab"
+   ],
+   "expected": "baabaacababacacbadabacabcababaadadabcabacbaabbacababacabbaabcabacbadadaababacbacabadabcacababacaabaab"
+  },
+  {
+   "input": [
+    "zzzabzzz"
+   ],
+   "expected": "zzzabzzzbazzz"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabioacabadabaccababapicsilpneumonoulbtramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdar"
+   ],
+   "expected": "rpneumonoultramicroscoabioacabadabaccababapicsilpneumonoulbtramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdaradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartbluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "abbacacbadabacabpnevoaapneumonoultranmicroscopicasialicovolcanoconioosiscanoconiosicababbbabaabcadaad"
+   ],
+   "expected": "abbacacbadabacabpnevoaapneumonoultranmicroscopicasialicovolcanoconioosiscanoconiosicababbbabaabcadaadacbaababbbabacisoinoconacsisooinoconaclovocilaisacipocsorcimnartluonomuenpaaovenpbacabadabcacabba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioaacabadabaccababapicsilbicovolcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioaacabadabaccababapicsilbicovolcanoconmiosisoimnoconaclovocibliscipababaccabadabacaaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacabbabdabazabzzzz"
+   ],
+   "expected": "zzzabaacabbabdabazabzzzzbazabadbabbacaabazzz"
+  },
+  {
+   "input": [
+    "pppneumonoacabadabaccababapicsilicovolcanoconiosisneccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pppneumonoacabadabaccababapicsilicovolcanoconiosisneccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccensisoinoconaclovociliscipababaccabadabacaonomuenppp"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaccababapimcsilicovolcapnababamicroscopicsilicovolcanocbabadoniosisnoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaccababapimcsilicovolcapnababamicroscopicsilicovolcanocbabadoniosisnoconiosisbsisoinoconsisoinodababconaclovociliscipocsorcimababanpaclovociliscmipababaccabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "racarpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosisbbar"
+   ],
+   "expected": "racarpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosisbbarabbsisoinoconaclsisoinocvociliscipocsorcimartluonomuenpaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpbabaccabacbadabacaabaabscipababaccabadabacabaocsorcimartluocnomuenpracar"
+  },
+  {
+   "input": [
+    "yzzzabaacabadabacaybaazyzzz"
+   ],
+   "expected": "yzzzabaacabadabacaybaazyzzzyzaabyacabadabacaabazzzy"
+  },
+  {
+   "input": [
+    "aaaaabzzaabaazyzzzaab"
+   ],
+   "expected": "aaaaabzzaabaazyzzzaabaazzzyzaabaazzbaaaaa"
+  },
+  {
+   "input": [
+    "pneumonoultramicrosoconmiosis"
+   ],
+   "expected": "pneumonoultramicrosoconmiosisoimnocosorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscozzabaazabacacbadabacabayzzzabioaacabadabaccababapicsilibad"
+   ],
+   "expected": "apneumonoultramicroscozzabaazabacacbadabacabayzzzabioaacabadabaccababapicsilibadabiliscipababaccabadabacaaoibazzzyabacabadabcacabazaabazzocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pneumonoultramicrapneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadoscopicsilicovolcanoconiosi"
+   ],
+   "expected": "pneumonoultramicrapneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadoscopicsilicovolcanoconiosisoinoconaclovociliscipocsodaabiliscabacabadabacabaipababaccabsisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomuenparcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicrosconiosis"
+   ],
+   "expected": "pneumonoultramicrosconiosisoinocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abammpnaaaaababamicroscsilicovolcanoconiosisP"
+   ],
+   "expected": "abammpnaaaaababamicroscsilicovolcanoconiosisPsisoinoconaclovociliscsorcimababaaaaanpmmaba"
+  },
+  {
+   "input": [
+    "mpp"
+   ],
+   "expected": "mppm"
+  },
+  {
+   "input": [
+    "aabaad"
+   ],
+   "expected": "aabaadaabaa"
+  },
+  {
+   "input": [
+    "pneumonoultraddarosi"
+   ],
+   "expected": "pneumonoultraddarosisoraddartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicrosilabcimcovolcanoconaaaaioabacabaaaabdabaccsis"
+   ],
+   "expected": "pneumonoultramicrosilabcimcovolcanoconaaaaioabacabaaaabdabaccsisccabadbaaaabacabaoiaaaanoconaclovocmicbalisorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "apneuapneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbmonoulpneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosistramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibad"
+   ],
+   "expected": "apneuapneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbmonoulpneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosistramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibadabiliscipababaccabadabacaoibazzzyabacabadabcacabazaabazzocsorcimartsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenpluonombsisoinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpauenpa"
+  },
+  {
+   "input": [
+    "pneumonoultrazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszbadabaccababapicsilabcimacovolcanoconn"
+   ],
+   "expected": "pneumonoultrazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszbadabaccababapicsilabcimacovolcanoconnoconaclovocamicbaliscipababaccabadabzsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamicroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccababapicsilabcimcovolcaanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamicroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccababapicsilabcimcovolcaanoconaaclovocmicbaliscipababaccaaacababadabacabdacbacbbabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipaocsorcimababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "aaazzzabzaacabbabdabazabzyzzza"
+   ],
+   "expected": "aaazzzabzaacabbabdabazabzyzzzazzzyzbazabadbabbacaazbazzzaaa"
+  },
+  {
+   "input": [
+    "abpneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicsilabcimcovolcaanoconabbadd"
+   ],
+   "expected": "abpneumonoultrpneumonoultramiroscommpnababamicroscopicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoabacabadababacaaaccababapicsilabcimcovolcaanoconabbaddabbanoconaaclovocmicbaliscipababaccaaacababadabacabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipocsorcimababanpmmocsorimartluonomuenprtluonomuenpba"
+  },
+  {
+   "input": [
+    "pnababapneumonoultramiroscopicsilicovolcanoaosisosis"
+   ],
+   "expected": "pnababapneumonoultramiroscopicsilicovolcanoaosisosisoaonaclovociliscipocsorimartluonomuenpababanp"
+  },
+  {
+   "input": [
+    "pnzzzabaacabadabacabammmlicovolcanoconiosiabcasoeumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "pnzzzabaacabadabacabammmlicovolcanoconiosiabcasoeumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscipababaccabadabacabaocsorcimartluonomueosacbaisoinoconaclovocilmmmabacabadabacaabazzznp"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisaceccar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisaceccaraccecasisoinsoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "pppneumonoacabadabaccababapicsilicovolcanoconiosisneumonoacapbadabaccababapicsilicovolcanocs"
+   ],
+   "expected": "pppneumonoacabadabaccababapicsilicovolcanoconiosisneumonoacapbadabaccababapicsilicovolcanocsconaclovociliscipababaccabadabpacaonomuensisoinoconaclovociliscipababaccabadabacaonomuenppp"
+  },
+  {
+   "input": [
+    "raaacababecar"
+   ],
+   "expected": "raaacababecaracebabacaaar"
+  },
+  {
+   "input": [
+    "babbbrpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarc"
+   ],
+   "expected": "babbbrpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenprbbbab"
+  },
+  {
+   "input": [
+    "raacaebabecar"
+   ],
+   "expected": "raacaebabecaracebabeacaar"
+  },
+  {
+   "input": [
+    "abacabadaabacaba"
+   ],
+   "expected": "abacabadaabacabaadabacaba"
+  },
+  {
+   "input": [
+    "mmmlirababecrarcovolcainoconiosiabcaracabbars"
+   ],
+   "expected": "mmmlirababecrarcovolcainoconiosiabcaracabbarsrabbacaracbaisoinoconiaclovocrarcebabarilmmm"
+  },
+  {
+   "input": [
+    "pneumonoupneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisltramiacroscoabacabadabaccababapicsilabcimcovolcanoconiosis"
+   ],
+   "expected": "pneumonoupneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisltramiacroscoabacabadabaccababapicsilabcimcovolcanoconiosisoinoconaclovocmicbaliscipababaccabadabacabaocsorcaimartlsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababacsisoinoconaclovocilisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenpscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenpuonomuenp"
+  },
+  {
+   "input": [
+    "gPHBVvlHnc"
+   ],
+   "expected": "gPHBVvlHncnHlvVBHPg"
+  },
+  {
+   "input": [
+    "rababaecrmmmmmaar"
+   ],
+   "expected": "rababaecrmmmmmaaraammmmmrceababar"
+  },
+  {
+   "input": [
+    "ammmlicovolcanoconiosiabcaracabbarscca"
+   ],
+   "expected": "ammmlicovolcanoconiosiabcaracabbarsccaccsrabbacaracbaisoinoconaclovocilmmma"
+  },
+  {
+   "input": [
+    "bbaracababebaabacabcaca"
+   ],
+   "expected": "bbaracababebaabacabcacacbacabaabebabacarabb"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsiliscovolcis"
+   ],
+   "expected": "pneumonoacabadabaccababapicsiliscovolcisiclovocsiliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "pabca"
+   ],
+   "expected": "pabcacbap"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsiliconoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsiliconoconiosisoinoconociliscizizzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconioabacabadaaabacabasis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilabcicbabadovolcanoconioabacabadaaabacabasisabacabaaadabacabaoinoconaclovodababcicbaliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapicsilcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapicsilcanoconmiosisoimnoconacliscipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadasilicovolcanoconmiosiszd"
+   ],
+   "expected": "abzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadasilicovolcanoconmiosiszdzsisoimnoconaclovocilisadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzba"
+  },
+  {
+   "input": [
+    "rpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecaracecasisoinoconaclovocicbcalibabaccabacbadabacaabsaabscipababaccabadabacabaocsorcimartluocnomuenpr"
+  },
+  {
+   "input": [
+    "pnevamma"
+   ],
+   "expected": "pnevammavenp"
+  },
+  {
+   "input": [
+    "zzzabaacabadabaccabammmlicovolcanoconiosiabcas"
+   ],
+   "expected": "zzzabaacabadabaccabammmlicovolcanoconiosiabcasacbaisoinoconaclovocilmmmabaccabadabacaabazzz"
+  },
+  {
+   "input": [
+    "mmmlicovoloconiosis"
+   ],
+   "expected": "mmmlicovoloconiosisoinocolovocilmmm"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccabbapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccabbapicsilicovolcanoconiosisoinoconaclovociliscipabbaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "rpneumonouddbaabacabadabcabacaaabltramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumonouddbaabacabadabcabacaaabltramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartlbaaacabacbadabacabaabdduonomuenpr"
+  },
+  {
+   "input": [
+    "zzzazyzzzz"
+   ],
+   "expected": "zzzazyzzzzyzazzz"
+  },
+  {
+   "input": [
+    "zzzabaacabadaapneumonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibadbacabaazyzzz"
+   ],
+   "expected": "zzzabaacabadaapneumonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabaccababapicsilibadbacabaazyzzzyzaabacabdabiliscipababaccabadabacaoibazzzyabacabadabcacabazaabazzocsorcimartluonomuenpaadabacaabazzz"
+  },
+  {
+   "input": [
+    "abadabacaba"
+   ],
+   "expected": "abadabacabadaba"
+  },
+  {
+   "input": [
+    "VNPgo"
+   ],
+   "expected": "VNPgogPNV"
+  },
+  {
+   "input": [
+    "pneumonoultramicrpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecarroscoabiacaracabazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapiocsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramicrpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecarroscoabiacaracabazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapiocsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiosiabcasacbaisoinoconaclovociliccabadabracebzsisoimnoconaclovociliscoipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzabacaracaibaocsorracecasisoinoconaclovocicbcalibabaccabacbadabacaabsaabscipababaccabadabacabaocsorcimartluocnomuenprcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abacacbadabd"
+   ],
+   "expected": "abacacbadabdbadabcacaba"
+  },
+  {
+   "input": [
+    "racarpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisdabpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosisbbar"
+   ],
+   "expected": "racarpneumoncoultramicroscoabacabadabaccababapicsbaabaacabadabcabaccababaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisdabpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaapneumonoultramicroscopicsilicovconiosislcanoconiosisbbarabbsisoinoconaclsisoinocvociliscipocsorcimartluonomuenpaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpbadsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpaababaccabacbadabacaabaabscipababaccabadabacabaocsorcimartluocnomuenpracar"
+  },
+  {
+   "input": [
+    "bunqzNWMJ"
+   ],
+   "expected": "bunqzNWMJMWNzqnub"
+  },
+  {
+   "input": [
+    "pneumonoultramirbabbbcbadabaccababapicsilicoivolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramirbabbbcbadabaccababapicsilicoivolcanoconiosiabcasacbaisoinoconacloviociliscipababaccabadabcbbbabrimartluonomuenp"
+  },
+  {
+   "input": [
+    "mmmlicovolrpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisacebaadcbacabadabaccabaadaaaabcarcanoconiosis"
+   ],
+   "expected": "mmmlicovolrpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosniosisacebaadcbacabadabaccabaadaaaabcarcanoconiosisoinoconacracbaaaadaabaccabadabacabcdaabecasisoinsoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenprlovocilmmm"
+  },
+  {
+   "input": [
+    "poniosis"
+   ],
+   "expected": "poniosisoinop"
+  },
+  {
+   "input": [
+    "aazzzazyzzzzad"
+   ],
+   "expected": "aazzzazyzzzzadazzzzyzazzzaa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapicsilpneumonoultrneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanocsisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapicsilpneumonoultrneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanocsisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenrtluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pmpp"
+   ],
+   "expected": "pmppmp"
+  },
+  {
+   "input": [
+    "abacabacaba"
+   ],
+   "expected": "abacabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicrpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecarroscoabiacaracabazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapiocsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiorarsiabcas"
+   ],
+   "expected": "pneumonoultramicrpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecarroscoabiacaracabazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapiocsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiorarsiabcasacbaisraroinoconaclovociliccabadabracebzsisoimnoconaclovociliscoipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzabacaracaibaocsorracecasisoinoconaclovocicbcalibabaccabacbadabacaabsaabscipababaccabadabacabaocsorcimartluocnomuenprcimartluonomuenp"
+  },
+  {
+   "input": [
+    "aaba"
+   ],
+   "expected": "aabaa"
+  },
+  {
+   "input": [
+    "babbbrpneumonoultrasmicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarc"
+   ],
+   "expected": "babbbrpneumonoultrasmicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimsartluonomuenprbbbab"
+  },
+  {
+   "input": [
+    "abbcabpneumonoultramicroscoabiacabadabaccababapicsilicpneumonoultramicroscoabiacaracababecarbadabaccababapicsilicovolcanoconiosiabcasovolcanoconiosiscad"
+   ],
+   "expected": "abbcabpneumonoultramicroscoabiacabadabaccababapicsilicpneumonoultramicroscoabiacaracababecarbadabaccababapicsilicovolcanoconiosiabcasovolcanoconiosiscadacsisoinoconaclovosacbaisoinoconaclovociliscipababaccabadabracebabacaracaibaocsorcimartluonomuenpciliscipababaccabadabacaibaocsorcimartluonomuenpbacbba"
+  },
+  {
+   "input": [
+    "pneumonoultramabacabadaabaccaaapneumonoultranmicroscopicsilicovolcanoconiosisbaicroscopicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramabacabadaabaccaaapneumonoultranmicroscopicsilicovolcanoconiosisbaicroscopicsilicovolcanoconiosisoinoconaclovociliscipocsorciabsisoinoconaclovociliscipocsorcimnartluonomuenpaaaccabaadabacabamartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamicroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccsababapicsilabcimcovolcaanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamicroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccsababapicsilabcimcovolcaanoconaaclovocmicbaliscipababasccaaacababadabacabdacbacbbabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipaocsorcimababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoacabadabacabaazyzzzicsilicovolcvolcanoconmiosisdar"
+   ],
+   "expected": "rpneumonoultramicroscoacabadabacabaazyzzzicsilicovolcvolcanoconmiosisdaradsisoimnoconaclovclovociliscizzzyzaabacabadabacaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "apnracababecaareumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaad"
+   ],
+   "expected": "apnracababecaareumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadaabiliscabacabadabacabaipababaccabsisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomueraacebabacarnpa"
+  },
+  {
+   "input": [
+    "pneumonoultramiroscopipneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosiscsilicovolcanoaosis"
+   ],
+   "expected": "pneumonoultramiroscopipneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosiscsilicovolcanoaosisoaonaclovociliscsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpipocsorimartluonomuenp"
+  },
+  {
+   "input": [
+    "bunqzNWMJJ"
+   ],
+   "expected": "bunqzNWMJJMWNzqnub"
+  },
+  {
+   "input": [
+    "racabar"
+   ],
+   "expected": "racabarabacar"
+  },
+  {
+   "input": [
+    "ppneuzzzabzzzcababapicsilicovolcanoconiosis"
+   ],
+   "expected": "ppneuzzzabzzzcababapicsilicovolcanoconiosisoinoconaclovociliscipababaczzzbazzzuenpp"
+  },
+  {
+   "input": [
+    "abbacacbadabacabpnevoaapneumonoultranmicroscopicasialivcovolcanoconioosiscanoconiosicababbbabaabcadaad"
+   ],
+   "expected": "abbacacbadabacabpnevoaapneumonoultranmicroscopicasialivcovolcanoconioosiscanoconiosicababbbabaabcadaadacbaababbbabacisoinoconacsisooinoconaclovocvilaisacipocsorcimnartluonomuenpaaovenpbacabadabcacabba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconabacaiosiscsailicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconabacaiosiscsailicovolcanoconiosisoinoconaclovociliascsisoiacabanocvociliscipocsorcimartluonomuenpipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pvamma"
+   ],
+   "expected": "pvammavp"
+  },
+  {
+   "input": [
+    "pnnmmmlirababecrarcovolcanoconiosiabcaracabbars"
+   ],
+   "expected": "pnnmmmlirababecrarcovolcanoconiosiabcaracabbarsrabbacaracbaisoinoconaclovocrarcebabarilmmmnnp"
+  },
+  {
+   "input": [
+    "IpBB"
+   ],
+   "expected": "IpBBpI"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsilciconoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsilciconoconiosisoinoconocicliscizizzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoacabadabacabaazyzzzicsilicovolcvzzzabaacabadabacapneumonoacabadabaccababapicsilicovolcissiabcasolcanoconmiosisdar"
+   ],
+   "expected": "rpneumonoultramicroscoacabadabacabaazyzzzicsilicovolcvzzzabaacabadabacapneumonoacabadabaccababapicsilicovolcissiabcasolcanoconmiosisdaradsisoimnoconaclosacbaissiclovociliscipababaccabadabacaonomuenpacabadabacaabazzzvclovociliscizzzyzaabacabadabacaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "pneumonoacaobadabaccabzzabaappneumonoacabadabaccababapicsilicovolcanoconiosiszabacacbadabacabayzpneumonoultramicroscoaabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoacaobadabaccabzzabaappneumonoacabadabaccababapicsilicovolcanoconiosiszabacacbadabacabayzpneumonoultramicroscoaabioacabadabaccababapicsilicovolcanoconmiosiszabapicsilicovolcanoconiosisoinoconaclovociliscipabazsisoimnoconaclovociliscipababaccabadabacaoibaaocsorcimartluonomuenpzyabacabadabcacabazsisoinoconaclovociliscipababaccabadabacaonomuenppaabazzbaccabadaboacaonomuenp"
+  },
+  {
+   "input": [
+    "zzzzabaacabadbdababaadazyzzzapneumonoultramicroscopicsilicovconiosis"
+   ],
+   "expected": "zzzzabaacabadbdababaadazyzzzapneumonoultramicroscopicsilicovconiosisoinocvociliscipocsorcimartluonomuenpazzzyzadaababadbdabacaabazzzz"
+  },
+  {
+   "input": [
+    "pneumonoacadbadabaccababapicsiliscovolcis"
+   ],
+   "expected": "pneumonoacadbadabaccababapicsiliscovolcisiclovocsiliscipababaccabadabdacaonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramiczyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconpneumonopneumonoacabadabaccababapicsilicovolcisultramicroscoabioacabadabaccababapicsilicovolcanoconiosisiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramiczyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconpneumonopneumonoacabadabaccababapicsilicovolcisultramicroscoabioacabadabaccababapicsilicovolcanoconiosisiosisoisisoinoconaclovociliscipababaccabadabacaoibaocsorcimartlusiclovociliscipababaccabadabacaonomuenponomuenpnoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "apneumonoultrapnevoaapneumonoultranmicroscopicasialicovolcanoconioosiscanoconiosimicbbaracababecarcbadabaaaaaaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisb"
+   ],
+   "expected": "apneumonoultrapnevoaapneumonoultranmicroscopicasialicovolcanoconioosiscanoconiosimicbbaracababecarcbadabaaaaaaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconiosisbsisoinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccaaaaaabadabcracebabacarabbcimisoinoconacsisooinoconaclovocilaisacipocsorcimnartluonomuenpaaovenpartluonomuenpa"
+  },
+  {
+   "input": [
+    "zbgPHBVvlHnczNWMJzzabaacabbabdabazabzyzz"
+   ],
+   "expected": "zbgPHBVvlHnczNWMJzzabaacabbabdabazabzyzzyzbazabadbabbacaabazzJMWNzcnHlvVBHPgbz"
+  },
+  {
+   "input": [
+    "RgxEE"
+   ],
+   "expected": "RgxEExgR"
+  },
+  {
+   "input": [
+    "raaacababecammmlicovolcanoconiosiabcaracabbarsr"
+   ],
+   "expected": "raaacababecammmlicovolcanoconiosiabcaracabbarsrabbacaracbaisoinoconaclovocilmmmacebabacaaar"
+  },
+  {
+   "input": [
+    "babbcaa"
+   ],
+   "expected": "babbcaacbbab"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioaocabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconicosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioaocabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconicosisbsisocinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacoaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "abacabaabacabbadabaccabaadaaaab"
+   ],
+   "expected": "abacabaabacabbadabaccabaadaaaabaaaadaabaccabadabbacabaabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscbabbcoabacabadabaccababapicsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscbabbcoabacabadabaccababapicsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscipababaccabadabacabaocbbabcsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacabammmlicovolcanoconiosiabcacs"
+   ],
+   "expected": "zzzabaacabadabacabammmlicovolcanoconiosiabcacscacbaisoinoconaclovocilmmmabacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosiccababapiabacabadabacabacsilibaad"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosiccababapiabacabadabacabacsilibaadaabiliscabacabadabacabaipababaccisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "pnrrababecrarlcanoconiosi"
+   ],
+   "expected": "pnrrababecrarlcanoconiosisoinoconaclrarcebabarrnp"
+  },
+  {
+   "input": [
+    "racabbpneumonoultramicroscopicsilicovolcnanoconiosisabecar"
+   ],
+   "expected": "racabbpneumonoultramicroscopicsilicovolcnanoconiosisabecaracebasisoinoconanclovociliscipocsorcimartluonomuenpbbacar"
+  },
+  {
+   "input": [
+    "am"
+   ],
+   "expected": "ama"
+  },
+  {
+   "input": [
+    "abaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabaammadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisd"
+   ],
+   "expected": "abaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabaammadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisdsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadammaabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpaaba"
+  },
+  {
+   "input": [
+    "pnababascopicsapneumonoultramicroscoabioacabadabaccababapicsiosisbilicovolcanoconiosis"
+   ],
+   "expected": "pnababascopicsapneumonoultramicroscoabioacabadabaccababapicsiosisbilicovolcanoconiosisoinoconaclovocilibsisoiscipababaccabadabacaoibaocsorcimartluonomuenpascipocsababanp"
+  },
+  {
+   "input": [
+    "azzaazypneumonoultramicroscoabracabbabecarioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosiszzz"
+   ],
+   "expected": "azzaazypneumonoultramicroscoabracabbabecarioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosiszzzsisoinoconaclovociliscsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoiracebabbacarbaocsorcimartluonomuenpyzaazza"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosnisaceccar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababapicsilabcicovolcanocosnisaceccaraccecasinsoconaclovocicbaliscipababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "abaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisd"
+   ],
+   "expected": "abaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisdsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpaaba"
+  },
+  {
+   "input": [
+    "apneumapneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisbacabadabacaba"
+   ],
+   "expected": "apneumapneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisbacabadabacabadabacabsisoinoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonodaabiliscabacabadabacabaipababaccabsisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomuenpamuenpa"
+  },
+  {
+   "input": [
+    "abacabadaaabacab"
+   ],
+   "expected": "abacabadaaabacabaaadabacaba"
+  },
+  {
+   "input": [
+    "baabaacabadabpabcacabaccabab"
+   ],
+   "expected": "baabaacabadabpabcacabaccababaccabacacbapbadabacaabaab"
+  },
+  {
+   "input": [
+    "baabacabadabaccabzzzabzzaadaaaaab"
+   ],
+   "expected": "baabacabadabaccabzzzabzzaadaaaaabaaaaadaazzbazzzbaccabadabacabaab"
+  },
+  {
+   "input": [
+    "baacbcacabammmlicovolcanoconiosisdabaccabaadaaaab"
+   ],
+   "expected": "baacbcacabammmlicovolcanoconiosisdabaccabaadaaaabaaaadaabaccabadsisoinoconaclovocilmmmabacacbcaab"
+  },
+  {
+   "input": [
+    "pabacabaaaabdazzabaazyzzzbaccnevammapneumonoultramicroscopicpneumonoultrpneumonoultramiroscommpnababamicroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccababapicsilabcimcovolcaanocon"
+   ],
+   "expected": "pabacabaaaabdazzabaazyzzzbaccnevammapneumonoultramicroscopicpneumonoultrpneumonoultramiroscommpnababamicroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccababapicsilabcimcovolcaanoconaaclovocmicbaliscipababaccaaacababadabacabdacbacbbabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipaocsorcimababanpmmocsorimartluonomuenprtluonomuenpcipocsorcimartluonomuenpammavenccabzzzyzaabazzadbaaaabacabap"
+  },
+  {
+   "input": [
+    "babbbrpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicrosbccoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarc"
+   ],
+   "expected": "babbbrpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicrosbccoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaoccbsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenprbbbab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadabaccababapicsilicovolcanoconiosisbbarbabrc"
+   ],
+   "expected": "pneumonoultramicroscoabacabadabaccababapicsilicovolcanoconiosisbbarbabrcrbabrabbsisoinoconaclovociliscipababaccabadabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "aabcpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosis"
+   ],
+   "expected": "aabcpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpcbaa"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabacbababacaapneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconicosisbbcacababapicsilibad"
+   ],
+   "expected": "apneumonoultramicroscozzabaazabacacbadabacabayzzzabioacabadabacbababacaapneumonoultramicroscoabioacabadabaccababapicsilicovolcapnababamicroscopicsilicovolcanoconiosisnoconicosisbbcacababapicsilibadabiliscipababacacbbsisocinoconsisoinoconaclovociliscipocsorcimababanpaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpaacabababcabadabacaoibazzzyabacabadabcacabazaabazzocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "azzabaaazyzzz"
+   ],
+   "expected": "azzabaaazyzzzyzaaabazza"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovlolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovlolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababacsisoinoconaclovocilisisoinoconaclolvocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenpscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmliolcanoconiosiabca"
+   ],
+   "expected": "zzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmliolcanoconiosiabcacbaisoinoconacloilmmmabsiclovociliscipababaccabadabacaonomuenpacabadabacaabazzz"
+  },
+  {
+   "input": [
+    "pabaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapbicsilabcicovolcanoconiosisdnnn"
+   ],
+   "expected": "pabaapneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapbicsilabcicovolcanoconiosisdnnndsisoinoconaclovocicbaliscibpababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpaabap"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsiliecovolzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadasilicovolcanoconmiosiszcanoconiosis"
+   ],
+   "expected": "pneumonoacabadabaccababapicsiliecovolzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadasilicovolcanoconmiosiszcanoconiosisoinoconaczsisoimnoconaclovocilisadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzlovoceiliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "pmppp"
+   ],
+   "expected": "pmpppmp"
+  },
+  {
+   "input": [
+    "UBBBI"
+   ],
+   "expected": "UBBBIBBBU"
+  },
+  {
+   "input": [
+    "raracUBUIecarcabaacabadabacabaecar"
+   ],
+   "expected": "raracUBUIecarcabaacabadabacabaecaraceabacabadabacaabacraceIUBUcarar"
+  },
+  {
+   "input": [
+    "cpbabbc"
+   ],
+   "expected": "cpbabbcbbabpc"
+  },
+  {
+   "input": [
+    "rnpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "rnpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluocnomuenpnr"
+  },
+  {
+   "input": [
+    "pbpneumonoacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pbpneumonoacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaonomuenpbp"
+  },
+  {
+   "input": [
+    "pneumonoultramicrpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecarroscoabiacaracabazzabaazabacacbaddabacabayzpneumonoultramicroscoabioacabadabaccababapiocsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiosiabcas"
+   ],
+   "expected": "pneumonoultramicrpneumoncoultramicroscoabacabadabaccababapicsbaasbaacabadabcabaccababilacbcicovolcanoconiosisacecarroscoabiacaracabazzabaazabacacbaddabacabayzpneumonoultramicroscoabioacabadabaccababapiocsilicovolcanoconmiosiszbecarbadabaccilicovolcanoconiosiabcasacbaisoinoconaclovociliccabadabracebzsisoimnoconaclovociliscoipababaccabadabacaoibaocsorcimartluonomuenpzyabacabaddabcacabazaabazzabacaracaibaocsorracecasisoinoconaclovocicbcalibabaccabacbadabacaabsaabscipababaccabadabacabaocsorcimartluocnomuenprcimartluonomuenp"
+  },
+  {
+   "input": [
+    "aUBIzzbabaazyzzzbacacbadabacabcababaad"
+   ],
+   "expected": "aUBIzzbabaazyzzzbacacbadabacabcababaadaababacbacabadabcacabzzzyzaababzzIBUa"
+  },
+  {
+   "input": [
+    "aapneumonoultranmicpneumonoultramicroscopicsilicovolcanoconiosiroscopconiosis"
+   ],
+   "expected": "aapneumonoultranmicpneumonoultramicroscopicsilicovolcanoconiosiroscopconiosisoinocpocsorisoinoconaclovociliscipocsorcimartluonomuenpcimnartluonomuenpaa"
+  },
+  {
+   "input": [
+    "pneumonoultrpneumonoultramiroscommpnababamicbbaracababecarcroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccsababapicsilabcimcovolcaanocon"
+   ],
+   "expected": "pneumonoultrpneumonoultramiroscommpnababamicbbaracababecarcroscoapicsilicovolcanoconiosisPpicsilicovolcanoaosisamicroscoababbcabcadbacabadababacaaaccsababapicsilabcimcovolcaanoconaaclovocmicbaliscipababasccaaacababadabacabdacbacbbabaocsorcimasisoaonaclovociliscipPsisoinoconaclovociliscipaocsorcracebabacarabbcimababanpmmocsorimartluonomuenprtluonomuenp"
+  },
+  {
+   "input": [
+    "racababecaazzabaazabacacbadabacabazz"
+   ],
+   "expected": "racababecaazzabaazabacacbadabacabazzabacabadabcacabazaabazzaacebabacar"
+  },
+  {
+   "input": [
+    "pneumonoultramicaroscoabioacabadabaccababapicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicaroscoabioacabadabaccababapicsilicovolcanoconiosisoinoconaclovociliscipababaccabadabacaoibaocsoracimartluonomuenp"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadbabbbrpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcabaccababapicsilicovolcanoconniabaacabadabacabaosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadbabbbrpneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcabaccababapicsilicovolcanoconniabaacabadabacabaosisbsisoabacabadabacaabainnoconaclovociliscipababaccabacradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenprbbbabdabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "aapneumonoultranmicroscopicasiailicovolcanoconiosis"
+   ],
+   "expected": "aapneumonoultranmicroscopicasiailicovolcanoconiosisoinoconaclovociliaisacipocsorcimnartluonomuenpaa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsicnanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscopicsicnanoconiosisoinoconanciscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadabaaaaaaccababapicsilicovolcapnababamicroscopicsaapneumonoultranmicroscopicasiailicovolcanoconiosisilicovolcanoconiosisnoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadabaaaaaaccababapicsilicovolcapnababamicroscopicsaapneumonoultranmicroscopicasiailicovolcanoconiosisilicovolcanoconiosisnoconiosisbsisoinoconsisoinoconaclovocilisisoinoconaclovociliaisacipocsorcimnartluonomuenpaascipocsorcimababanpaclovociliscipababaccaaaaaabadabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "reabaecraaarbazzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcad"
+   ],
+   "expected": "reabaecraaarbazzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcadacbaisoinoconaclovocilmmmabsiclovociliscipababaccabadabacaonomuenpacabadabacaabazzzabraaarceabaer"
+  },
+  {
+   "input": [
+    "pzzabaazabacacbadabacabayzbabadpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosisznnn"
+   ],
+   "expected": "pzzabaazabacacbadabacabayzbabadpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosisznnnzsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpdababzyabacabadabcacabazaabazzp"
+  },
+  {
+   "input": [
+    "pnababamicroscopicsilaaazzzabzaacabbabdabazabzyzzzanoconiosis"
+   ],
+   "expected": "pnababamicroscopicsilaaazzzabzaacabbabdabazabzyzzzanoconiosisoinoconazzzyzbazabadbabbacaazbazzzaaaliscipocsorcimababanp"
+  },
+  {
+   "input": [
+    "reabaecraarbaaad"
+   ],
+   "expected": "reabaecraarbaaadaaabraarceabaer"
+  },
+  {
+   "input": [
+    "aracabbpneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsiliaapneumonoultranmicroscopicasiailicovolcanoconiosiscovconiosiscsilicovolcanoconiosisabecar"
+   ],
+   "expected": "aracabbpneumonoultramicroscoabioacabadabaccababapipneumonoultramicroscopicsiliaapneumonoultranmicroscopicasiailicovolcanoconiosiscovconiosiscsilicovolcanoconiosisabecaracebasisoinoconaclovociliscsisoinocvocsisoinoconaclovociliaisacipocsorcimnartluonomuenpaailiscipocsorcimartluonomuenpipababaccabadabacaoibaocsorcimartluonomuenpbbacara"
+  },
+  {
+   "input": [
+    "pneumonoultnramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultnramicroscoabioacabadabaccababapipneumonoultramicroscopicsilicovconiosiscsilicovolcanoconiosisoinoconaclovociliscsisoinocvociliscipocsorcimartluonomuenpipababaccabadabacaoibaocsorcimarntluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicRgxEovolcanoconiosisicovolcanoconmiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicRgxEovolcanoconiosisicovolcanoconmiosisoimnoconaclovocisisoinoconaclovoExgRcicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzzazbzz"
+   ],
+   "expected": "zzzzazbzzbzazzzz"
+  },
+  {
+   "input": [
+    "aaabababbaracababecarcrnpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "aaabababbaracababecarcrnpneumoncoultramicroscoabacabadabaccababapicsilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbaliscipababaccabadabacabaocsorcimartluocnomuenpnrcracebabacarabbababaaa"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscobioacabadabaccababapicsilicovolcapnabaobamicroscopicsilicovolcanoconiosisnoconiosisb"
+   ],
+   "expected": "apneumonoultramicroscobioacabadabaccababapicsilicovolcapnabaobamicroscopicsilicovolcanoconiosisnoconiosisbsisoinoconsisoinoconaclovociliscipocsorcimaboabanpaclovociliscipababaccabadabacaoibocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "RgxErpneumonoultramicroscoabacasbadabaccababapicsilabcicovolcanobabbcconiosisacecar"
+   ],
+   "expected": "RgxErpneumonoultramicroscoabacasbadabaccababapicsilabcicovolcanobabbcconiosisacecaracecasisoinoccbbabonaclovocicbaliscipababaccabadabsacabaocsorcimartluonomuenprExgR"
+  },
+  {
+   "input": [
+    "pneumonoulrpneumonoultramicroscoabacabadabpneumonoultramicroscoabibabecarbadabaccababapicsilicovolcanoconiosiabcasaccababapicsilabcicovolcanocosniosisaceccartramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoulrpneumonoultramicroscoabacabadabpneumonoultramicroscoabibabecarbadabaccababapicsilicovolcanoconiosiabcasaccababapicsilabcicovolcanocosniosisaceccartramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartraccecasisoinsoconaclovocicbaliscipababaccasacbaisoinoconaclovociliscipababaccabadabracebabibaocsorcimartluonomuenpbadabacabaocsorcimartluonomuenprluonomuenp"
+  },
+  {
+   "input": [
+    "mmpinababamicroscsilicovolcanocooniosisP"
+   ],
+   "expected": "mmpinababamicroscsilicovolcanocooniosisPsisoinooconaclovociliscsorcimababanipmm"
+  },
+  {
+   "input": [
+    "opneumonoultramicnroscoabacabadabaccababapicsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "opneumonoultramicnroscoabacabadabaccababapicsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscipababaccabadabacabaocsorncimartluonomuenpo"
+  },
+  {
+   "input": [
+    "abacaba"
+   ],
+   "expected": "abacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabbbabaabcadaccababapicsilabcicovlolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpneumonoacaobadabaccabzzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabapicspneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabbbabaabcadaccababapicsilabcicovlolcanoconiosisilicovolcanoconiosiscababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababacsisoinoconaclovocilisisoinoconaclolvocicbaliscipababaccadacbaababbbasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenpscipabazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzbaccabadaboacaonomuenpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pnababascopicsapneumonoultramicroscoabioacabnadabaccababapicsiosisbilicovolcanoconiosis"
+   ],
+   "expected": "pnababascopicsapneumonoultramicroscoabioacabnadabaccababapicsiosisbilicovolcanoconiosisoinoconaclovocilibsisoiscipababaccabadanbacaoibaocsorcimartluonomuenpascipocsababanp"
+  },
+  {
+   "input": [
+    "babarbabecarc"
+   ],
+   "expected": "babarbabecarcracebabrabab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacabaabacabadabaccabaadaaabnoconiosisabaccaababapicsilabcicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumoccababapzzzabaacabadabacabaazyzzzicsilicovolaaacabaabacabadabaccabaadaaabnoconiosisabaccaababapicsilabcicovolcanoconiosisoinoconaclovocicbaliscipababaaccabasisoinoconbaaadaabaccabadabacabaabacaaalovociliscizzzyzaabacabadabacaabazzzpababaccomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicnroscoabacabadabaccababapicsilabcicbabadovbolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicnroscoabacabadabaccababapicsilabcicbabadovbolcanoconiosisoinoconaclobvodababcicbaliscipababaccabadabacabaocsorncimartluonomuenp"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababapicsilabcicovcolcanocosniosisacecar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababapicsilabcicovcolcanocosniosisacecaracecasisoinsoconaclocvocicbaliscipababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "rrpneumonoultramicroscoabacabadabaccababapicsilabcicovoabacabadaaabacabalcanobabbcconiosisacecaracabIuyepBBabecaar"
+   ],
+   "expected": "rrpneumonoultramicroscoabacabadabaccababapicsilabcicovoabacabadaaabacabalcanobabbcconiosisacecaracabIuyepBBabecaaraacebaBBpeyuIbacaracecasisoinoccbbabonaclabacabaaadabacabaovocicbaliscipababaccabadabacabaocsorcimartluonomuenprr"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabacabadpneumocpnabaccababapicsilicovolcisultramicroscoabioacabadabaccababapicsilicovolcanoconiosisiosis"
+   ],
+   "expected": "pneumonoultramicroscoabacabadpneumocpnabaccababapicsilicovolcisultramicroscoabioacabadabaccababapicsilicovolcanoconiosisiosisoisisoinoconaclovociliscipababaccabadabacaoibaocsorcimartlusiclovociliscipababaccabanpcomuenpdabacabaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abaacabcadabacaba"
+   ],
+   "expected": "abaacabcadabacabadacbacaaba"
+  },
+  {
+   "input": [
+    "zzzabaacabammpnababamicrobaabacabadabaccabaadaaabcovzzabzzolcanoconiosisPbdababaadazyzzz"
+   ],
+   "expected": "zzzabaacabammpnababamicrobaabacabadabaccabaadaaabcovzzabzzolcanoconiosisPbdababaadazyzzzyzadaababadbPsisoinoconaclozzbazzvocbaaadaabaccabadabacabaaborcimababanpmmabacaabazzz"
+  },
+  {
+   "input": [
+    "abammpreabaecraaarbazzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcadnaaaaababamicroscsilicovolcanoconiosisP"
+   ],
+   "expected": "abammpreabaecraaarbazzzabaacabadabacapneumonoacabadabaccababapicsilicovolcisbammmlicovolcanoconiosiabcadnaaaaababamicroscsilicovolcanoconiosisPsisoinoconaclovociliscsorcimababaaaaandacbaisoinoconaclovocilmmmabsiclovociliscipababaccabadabacaonomuenpacabadabacaabazzzabraaarceabaerpmmaba"
+  },
+  {
+   "input": [
+    "panebaabacabadabaccabaadaaabumonoultramicroscopicsilicovconiosis"
+   ],
+   "expected": "panebaabacabadabaccabaadaaabumonoultramicroscopicsilicovconiosisoinocvociliscipocsorcimartluonomubaaadaabaccabadabacabaabenap"
+  },
+  {
+   "input": [
+    "pneumonoacabadabaccababapicsiliscaadovolcis"
+   ],
+   "expected": "pneumonoacabadabaccababapicsiliscaadovolcisiclovodaacsiliscipababaccabadabacaonomuenp"
+  },
+  {
+   "input": [
+    "baabaacabadabcabacbazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabbacabab"
+   ],
+   "expected": "baabaacabadabcabacbazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabbacababacabbazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzabcabacbadabacaabaab"
+  },
+  {
+   "input": [
+    "pnevolcanocoabcaniobabbceabcadsi"
+   ],
+   "expected": "pnevolcanocoabcaniobabbceabcadsisdacbaecbbaboinacbaoconaclovenp"
+  },
+  {
+   "input": [
+    "reabaecraaarbaad"
+   ],
+   "expected": "reabaecraaarbaadaabraaarceabaer"
+  },
+  {
+   "input": [
+    "pnzzzabaacapneumonoulrpneumonoultramicroscoabacabadabpneumonoultramicroscoabibabecarbadabaccababapicsilicovolcanoconiosiabcasaccababapicsilabcicovolcanocosniosisaceccartramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadapneumapneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisbacabadabacabaabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosiscanoconiosis"
+   ],
+   "expected": "pnzzzabaacapneumonoulrpneumonoultramicroscoabacabadabpneumonoultramicroscoabibabecarbadabaccababapicsilicovolcanoconiosiabcasaccababapicsilabcicovolcanocosniosisaceccartramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadapneumapneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadonoultramicroscoabacabadabaccababapicsilabcimcovolcanoconiosisbacabadabacabaabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosiscanoconiosisoinoconacsisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabaabacabadabacabsisoinoconaclovocmicbaliscipababaccabadabacabaocsorcimartluonodaabiliscabacabadabacabaipababaccabsisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomuenpamuenpadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartraccecasisoinsoconaclovocicbaliscipababaccasacbaisoinoconaclovociliscipababaccabadabracebabibaocsorcimartluonomuenpbadabacabaocsorcimartluonomuenprluonomuenpacaabazzznp"
+  },
+  {
+   "input": [
+    "ddbaayzzzabaacabadabacabaazyzzzbacabadabcabacaaab"
+   ],
+   "expected": "ddbaayzzzabaacabadabacabaazyzzzbacabadabcabacaaabaaacabacbadabacabzzzyzaabacabadabacaabazzzyaabdd"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiospiccababapiabacabadabacabacsilibaad"
+   ],
+   "expected": "apneumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiospiccababapiabacabadabacabacsilibaadaabiliscabacabadabacabaipababaccipsoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "rpneumonoultramicroscoabacabadabaccababappicsilabcicovcolcanocosniosisacecar"
+   ],
+   "expected": "rpneumonoultramicroscoabacabadabaccababappicsilabcicovcolcanocosniosisacecaracecasisoinsoconaclocvocicbaliscippababaccabadabacabaocsorcimartluonomuenpr"
+  },
+  {
+   "input": [
+    "pneumonnoacabadabaccabapicsiliscaadovolcis"
+   ],
+   "expected": "pneumonnoacabadabaccabapicsiliscaadovolcisiclovodaacsiliscipabaccabadabacaonnomuenp"
+  },
+  {
+   "input": [
+    "mmmlicovolrpneumonoultramicroscoabacabadabaccabocosniosisacecarcanoconiosis"
+   ],
+   "expected": "mmmlicovolrpneumonoultramicroscoabacabadabaccabocosniosisacecarcanoconiosisoinoconacracecasisoinsocobaccabadabacabaocsorcimartluonomuenprlovocilmmm"
+  },
+  {
+   "input": [
+    "zzzabaacabbabdabazabzzz"
+   ],
+   "expected": "zzzabaacabbabdabazabzzzbazabadbabbacaabazzz"
+  },
+  {
+   "input": [
+    "rpneumoncoultramicroscoabacabadabaccababappicsbaabaacabadabcaabaccababilabcicovolcanoconiosisacecar"
+   ],
+   "expected": "rpneumoncoultramicroscoabacabadabaccababappicsbaabaacabadabcaabaccababilabcicovolcanoconiosisacecaracecasisoinoconaclovocicbalibabaccabaacbadabacaabaabscippababaccabadabacabaocsorcimartluocnomuenpr"
+  },
+  {
+   "input": [
+    "baasbaacabadabcabacbazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabbacabab"
+   ],
+   "expected": "baasbaacabadabcabacbazzabaazabacacbadabacabayzpneumonoultramicroscoabioacabadabaccababapicsilicovolcanoconmiosiszabbacababacabbazsisoimnoconaclovociliscipababaccabadabacaoibaocsorcimartluonomuenpzyabacabadabcacabazaabazzabcabacbadabacaabsaab"
+  },
+  {
+   "input": [
+    "opneumonoultramicnrobabbbrpneumonoultrasmicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcsilabcicbabadovolcanoconiosis"
+   ],
+   "expected": "opneumonoultramicnrobabbbrpneumonoultrasmicroscoabioacabadabaccababapicsilpneumonoultramicroscoabacabadpneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzzicsilicovolaaacanoconiosisabaccababapicsilabcicovolcanoconiosisicovolcanoconmiosisdarcsilabcicbabadovolcanoconiosisoinoconaclovodababcicbaliscradsisoimnoconaclovocisisoinoconaclovocicbaliscipababaccabasisoinoconacaaalovociliscizzzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpdabacabaocsorcimartluonomuenpliscipababaccabadabacaoibaocsorcimsartluonomuenprbbbaborncimartluonomuenpo"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoasbacabadrpneumoncoultramicroscoabacabapneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsiliconoconiosisaccababapicsilabcimcocanocon"
+   ],
+   "expected": "pneumonoultramicroscoasbacabadrpneumoncoultramicroscoabacabapneumonoultramicroscoabioacabadabaccababapzzzabaacabadabacabaazyzzizicsiliconoconiosisaccababapicsilabcimcocanoconacocmicbaliscipababaccasisoinoconociliscizizzyzaabacabadabacaabazzzpababaccabadabacaoibaocsorcimartluonomuenpabacabaocsorcimartluocnomuenprdabacabsaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "zzzabzaacababdabazyzzz"
+   ],
+   "expected": "zzzabzaacababdabazyzzzyzabadbabacaazbazzz"
+  },
+  {
+   "input": [
+    "ddbaabacabadabcabacabab"
+   ],
+   "expected": "ddbaabacabadabcabacababacabacbadabacabaabdd"
+  },
+  {
+   "input": [
+    "abadaapnracababecaareumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadbaababaabacabadabcabacaabcabadabacaacaba"
+   ],
+   "expected": "abadaapnracababecaareumonoultramicroscoabioacabadbapneumonoultramicroscopicsilicovolcanoconiosisbaccababapiabacabadabacabacsilibaadbaababaabacabadabcabacaabcabadabacaacabadabacbaacabacbadabacabaababaabdaabiliscabacabadabacabaipababaccabsisoinoconaclovociliscipocsorcimartluonomuenpabdabacaoibaocsorcimartluonomueraacebabacarnpaadaba"
+  },
+  {
+   "input": [
+    "zzyzazyzzz"
+   ],
+   "expected": "zzyzazyzzzyzazyzz"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopneumonoultramicrooscopicsicnanoconiosisabacabadabaccababapicsilabcimcovolcanocon"
+   ],
+   "expected": "pneumonoultramicroscopneumonoultramicrooscopicsicnanoconiosisabacabadabaccababapicsilabcimcovolcanoconaclovocmicbaliscipababaccabadabacabasisoinoconanciscipocsoorcimartluonomuenpocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "baabacabadabacbcab"
+   ],
+   "expected": "baabacabadabacbcabadabacabaab"
+  },
+  {
+   "input": [
+    "pneumonoultramsiroscopicsilicovolcanoaosis"
+   ],
+   "expected": "pneumonoultramsiroscopicsilicovolcanoaosisoaonaclovociliscipocsorismartluonomuenp"
+  },
+  {
+   "input": [
+    "rraraapneumonoultranmicroscopicasiailicovolcanoconiosis"
+   ],
+   "expected": "rraraapneumonoultranmicroscopicasiailicovolcanoconiosisoinoconaclovociliaisacipocsorcimnartluonomuenpaararr"
+  },
+  {
+   "input": [
+    "pneuababapdmonoultramicrosis"
+   ],
+   "expected": "pneuababapdmonoultramicrosisorcimartluonomdpababauenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscoabioaacabadabaccababapicsilbicovolcanoconmcanoconiosisnoconoiommmmsisbiosis"
+   ],
+   "expected": "pneumonoultramicroscoabioaacabadabaccababapicsilbicovolcanoconmcanoconiosisnoconoiommmmsisbiosisoibsismmmmoionoconsisoinoconacmnoconaclovocibliscipababaccabadabacaaoibaocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "yyyy"
+   ],
+   "expected": "yyyy"
+  },
+  {
+   "input": [
+    "ababbaba"
+   ],
+   "expected": "ababbaba"
+  },
+  {
+   "input": [
+    "xyyyx"
+   ],
+   "expected": "xyyyx"
+  },
+  {
+   "input": [
+    "A man, a plan, a canal, Panama!"
+   ],
+   "expected": "A man, a plan, a canal, Panama!amanaP ,lanac a ,nalp a ,nam A"
+  },
+  {
+   "input": [
+    "aaaaaaaabac"
+   ],
+   "expected": "aaaaaaaabacabaaaaaaaa"
+  },
+  {
+   "input": [
+    "abcdedcba"
+   ],
+   "expected": "abcdedcba"
+  },
+  {
+   "input": [
+    "l4v4l4c4"
+   ],
+   "expected": "l4v4l4c4l4v4l"
+  },
+  {
+   "input": [
+    "abacabadabacba"
+   ],
+   "expected": "abacabadabacbabcabadabacaba"
+  },
+  {
+   "input": [
+    "zzzzazyzzz"
+   ],
+   "expected": "zzzzazyzzzyzazzzz"
+  },
+  {
+   "input": [
+    "abacabadabacbaa"
+   ],
+   "expected": "abacabadabacbaabcabadabacaba"
+  },
+  {
+   "input": [
+    "abababadabacabadabacba"
+   ],
+   "expected": "abababadabacabadabacbabcabadabacabadabababa"
+  },
+  {
+   "input": [
+    "abacabadabacab"
+   ],
+   "expected": "abacabadabacaba"
+  },
+  {
+   "input": [
+    "abacabadabacabaabc"
+   ],
+   "expected": "abacabadabacabaabcbaabacabadabacaba"
+  },
+  {
+   "input": [
+    "abaabacabadabacabaaaaaaa"
+   ],
+   "expected": "abaabacabadabacabaaaaaaabacabadabacabaaba"
+  },
+  {
+   "input": [
+    "ababaabacabadabacabaaaaaaaacabadabacaba"
+   ],
+   "expected": "ababaabacabadabacabaaaaaaaacabadabacabadabacaaaaaaaabacabadabacabaababa"
+  },
+  {
+   "input": [
+    "zzzzazyz"
+   ],
+   "expected": "zzzzazyzazzzz"
+  },
+  {
+   "input": [
+    "abacabadaaaaaabacba"
+   ],
+   "expected": "abacabadaaaaaabacbabcabaaaaaadabacaba"
+  },
+  {
+   "input": [
+    "abacabadabacabacabadabacabaabcaba"
+   ],
+   "expected": "abacabadabacabacabadabacabaabcabacbaabacabadabacabacabadabacaba"
+  },
+  {
+   "input": [
+    "bab"
+   ],
+   "expected": "bab"
+  },
+  {
+   "input": [
+    "pnebabumonoultramicroscopicsilicovolcanoconiosis"
+   ],
+   "expected": "pnebabumonoultramicroscopicsilicovolcanoconiosisoinoconaclovociliscipocsorcimartluonomubabenp"
+  },
+  {
+   "input": [
+    "pneumonoultramicrosracecarcopicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicrosracecarcopicsilicovolcanoconiosisoinoconaclovociliscipocracecarsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abacaabadabacabaabc"
+   ],
+   "expected": "abacaabadabacabaabcbaabacabadabaacaba"
+  },
+  {
+   "input": [
+    "babaabcd"
+   ],
+   "expected": "babaabcdcbaabab"
+  },
+  {
+   "input": [
+    "racecaabacabadaaaaaabacbar"
+   ],
+   "expected": "racecaabacabadaaaaaabacbarabcabaaaaaadabacabaacecar"
+  },
+  {
+   "input": [
+    "bbab"
+   ],
+   "expected": "bbabb"
+  },
+  {
+   "input": [
+    "abacabzzzzazyzzbabadadaabacabaabc"
+   ],
+   "expected": "abacabzzzzazyzzbabadadaabacabaabcbaabacabaadadababzzyzazzzzbacaba"
+  },
+  {
+   "input": [
+    "abacabadabacaabadabacabaabcaba"
+   ],
+   "expected": "abacabadabacaabadabacabaabcabacbaabacabadabaacabadabacaba"
+  },
+  {
+   "input": [
+    "babb"
+   ],
+   "expected": "babbab"
+  },
+  {
+   "input": [
+    "zzzazyabcz"
+   ],
+   "expected": "zzzazyabczcbayzazzz"
+  },
+  {
+   "input": [
+    "abacaabadabacabaabac"
+   ],
+   "expected": "abacaabadabacabaabacabadabaacaba"
+  },
+  {
+   "input": [
+    "bazzzzazyzzzbaaabcd"
+   ],
+   "expected": "bazzzzazyzzzbaaabcdcbaaabzzzyzazzzzab"
+  },
+  {
+   "input": [
+    "abaaabacabadaacabaaaaaaa"
+   ],
+   "expected": "abaaabacabadaacabaaaaaaabacaadabacabaaaba"
+  },
+  {
+   "input": [
+    "abababadabacabadabacbabacabadabacbaa"
+   ],
+   "expected": "abababadabacabadabacbabacabadabacbaabcabadabacababcabadabacabadabababa"
+  },
+  {
+   "input": [
+    "zzzzazyzzzazyzzzz"
+   ],
+   "expected": "zzzzazyzzzazyzzzzyzazzzyzazzzz"
+  },
+  {
+   "input": [
+    "abacabadabacbaabacabadabacabaa"
+   ],
+   "expected": "abacabadabacbaabacabadabacabaabcabadabacaba"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabc"
+   ],
+   "expected": "abababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcbaabacabadabacaabacabadabacaaaaaaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovolcanocovniosis"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovolcanocovniosisoinvoconaclovociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "bb"
+   ],
+   "expected": "bb"
+  },
+  {
+   "input": [
+    "abbab"
+   ],
+   "expected": "abbabba"
+  },
+  {
+   "input": [
+    "aaaaabb"
+   ],
+   "expected": "aaaaabbaaaaa"
+  },
+  {
+   "input": [
+    "ababazzzazyzzzabadabacba"
+   ],
+   "expected": "ababazzzazyzzzabadabacbabcabadabazzzyzazzzababa"
+  },
+  {
+   "input": [
+    "raabacaabadabacabaabcceca"
+   ],
+   "expected": "raabacaabadabacabaabccecaceccbaabacabadabaacabaar"
+  },
+  {
+   "input": [
+    "racecaabacababdaaaaaabacbar"
+   ],
+   "expected": "racecaabacababdaaaaaabacbarabcabaaaaaadbabacabaacecar"
+  },
+  {
+   "input": [
+    "abacabadabacabacabadabacabaabcabaaabab"
+   ],
+   "expected": "abacabadabacabacabadabacabaabcabaaababaaabacbaabacabadabacabacabadabacaba"
+  },
+  {
+   "input": [
+    "baab"
+   ],
+   "expected": "baab"
+  },
+  {
+   "input": [
+    "abb"
+   ],
+   "expected": "abba"
+  },
+  {
+   "input": [
+    "abacaabadabacbaa"
+   ],
+   "expected": "abacaabadabacbaabcabadabaacaba"
+  },
+  {
+   "input": [
+    "abababadabacabadpnebabumonoultramicroscopicsilicovolcanoconiosisabacbabacabadabacbaa"
+   ],
+   "expected": "abababadabacabadpnebabumonoultramicroscopicsilicovolcanoconiosisabacbabacabadabacbaabcabadabacababcabasisoinoconaclovociliscipocsorcimartluonomubabenpdabacabadabababa"
+  },
+  {
+   "input": [
+    "pneumonoultramicrosracecarcoipicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicrosracecarcoipicsilicovolcanoconiosisoinoconaclovociliscipiocracecarsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abacaabaabacabadabacabadabacbaa"
+   ],
+   "expected": "abacaabaabacabadabacabadabacbaabcabadabacabadabacabaabaacaba"
+  },
+  {
+   "input": [
+    "dbabaaabcd"
+   ],
+   "expected": "dbabaaabcdcbaaababd"
+  },
+  {
+   "input": [
+    "aabacabadabacbaabacabadabacab"
+   ],
+   "expected": "aabacabadabacbaabacabadabacabaabcabadabacabaa"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabbbaaaaaaaacabadabacabaacabadabacabaabc"
+   ],
+   "expected": "abababaabacabadabacabbbaaaaaaaacabadabacabaacabadabacabaabcbaabacabadabacaabacabadabacaaaaaaaabbbacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacabaabc"
+   ],
+   "expected": "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacabaabcbaabacabadabacaabacabadabacaaaaadcbaababaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "abacabadabaca"
+   ],
+   "expected": "abacabadabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramabaaabacabadaacabaaaaaaaicrosracecarcopicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramabaaabacabadaacabaaaaaaaicrosracecarcopicsilicovolcanoconiosisoinoconaclovociliscipocracecarsorciaaaaaaabacaadabacabaaabamartluonomuenp"
+  },
+  {
+   "input": [
+    "bbbad"
+   ],
+   "expected": "bbbadabbb"
+  },
+  {
+   "input": [
+    "abaabacbbbadabadabacabaaaaaaa"
+   ],
+   "expected": "abaabacbbbadabadabacabaaaaaaabacabadabadabbbcabaaba"
+  },
+  {
+   "input": [
+    "H"
+   ],
+   "expected": "H"
+  },
+  {
+   "input": [
+    "ababaabacabadabacaabadabacabaabcababadabacabadabacba"
+   ],
+   "expected": "ababaabacabadabacaabadabacabaabcababadabacabadabacbabcabadabacabadababacbaabacabadabaacabadabacabaababa"
+  },
+  {
+   "input": [
+    "zabacabadabacaabadabacabaabcabazz"
+   ],
+   "expected": "zabacabadabacaabadabacabaabcabazzabacbaabacabadabaacabadabacabaz"
+  },
+  {
+   "input": [
+    "zzzzaabacabadabacabacabadabacabaabcabazyz"
+   ],
+   "expected": "zzzzaabacabadabacabacabadabacabaabcabazyzabacbaabacabadabacabacabadabacabaazzzz"
+  },
+  {
+   "input": [
+    "bbabbab"
+   ],
+   "expected": "bbabbabb"
+  },
+  {
+   "input": [
+    "ababb"
+   ],
+   "expected": "ababbaba"
+  },
+  {
+   "input": [
+    "zzzzazracecaabacabadaaaaaabacbaryz"
+   ],
+   "expected": "zzzzazracecaabacabadaaaaaabacbaryzyrabcabaaaaaadabacabaacecarzazzzz"
+  },
+  {
+   "input": [
+    "abaababazzzzazyzzzbaaabcdcabadabacabaaaaaaa"
+   ],
+   "expected": "abaababazzzzazyzzzbaaabcdcabadabacabaaaaaaabacabadabacdcbaaabzzzyzazzzzababaaba"
+  },
+  {
+   "input": [
+    "abacaaabadabacbaa"
+   ],
+   "expected": "abacaaabadabacbaabcabadabaaacaba"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabbbaaaaaaaacaabadabacabaacabadabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcbaabc"
+   ],
+   "expected": "abababaabacabadabacabbbaaaaaaaacaabadabacabaacabadabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcbaabcbaabacabadabacaabacabadabacaaaaaaaabacabadabacabaabababadabacaabacabadabaacaaaaaaaabbbacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "abzzzzazyabacabadabacbaazzzazyzzzzbadabacba"
+   ],
+   "expected": "abzzzzazyabacabadabacbaazzzazyzzzzbadabacbabcabadabzzzzyzazzzaabcabadabacabayzazzzzba"
+  },
+  {
+   "input": [
+    "bbd"
+   ],
+   "expected": "bbdbb"
+  },
+  {
+   "input": [
+    "bbaabacaabaabacabadabacabadabacbaa"
+   ],
+   "expected": "bbaabacaabaabacabadabacabadabacbaabcabadabacabadabacabaabaacabaabb"
+  },
+  {
+   "input": [
+    "babaad"
+   ],
+   "expected": "babaadaabab"
+  },
+  {
+   "input": [
+    "FBaYOc"
+   ],
+   "expected": "FBaYOcOYaBF"
+  },
+  {
+   "input": [
+    "abaababaabacabadabacabaaababaabcdaaaaacabadabacababacabaabc"
+   ],
+   "expected": "abaababaabacabadabacabaaababaabcdaaaaacabadabacababacabaabcbaabacababacabadabacaaaaadcbaababaaabacabadabacabaababaaba"
+  },
+  {
+   "input": [
+    "abababadabacaabacabadabacabacabadabacabaabcabaaababbadpnebabumonoultramicroscopicsilicovolcanoconiosisabacbabacabadabacbaa"
+   ],
+   "expected": "abababadabacaabacabadabacabacabadabacabaabcabaaababbadpnebabumonoultramicroscopicsilicovolcanoconiosisabacbabacabadabacbaabcabadabacababcabasisoinoconaclovociliscipocsorcimartluonomubabenpdabbabaaabacbaabacabadabacabacabadabacabaacabadabababa"
+  },
+  {
+   "input": [
+    "abacabzzzzazyzzbabadadaabacabadabacabaaabacabaabc"
+   ],
+   "expected": "abacabzzzzazyzzbabadadaabacabadabacabaaabacabaabcbaabacabaaabacabadabacabaadadababzzyzazzzzbacaba"
+  },
+  {
+   "input": [
+    "abacabacaabadabacbaaacbaa"
+   ],
+   "expected": "abacabacaabadabacbaaacbaabcaaabcabadabaacabacaba"
+  },
+  {
+   "input": [
+    "zzzzaabacabadabacabacabadabacabaabcbazyz"
+   ],
+   "expected": "zzzzaabacabadabacabacabadabacabaabcbazyzabcbaabacabadabacabacabadabacabaazzzz"
+  },
+  {
+   "input": [
+    "zzzzazyzz"
+   ],
+   "expected": "zzzzazyzzyzazzzz"
+  },
+  {
+   "input": [
+    "abacabadabacaabacaaabadabacbaa"
+   ],
+   "expected": "abacabadabacaabacaaabadabacbaabcabadabaaacabaacabadabacaba"
+  },
+  {
+   "input": [
+    "abaabacbbbadabadabbdbacabaaaaaaa"
+   ],
+   "expected": "abaabacbbbadabadabbdbacabaaaaaaabacabdbbadabadabbbcabaaba"
+  },
+  {
+   "input": [
+    "babracecaabacabadaaaaaabacbar"
+   ],
+   "expected": "babracecaabacabadaaaaaabacbarabcabaaaaaadabacabaacecarbab"
+  },
+  {
+   "input": [
+    "abzzzzazyzzzazyzzzzacabadabacabacabadabacabaabcabaaabab"
+   ],
+   "expected": "abzzzzazyzzzazyzzzzacabadabacabacabadabacabaabcabaaababaaabacbaabacabadabacabacabadabacazzzzyzazzzyzazzzzba"
+  },
+  {
+   "input": [
+    "abacaabbbadabacab"
+   ],
+   "expected": "abacaabbbadabacabadabbbaacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicovolcanoconiosisoinoconaclovociliscipocracecarrabcabaaaaaadabacabaacecarbabrcimartluonomuenp"
+  },
+  {
+   "input": [
+    "raabacabadabacabacabadabacabaabcabaaababecar"
+   ],
+   "expected": "raabacabadabacabacabadabacabaabcabaaababecaracebabaaabacbaabacabadabacabacabadabacabaar"
+  },
+  {
+   "input": [
+    "bbaapneumonloultramicrosrpnebabumonoultramicroscopicsilicovolcanoconiosisacecarcopicsilicovolcanoconiosisbacaabaabacabadabacabadabacbaa"
+   ],
+   "expected": "bbaapneumonloultramicrosrpnebabumonoultramicroscopicsilicovolcanoconiosisacecarcopicsilicovolcanoconiosisbacaabaabacabadabacabadabacbaabcabadabacabadabacabaabaacabsisoinoconaclovociliscipocracecasisoinoconaclovociliscipocsorcimartluonomubabenprsorcimartluolnomuenpaabb"
+  },
+  {
+   "input": [
+    "pneumonoultramicrosracecarcopiocsilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramicrosracecarcopiocsilicovolcanoconiosisoinoconaclovociliscoipocracecarsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "racecaabacababdaaabbabaaabacbar"
+   ],
+   "expected": "racecaabacababdaaabbabaaabacbarabcabaaababbaaadbabacabaacecar"
+  },
+  {
+   "input": [
+    "ababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacababacabaabccabaaaaaaaacabadabacaba"
+   ],
+   "expected": "ababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacababacabaabccabaaaaaaaacabadabacabadabacaaaaaaaabaccbaabacababacabadabacaaaaadcbaababaaabacabadabacabaababaabaabadabacabaababa"
+  },
+  {
+   "input": [
+    "zzzzazababaabacabadabacabaaaaaaaabaabacbbbadabadabacabaaaaaaaacabadabacabayzzz"
+   ],
+   "expected": "zzzzazababaabacabadabacabaaaaaaaabaabacbbbadabadabacabaaaaaaaacabadabacabayzzzyabacabadabacaaaaaaaabacabadabadabbbcabaabaaaaaaaabacabadabacabaababazazzzz"
+  },
+  {
+   "input": [
+    "apneumonoultramicroscopicsilicovolcanocovniosisbab"
+   ],
+   "expected": "apneumonoultramicroscopicsilicovolcanocovniosisbabsisoinvoconaclovociliscipocsorcimartluonomuenpa"
+  },
+  {
+   "input": [
+    "bbaabacaabaabacazzzazyzzzbadabacabadabacbaa"
+   ],
+   "expected": "bbaabacaabaabacazzzazyzzzbadabacabadabacbaabcabadabacabadabzzzyzazzzacabaabaacabaabb"
+  },
+  {
+   "input": [
+    "raabacaabadabacabaapnebumonoultramicroscopicsilicovolcanocovniosisbababcceca"
+   ],
+   "expected": "raabacaabadabacabaapnebumonoultramicroscopicsilicovolcanocovniosisbababccecaceccbababsisoinvoconaclovociliscipocsorcimartluonomubenpaabacabadabaacabaar"
+  },
+  {
+   "input": [
+    "abacaabbbbadabacab"
+   ],
+   "expected": "abacaabbbbadabacabadabbbbaacaba"
+  },
+  {
+   "input": [
+    "zzzzazyzzzazyzzabacabadabacbaabacabadabacabaazzz"
+   ],
+   "expected": "zzzzazyzzzazyzzabacabadabacbaabacabadabacabaazzzaabacabadabacabaabcabadabacabazzyzazzzyzazzzz"
+  },
+  {
+   "input": [
+    "abaabacabadabacababaaaaaa"
+   ],
+   "expected": "abaabacabadabacababaaaaaababacabadabacabaaba"
+  },
+  {
+   "input": [
+    "zzzzazzyzzzazyzzabacabadabacbaabacabadabacabaazzz"
+   ],
+   "expected": "zzzzazzyzzzazyzzabacabadabacbaabacabadabacabaazzzaabacabadabacabaabcabadabacabazzyzazzzyzzazzzz"
+  },
+  {
+   "input": [
+    "abacaabadabacaba"
+   ],
+   "expected": "abacaabadabacabadabaacaba"
+  },
+  {
+   "input": [
+    "bbbab"
+   ],
+   "expected": "bbbabbb"
+  },
+  {
+   "input": [
+    "bazzzazyzzzbaaabcd"
+   ],
+   "expected": "bazzzazyzzzbaaabcdcbaaabzzzyzazzzab"
+  },
+  {
+   "input": [
+    "aabaababaabacabadabacabaaababaabcdaaaaacabadabacababacabaabc"
+   ],
+   "expected": "aabaababaabacabadabacabaaababaabcdaaaaacabadabacababacabaabcbaabacababacabadabacaaaaadcbaababaaabacabadabacabaababaabaa"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabc"
+   ],
+   "expected": "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabcbacOYaBFabacabadabacaabacabadabacaaaaadcbaababaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "abzzzzazyzzzazyzzzzacabadaabacabacabadabacababacabadabacbaabacabadabacabaaaabcabaaabab"
+   ],
+   "expected": "abzzzzazyzzzazyzzzzacabadaabacabacabadabacababacabadabacbaabacabadabacabaaaabcabaaababaaabacbaaaabacabadabacabaabcabadabacababacabadabacabacabaadabacazzzzyzazzzyzazzzzba"
+  },
+  {
+   "input": [
+    "bazzzazyzzzbaabacaabadabacbaaaabcd"
+   ],
+   "expected": "bazzzazyzzzbaabacaabadabacbaaaabcdcbaaaabcabadabaacabaabzzzyzazzzab"
+  },
+  {
+   "input": [
+    "pneumonoultramicroscopicsilicovolcanniosis"
+   ],
+   "expected": "pneumonoultramicroscopicsilicovolcanniosisoinnaclovociliscipocsorcimartluonomuenp"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadaabacabaabc"
+   ],
+   "expected": "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadaabacabaabcbaabacabaadabacaabacabadabacaaaaadcbaababaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "bazzzzazyzzzbaaababaabacabadabacabaaaaaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzzazyzzzbaaababaabacabadabacabaaaaaaaacabadabacabaabcdcbaabacabadabacaaaaaaaabacabadabacabaababaaabzzzyzazzzzab"
+  },
+  {
+   "input": [
+    "zzzzazababaabacabadabacabaaaaaaababaabacbbbadabadabacabaaaaaaaacabadabacabayzzz"
+   ],
+   "expected": "zzzzazababaabacabadabacabaaaaaaababaabacbbbadabadabacabaaaaaaaacabadabacabayzzzyabacabadabacaaaaaaaabacabadabadabbbcabaababaaaaaaabacabadabacabaababazazzzz"
+  },
+  {
+   "input": [
+    "bbaapneumonloultramicrosrpnebabumonoultramicroscopicsilicovolcanoconiosisaababaabacabadabacaabadabacabaabcababadabacabadabacbacecarcopicsilicovolcanoconiosisbacaabaabacabadabacabadabacbaa"
+   ],
+   "expected": "bbaapneumonloultramicrosrpnebabumonoultramicroscopicsilicovolcanoconiosisaababaabacabadabacaabadabacabaabcababadabacabadabacbacecarcopicsilicovolcanoconiosisbacaabaabacabadabacabadabacbaabcabadabacabadabacabaabaacabsisoinoconaclovociliscipocracecabcabadabacabadababacbaabacabadabaacabadabacabaababaasisoinoconaclovociliscipocsorcimartluonomubabenprsorcimartluolnomuenpaabb"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaaaaaaacabadabacabaacabaabacabadabacbaabacabadabacabaadabacabaabc"
+   ],
+   "expected": "abababaabacabadabacabaaaaaaaacabadabacabaacabaabacabadabacbaabacabadabacabaadabacabaabcbaabacabadaabacabadabacabaabcabadabacabaabacaabacabadabacaaaaaaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "acabadabacaebacabadabacabaabcabaaababecar"
+   ],
+   "expected": "acabadabacaebacabadabacabaabcabaaababecaracebabaaabacbaabacabadabacabeacabadabaca"
+  },
+  {
+   "input": [
+    "abacabacaabadabacbbabaadaaaa"
+   ],
+   "expected": "abacabacaabadabacbbabaadaaaadaababbcabadabaacabacaba"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabbbaaaaaaaacaabadabacabaacabadabababaabacabadabacabaaaaaaaacapneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicovolcanoconiosisbadabacabaacabadabacabaabcbaabc"
+   ],
+   "expected": "abababaabacabadabacabbbaaaaaaaacaabadabacabaacabadabababaabacabadabacabaaaaaaaacapneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicovolcanoconiosisbadabacabaacabadabacabaabcbaabcbaabacabadabacaabacabadabsisoinoconaclovociliscipocracecarrabcabaaaaaadabacabaacecarbabrcimartluonomuenpacaaaaaaaabacabadabacabaabababadabacaabacabadabaacaaaaaaaabbbacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "aaaaabbb"
+   ],
+   "expected": "aaaaabbbaaaaa"
+  },
+  {
+   "input": [
+    "zzzzaabacabadabazzzzazyzzacabaabcabazyz"
+   ],
+   "expected": "zzzzaabacabadabazzzzazyzzacabaabcabazyzabacbaabacazzyzazzzzabadabacabaazzzz"
+  },
+  {
+   "input": [
+    "abacabacaabaadabacbaaacbaa"
+   ],
+   "expected": "abacabacaabaadabacbaaacbaabcaaabcabadaabaacabacaba"
+  },
+  {
+   "input": [
+    "bbbaa"
+   ],
+   "expected": "bbbaabbb"
+  },
+  {
+   "input": [
+    "abacabbbacaabacaaabadabacbaa"
+   ],
+   "expected": "abacabbbacaabacaaabadabacbaabcabadabaaacabaacabbbacaba"
+  },
+  {
+   "input": [
+    "babbabaadzzzazyzabacabadabacaabadabacabaabcabazzbaaabcd"
+   ],
+   "expected": "babbabaadzzzazyzabacabadabacaabadabacabaabcabazzbaaabcdcbaaabzzabacbaabacabadabaacabadabacabazyzazzzdaababbab"
+  },
+  {
+   "input": [
+    "zzzzazz"
+   ],
+   "expected": "zzzzazzzz"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadababababaabacabadabacabbbaaaaaaaacaabadabacabaacabadabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcbaabcBaYOcabc"
+   ],
+   "expected": "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadababababaabacabadabacabbbaaaaaaaacaabadabacabaacabadabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcbaabcBaYOcabcbacOYaBcbaabcbaabacabadabacaabacabadabacaaaaaaaabacabadabacabaabababadabacaabacabadabaacaaaaaaaabbbacabadabacabaababababadabacaabacabadabacaaaaadcbaababaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "abaabacabadabacababaabacabadabacaabadabacabaabcabaaaaaa"
+   ],
+   "expected": "abaabacabadabacababaabacabadabacaabadabacabaabcabaaaaaabacbaabacabadabaacabadabacabaababacabadabacabaaba"
+  },
+  {
+   "input": [
+    "bazzzzazyzzzbaaababaabacbbdabadabacabaaaaaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzzazyzzzbaaababaabacbbdabadabacabaaaaaaaacabadabacabaabcdcbaabacabadabacaaaaaaaabacabadabadbbcabaababaaabzzzyzazzzzab"
+  },
+  {
+   "input": [
+    "abbaab"
+   ],
+   "expected": "abbaabba"
+  },
+  {
+   "input": [
+    "babababcd"
+   ],
+   "expected": "babababcdcbababab"
+  },
+  {
+   "input": [
+    "bbbb"
+   ],
+   "expected": "bbbb"
+  },
+  {
+   "input": [
+    "ababaabacabadabacaabadabacaabaabcababadabacabadabacba"
+   ],
+   "expected": "ababaabacabadabacaabadabacaabaabcababadabacabadabacbabcabadabacabadababacbaabaacabadabaacabadabacabaababa"
+  },
+  {
+   "input": [
+    "zzzzazracecaabacabadaaaaaabacbarabacabadabacabayz"
+   ],
+   "expected": "zzzzazracecaabacabadaaaaaabacbarabacabadabacabayzyabacabadabacabarabcabaaaaaadabacabaacecarzazzzz"
+  },
+  {
+   "input": [
+    "racecaabacabbabdaaaaaabacbar"
+   ],
+   "expected": "racecaabacabbabdaaaaaabacbarabcabaaaaaadbabbacabaacecar"
+  },
+  {
+   "input": [
+    "abacbaababacaabadabacbbabaadaaaa"
+   ],
+   "expected": "abacbaababacaabadabacbbabaadaaaadaababbcabadabaacababaabcaba"
+  },
+  {
+   "input": [
+    "bazzzzazyzzzbazaababaabacbbdabadabacabaaaaaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzzazyzzzbazaababaabacbbdabadabacabaaaaaaaacabadabacabaabcdcbaabacabadabacaaaaaaaabacabadabadbbcabaababaazabzzzyzazzzzab"
+  },
+  {
+   "input": [
+    "apneumonouisbab"
+   ],
+   "expected": "apneumonouisbabsiuonomuenpa"
+  },
+  {
+   "input": [
+    "abacabadabbacba"
+   ],
+   "expected": "abacabadabbacbabcabbadabacaba"
+  },
+  {
+   "input": [
+    "abacaabbbadpnebabumonoultramicroscopicsilnicovolcanoconiosisbacab"
+   ],
+   "expected": "abacaabbbadpnebabumonoultramicroscopicsilnicovolcanoconiosisbacabsisoinoconaclovocinliscipocsorcimartluonomubabenpdabbbaacaba"
+  },
+  {
+   "input": [
+    "bazzzaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzaaaacabadabacabaabcdcbaabacabadabacaaaazzzab"
+  },
+  {
+   "input": [
+    "aaaraabacaabadabacabaapnebumonoultramicroscopicsilicovolcanocovniosisbababccecaaabbb"
+   ],
+   "expected": "aaaraabacaabadabacabaapnebumonoultramicroscopicsilicovolcanocovniosisbababccecaaabbbaaaceccbababsisoinvoconaclovociliscipocsorcimartluonomubenpaabacabadabaacabaaraaa"
+  },
+  {
+   "input": [
+    "zabzzabababadabacabadabacbabacabadabacbaazzazyabacabadabacbaazzzazyzzzzbadabacba"
+   ],
+   "expected": "zabzzabababadabacabadabacbabacabadabacbaazzazyabacabadabacbaazzzazyzzzzbadabacbabcabadabzzzzyzazzzaabcabadabacabayzazzaabcabadabacababcabadabacabadabababazzbaz"
+  },
+  {
+   "input": [
+    "abababaabacabadabadbabaaabcdcabaaababaabcdaaaaacabadabacabaacabadaabacabaabc"
+   ],
+   "expected": "abababaabacabadabadbabaaabcdcabaaababaabcdaaaaacabadabacabaacabadaabacabaabcbaabacabaadabacaabacabadabacaaaaadcbaababaaabacdcbaaababdabadabacabaabababa"
+  },
+  {
+   "input": [
+    "ababazzzazyzzzabadabacbaab"
+   ],
+   "expected": "ababazzzazyzzzabadabacbaabcabadabazzzyzazzzababa"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacpneumonoultramicroscopicsilicovolcanniosisabaabc"
+   ],
+   "expected": "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacpneumonoultramicroscopicsilicovolcanniosisabaabcbaabasisoinnaclovociliscipocsorcimartluonomuenpcabadabacaabacabadabacaaaaadcbaababaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "ababaabacabadabaabaabababadabacababacabaabccabaaaaaaaacabadabacaba"
+   ],
+   "expected": "ababaabacabadabaabaabababadabacababacabaabccabaaaaaaaacabadabacabadabacaaaaaaaabaccbaabacababacabadabababaabaabadabacabaababa"
+  },
+  {
+   "input": [
+    "racecaabacabadaaaaaaabaacbar"
+   ],
+   "expected": "racecaabacabadaaaaaaabaacbarabcaabaaaaaaadabacabaacecar"
+  },
+  {
+   "input": [
+    "dabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabc"
+   ],
+   "expected": "dabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabcbacOYaBFabacabadabacaabacabadabacaaaaadcbaababaaabacabad"
+  },
+  {
+   "input": [
+    "zzzz"
+   ],
+   "expected": "zzzz"
+  },
+  {
+   "input": [
+    "abacabadabacabacabadababcabaabcaba"
+   ],
+   "expected": "abacabadabacabacabadababcabaabcabacbaabacbabadabacabacabadabacaba"
+  },
+  {
+   "input": [
+    "racecaabacabababaababazzzzazyzzzbaaabcdcabadabacabaaaaaaadaaaaaabacbar"
+   ],
+   "expected": "racecaabacabababaababazzzzazyzzzbaaabcdcabadabacabaaaaaaadaaaaaabacbarabcabaaaaaadaaaaaaabacabadabacdcbaaabzzzyzazzzzababaabababacabaacecar"
+  },
+  {
+   "input": [
+    "racecaabpneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicisaaadaaaaaabacbar"
+   ],
+   "expected": "racecaabpneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicisaaadaaaaaabacbarabcabaaaaaadaaasiciliscipocracecarrabcabaaaaaadabacabaacecarbabrcimartluonomuenpbaacecar"
+  },
+  {
+   "input": [
+    "ababadbabaaabcdbadabacabadabacbabacabadabacbaa"
+   ],
+   "expected": "ababadbabaaabcdbadabacabadabacbabacabadabacbaabcabadabacababcabadabacabadabdcbaaababdababa"
+  },
+  {
+   "input": [
+    "racecaabcacab"
+   ],
+   "expected": "racecaabcacabacacbaacecar"
+  },
+  {
+   "input": [
+    "ababazzzazyzzzabadabaa"
+   ],
+   "expected": "ababazzzazyzzzabadabaabadabazzzyzazzzababa"
+  },
+  {
+   "input": [
+    "ababaabacadabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabcba"
+   ],
+   "expected": "ababaabacadabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabcbacOYaBFabacabadabacaabacabadabacaaaaadcbaababaaabacabadacabaababa"
+  },
+  {
+   "input": [
+    "ababazzzzzzabadabaa"
+   ],
+   "expected": "ababazzzzzzabadabaabadabazzzzzzababa"
+  },
+  {
+   "input": [
+    "zzzzaabzacabadabacabacabadabacabaabcbazabacabacaabadabacbaaacbaayz"
+   ],
+   "expected": "zzzzaabzacabadabacabacabadabacabaabcbazabacabacaabadabacbaaacbaayzyaabcaaabcabadabaacabacabazabcbaabacabadabacabacabadabacazbaazzzz"
+  },
+  {
+   "input": [
+    "racecaabacabadaaaaaabacbarabb"
+   ],
+   "expected": "racecaabacabadaaaaaabacbarabbarabcabaaaaaadabacabaacecar"
+  },
+  {
+   "input": [
+    "abacabadaabacbaabababacabadaaaaaabacbaacaabadabacbbabaadaaaabacbaa"
+   ],
+   "expected": "abacabadaabacbaabababacabadaaaaaabacbaacaabadabacbbabaadaaaabacbaabcabaaaadaababbcabadabaacaabcabaaaaaadabacabababaabcabaadabacaba"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabbbaaaaaaaacabadabacaabaacabadabacabaabc"
+   ],
+   "expected": "abababaabacabadabacabbbaaaaaaaacabadabacaabaacabadabacabaabcbaabacabadabacaabaacabadabacaaaaaaaabbbacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "zzzzzazyz"
+   ],
+   "expected": "zzzzzazyzazzzzz"
+  },
+  {
+   "input": [
+    "bbaab"
+   ],
+   "expected": "bbaabb"
+  },
+  {
+   "input": [
+    "bazzzzazyzzzbaaababaabacabadabdacabaaaaaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzzazyzzzbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdcbaabacabadabacaaaaaaaabacadbadabacabaababaaabzzzyzazzzzab"
+  },
+  {
+   "input": [
+    "abacaabaabacabadabacabadaabacbaa"
+   ],
+   "expected": "abacaabaabacabadabacabadaabacbaabcabaadabacabadabacabaabaacaba"
+  },
+  {
+   "input": [
+    "aaaaabbabaaabacabadaacabaaaaaaab"
+   ],
+   "expected": "aaaaabbabaaabacabadaacabaaaaaaabacaadabacabaaababbaaaaa"
+  },
+  {
+   "input": [
+    "zzzzazyzzzazyzzabacabadabacbabaababazzzzazyzzzbaaabcdcabadabacabaaaaaaaaabacabadabacabaazzz"
+   ],
+   "expected": "zzzzazyzzzazyzzabacabadabacbabaababazzzzazyzzzbaaabcdcabadabacabaaaaaaaaabacabadabacabaazzzaabacabadabacabaaaaaaaaabacabadabacdcbaaabzzzyzazzzzababaababcabadabacabazzyzazzzyzazzzz"
+  },
+  {
+   "input": [
+    "bazzzdzazyzzzbaaababaabacabadabdacabaaaaaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzdzazyzzzbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdcbaabacabadabacaaaaaaaabacadbadabacabaababaaabzzzyzazdzzzab"
+  },
+  {
+   "input": [
+    "ababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacababacaaaaaaaaacabadabacaba"
+   ],
+   "expected": "ababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacababacaaaaaaaaacabadabacabadabacaaaaaaaaacababacabadabacaaaaadcbaababaaabacabadabacabaababaabaabadabacabaababa"
+  },
+  {
+   "input": [
+    "abbapneumonoultramicroscopicsilicovolcanniosis"
+   ],
+   "expected": "abbapneumonoultramicroscopicsilicovolcanniosisoinnaclovociliscipocsorcimartluonomuenpabba"
+  },
+  {
+   "input": [
+    "abbaaracecaabacababdaaabbabaaabacbarb"
+   ],
+   "expected": "abbaaracecaabacababdaaabbabaaabacbarbrabcabaaababbaaadbabacabaacecaraabba"
+  },
+  {
+   "input": [
+    "ababaabacabadabaabaababaabacabadabacababaababaabcdaaaaacabadabacababacabaabccabaaaaaaaacabadabacaba"
+   ],
+   "expected": "ababaabacabadabaabaababaabacabadabacababaababaabcdaaaaacabadabacababacabaabccabaaaaaaaacabadabacabadabacaaaaaaaabaccbaabacababacabadabacaaaaadcbaababaababacabadabacabaababaabaabadabacabaababa"
+  },
+  {
+   "input": [
+    "bazzzazyzzzbaabacaabadabacbaaaabacabadabacbaabcd"
+   ],
+   "expected": "bazzzazyzzzbaabacaabadabacbaaaabacabadabacbaabcdcbaabcabadabacabaaaabcabadabaacabaabzzzyzazzzab"
+  },
+  {
+   "input": [
+    "bazzzdzazyzzzbbaaababaabacabadabdacabaaaaaaaacabadabacabaabcd"
+   ],
+   "expected": "bazzzdzazyzzzbbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdcbaabacabadabacaaaaaaaabacadbadabacabaababaaabbzzzyzazdzzzab"
+  },
+  {
+   "input": [
+    "pabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcneumoanniosis"
+   ],
+   "expected": "pabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcneumoanniosisoinnaomuencbaabacabadabacaabacabadabacaaaaaaaabacabadabacabaabababap"
+  },
+  {
+   "input": [
+    "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacabracecaabacababdaaabbabaaabacbaraabc"
+   ],
+   "expected": "abababaabacabadabacabaaababaabcdaaaaacabadabacabaacabadabacabracecaabacababdaaabbabaaabacbaraabcbaarabcabaaababbaaadbabacabaacecarbacabadabacaabacabadabacaaaaadcbaababaaabacabadabacabaabababa"
+  },
+  {
+   "input": [
+    "abacabacaabaadabacbaaacbaabacabadabacabaabca"
+   ],
+   "expected": "abacabacaabaadabacbaaacbaabacabadabacabaabcaaabcabadaabaacabacaba"
+  },
+  {
+   "input": [
+    "racecaabacabaar"
+   ],
+   "expected": "racecaabacabaaraabacabaacecar"
+  },
+  {
+   "input": [
+    "ababazzzazyzzzbaababazzzzazyzzzbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdcaabadabacbaaaabcdaabc"
+   ],
+   "expected": "ababazzzazyzzzbaababazzzzazyzzzbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdcaabadabacbaaaabcdaabcbaadcbaaaabcabadabaacdcbaabacabadabacaaaaaaaabacadbadabacabaababaaabzzzyzazzzzababaabzzzyzazzzababa"
+  },
+  {
+   "input": [
+    "ababaabacabadabacabaaaaaaaacabadabaababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacabaabacaaaaaaaaacabadabacabacaba"
+   ],
+   "expected": "ababaabacabadabacabaaaaaaaacabadabaababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacabaabacaaaaaaaaacabadabacabacabadabacaaaaaaaaacabaabacabadabacaaaaadcbaababaaabacabadabacabaababaabaabadabacabaababaabadabacaaaaaaaabacabadabacabaababa"
+  },
+  {
+   "input": [
+    "abzzzzazyabacabadabacbaaazzzazyzzzzbadabacba"
+   ],
+   "expected": "abzzzzazyabacabadabacbaaazzzazyzzzzbadabacbabcabadabzzzzyzazzzaaabcabadabacabayzazzzzba"
+  },
+  {
+   "input": [
+    "abraabacaabadabacabaapnebumonoultramicroscopicsilicovolcanocovniosisbababccecaacaabadabacabaabacbbaabacaabaabacabadabcacabadabacbaa"
+   ],
+   "expected": "abraabacaabadabacabaapnebumonoultramicroscopicsilicovolcanocovniosisbababccecaacaabadabacabaabacbbaabacaabaabacabadabcacabadabacbaabcabadabacacbadabacabaabaacabaabbcabaabacabadabaacaaceccbababsisoinvoconaclovociliscipocsorcimartluonomubenpaabacabadabaacabaarba"
+  },
+  {
+   "input": [
+    "raabacaabadabacabaabccecca"
+   ],
+   "expected": "raabacaabadabacabaabcceccacceccbaabacabadabaacabaar"
+  },
+  {
+   "input": [
+    "baabazzzdzazyzzzbbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdb"
+   ],
+   "expected": "baabazzzdzazyzzzbbaaababaabacabadabdacabaaaaaaaacabadabacabaabcdbdcbaabacabadabacaaaaaaaabacadbadabacabaababaaabbzzzyzazdzzzabaab"
+  },
+  {
+   "input": [
+    "ababaabacabadabacaabadabacaabaabcababadabacaabadabacba"
+   ],
+   "expected": "ababaabacabadabacaabadabacaabaabcababadabacaabadabacbabcabadabaacabadababacbaabaacabadabaacabadabacabaababa"
+  },
+  {
+   "input": [
+    "abacaababazzzzazyzzzbazaababaabacbbdabadabacabaaaaaaaacabadabacabaabcddabacbaa"
+   ],
+   "expected": "abacaababazzzzazyzzzbazaababaabacbbdabadabacabaaaaaaaacabadabacabaabcddabacbaabcabaddcbaabacabadabacaaaaaaaabacabadabadbbcabaababaazabzzzyzazzzzababaacaba"
+  },
+  {
+   "input": [
+    "racecaaabababadabacabadabacbabacabadabacbaabcacab"
+   ],
+   "expected": "racecaaabababadabacabadabacbabacabadabacbaabcacabacacbaabcabadabacababcabadabacabadabababaaacecar"
+  },
+  {
+   "input": [
+    "abacaabbbbadabaababaabacadabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabcbacab"
+   ],
+   "expected": "abacaabbbbadabaababaabacadabacabaaababaabcdaaaaacabadabacabaacabadabacabaFBaYOcabcbacabcbacOYaBFabacabadabacaabacabadabacaaaaadcbaababaaabacabadacabaababaabadabbbbaacaba"
+  },
+  {
+   "input": [
+    "ababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacababacaaaaaaaaacabadabacabaa"
+   ],
+   "expected": "ababaabacabadabaabaababaabacabadabacabaaababaabcdaaaaacabadabacababacaaaaaaaaacabadabacabaabacabadabacaaaaaaaaacababacabadabacaaaaadcbaababaaabacabadabacabaababaabaabadabacabaababa"
+  },
+  {
+   "input": [
+    "abacabadabacaabcadabacabaabcaba"
+   ],
+   "expected": "abacabadabacaabcadabacabaabcabacbaabacabadacbaacabadabacaba"
+  },
+  {
+   "input": [
+    "abacabadabacabpneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicovolcanoconiosis"
+   ],
+   "expected": "abacabadabacabpneumonoultramicrbabracecaabacabadaaaaaabacbarracecarcopicsilicovolcanoconiosisoinoconaclovociliscipocracecarrabcabaaaaaadabacabaacecarbabrcimartluonomuenpbacabadabacaba"
+  },
+  {
+   "input": [
+    "pneumonoultramabaaabacabadaacabaaaaaaaicrosracecarcopicsuilicovolcanoconiosis"
+   ],
+   "expected": "pneumonoultramabaaabacabadaacabaaaaaaaicrosracecarcopicsuilicovolcanoconiosisoinoconaclovociliuscipocracecarsorciaaaaaaabacaadabacabaaabamartluonomuenp"
+  },
+  {
+   "input": [
+    "aabaababaabacabadabacabaaababaabbcdaaaaacabadabacababacabaaabc"
+   ],
+   "expected": "aabaababaabacabadabacabaaababaabbcdaaaaacabadabacababacabaaabcbaaabacababacabadabacaaaaadcbbaababaaabacabadabacabaababaabaa"
+  },
+  {
+   "input": [
+    "oQbCC"
+   ],
+   "expected": "oQbCCbQo"
+  },
+  {
+   "input": [
+    "abacaababazzzzazyzzzbazaababaabacbabdabadabacabaaaaaaaacabadabacabaabcddabacbaa"
+   ],
+   "expected": "abacaababazzzzazyzzzbazaababaabacbabdabadabacabaaaaaaaacabadabacabaabcddabacbaabcabaddcbaabacabadabacaaaaaaaabacabadabadbabcabaababaazabzzzyzazzzzababaacaba"
+  },
+  {
+   "input": [
+    "ababaabacabadabacaabadabacaabzzzzazyabacabadabacbaazzzazyzzzzbadabacbaabadabacaabadabacba"
+   ],
+   "expected": "ababaabacabadabacaabadabacaabzzzzazyabacabadabacbaazzzazyzzzzbadabacbaabadabacaabadabacbabcabadabaacabadabaabcabadabzzzzyzazzzaabcabadabacabayzazzzzbaacabadabaacabadabacabaababa"
+  },
+  {
+   "input": [
+    "zzzazabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcyzzz"
+   ],
+   "expected": "zzzazabababaabacabadabacabaaaaaaaacabadabacabaacabadabacabaabcyzzzycbaabacabadabacaabacabadabacaaaaaaaabacabadabacabaabababazazzz"
+  }
+ ]
+}

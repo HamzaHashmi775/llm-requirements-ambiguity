@@ -1,0 +1,67 @@
+{
+ "id": "R14",
+ "task": "Track rolling maxima",
+ "task_id": "HumanEval/9",
+ "pair": [
+  "S",
+  "V"
+ ],
+ "original_prompt": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" Generate a list of rolling maximum elements found until each given moment in the sequence.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Syntactic",
+    "span": "until each given moment",
+    "explanation": "It may describe a prefix maximum or a future-independent local maximum.",
+    "intended_reading": "At each position, return the maximum of all elements up to that position.",
+    "alternative_reading": "At each position, return the maximum of that element and the following one.",
+    "alternative_implementation": "from typing import List\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    return [max(numbers[i:i + 2]) for i in range(len(numbers))]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 955,
+     "n_tests": 963,
+     "first_witness": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Vagueness",
+    "span": "given moment",
+    "explanation": "The moment or boundary rule is not specified for the first and last positions.",
+    "intended_reading": "Use every prefix boundary from position 1 through the end.",
+    "alternative_reading": "Use sliding windows centered on each position.",
+    "alternative_implementation": "from typing import List\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    return [max(numbers[max(0, i - 1):i + 2]) for i in range(len(numbers))]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 954,
+     "n_tests": 963,
+     "first_witness": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

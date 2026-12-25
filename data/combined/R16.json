@@ -1,0 +1,59 @@
+{
+ "id": "R16",
+ "task": "Perform string XOR",
+ "task_id": "HumanEval/11",
+ "pair": [
+  "L",
+  "M"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings consisting only of 1s and 0s. Perform bitwise XOR on these inputs.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Lexical",
+    "span": "bitwise XOR",
+    "explanation": "Bitwise can mean character-wise bits or conversion of the complete strings to integers.",
+    "intended_reading": "XOR corresponding characters.",
+    "alternative_reading": "Interpret both strings as binary integers and XOR them.",
+    "alternative_implementation": "def string_xor(a: str, b: str) -> str:\n    value = int(a, 2) ^ int(b, 2)\n    width = max(len(a), len(b))\n    return format(value, f'0{width}b')\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 1,
+     "n_tests": 408,
+     "first_witness": [
+      "",
+      ""
+     ]
+    }
+   },
+   {
+    "type": "Semantic",
+    "span": "these inputs",
+    "explanation": "XOR could apply to each character or to the strings as complete binary values.",
+    "intended_reading": "Compare corresponding character positions.",
+    "alternative_reading": "Compare the two integers represented by the strings.",
+    "alternative_implementation": "def string_xor(a: str, b: str) -> str:\n    return str(int(a, 2) ^ int(b, 2))\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 404,
+     "n_tests": 408,
+     "first_witness": [
+      "111000",
+      "101010"
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

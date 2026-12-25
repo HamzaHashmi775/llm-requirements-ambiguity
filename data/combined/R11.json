@@ -1,0 +1,69 @@
+{
+ "id": "R11",
+ "task": "Intersperse a delimiter",
+ "task_id": "HumanEval/5",
+ "pair": [
+  "S",
+  "M"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert the delimiter between every two consecutive elements of the input list,\n    preserving the order of the elements.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Syntactic",
+    "span": "between every two consecutive elements",
+    "explanation": "It may mean separators only between adjacent pairs or a separator after every element.",
+    "intended_reading": "Do not append a delimiter after the final element.",
+    "alternative_reading": "Append a delimiter after every element.",
+    "alternative_implementation": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    return [x for number in numbers for x in (number, delimeter)]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 149,
+     "n_tests": 156,
+     "first_witness": [
+      [
+       5,
+       6,
+       3,
+       2
+      ],
+      8
+     ]
+    }
+   },
+   {
+    "type": "Semantic",
+    "span": "consecutive elements",
+    "explanation": "Consecutive could mean adjacent or every pair formed in sequence.",
+    "intended_reading": "Insert between adjacent list elements.",
+    "alternative_reading": "Insert the delimiter between every pair of elements at successive positions.",
+    "alternative_implementation": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    return [item for i in range(len(numbers)) for item in (numbers[i], delimeter) if i < len(numbers) - 1]\n    + ([] if not numbers else [numbers[-1]])\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 149,
+     "n_tests": 156,
+     "first_witness": [
+      [
+       5,
+       6,
+       3,
+       2
+      ],
+      8
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

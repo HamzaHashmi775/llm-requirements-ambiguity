@@ -1,8 +1,8 @@
 """Per-subset paths and settings. Every stage script accepts `--subset bcb`; without it, the
 script runs on the HumanEval subset ("heval"), exactly as in the first run.
 
-heval: Orchid-HEval tasks R1-R6, tests = HumanEval+ input/output pairs ("io").
-bcb:   Orchid-BCB tasks B1-B6, tests = BigCodeBench unittest classes ("unittest").
+heval: Orchid-HEval tasks R1-R19, tests = HumanEval+ input/output pairs ("io").
+bcb:   Orchid-BCB tasks B1-B12, tests = BigCodeBench unittest classes ("unittest").
 """
 
 from pathlib import Path

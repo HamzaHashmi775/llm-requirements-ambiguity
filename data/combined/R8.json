@@ -1,0 +1,57 @@
+{
+ "id": "R8",
+ "task": "Return a decimal remainder",
+ "task_id": "HumanEval/2",
+ "pair": [
+  "M",
+  "V"
+ ],
+ "original_prompt": "\n\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    \"\"\"\n",
+ "ambiguous_prompt": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, return its decimal part after decomposing \"\n    \"it into an integer part and the remaining part smaller than 1.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Semantic",
+    "span": "decimal part",
+    "explanation": "The decimal part could be the fractional remainder or the number of decimal places.",
+    "intended_reading": "Return number minus its integer part.",
+    "alternative_reading": "Return the count of decimal places.",
+    "alternative_implementation": "def truncate_number(number: float) -> float:\n    text = str(number)\n    return float(len(text.split('.')[1].rstrip('0'))) if '.' in text else 0.0\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 970,
+     "n_tests": 974,
+     "first_witness": [
+      3.5
+     ]
+    }
+   },
+   {
+    "type": "Vagueness",
+    "span": "remaining part smaller than 1",
+    "explanation": "It does not define whether the remainder of a negative or whole value is handled separately.",
+    "intended_reading": "For positive numbers, subtract the largest integer smaller than or equal to the number.",
+    "alternative_reading": "Subtract the nearest integer and preserve the signed difference.",
+    "alternative_implementation": "def truncate_number(number: float) -> float:\n    return number - round(number)\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 475,
+     "n_tests": 974,
+     "first_witness": [
+      3.5
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

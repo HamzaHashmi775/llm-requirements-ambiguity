@@ -1,0 +1,70 @@
+{
+ "id": "R9",
+ "task": "Detect a negative balance",
+ "task_id": "HumanEval/3",
+ "pair": [
+  "L",
+  "S"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with \"\n    \"zero balance. Detect if at any point the balance of the account is in the red and return True. \"\n    \"Otherwise return False.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Lexical",
+    "span": "in the red",
+    "explanation": "In the red can mean negative balance or merely a warning state.",
+    "intended_reading": "Return True when the running balance is strictly below zero.",
+    "alternative_reading": "Return True once the running balance is zero or below.",
+    "alternative_implementation": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for operation in operations:\n        balance += operation\n        if balance <= 0:\n            return True\n    return False\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 80,
+     "n_tests": 904,
+     "first_witness": [
+      [
+       1,
+       2,
+       -3,
+       1,
+       2,
+       -3
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Syntactic",
+    "span": "at any point",
+    "explanation": "This could mean an immediate running check or the point at the end of processing.",
+    "intended_reading": "Return True immediately when the running balance becomes negative.",
+    "alternative_reading": "Return True only if the final balance is negative.",
+    "alternative_implementation": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    return sum(operations) < 0\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 199,
+     "n_tests": 904,
+     "first_witness": [
+      [
+       1,
+       2,
+       -4,
+       5,
+       6
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

@@ -86,8 +86,11 @@ def table4(summ: dict) -> str:
                 o, c = o.get(f"{m}|pass@{k}"), c.get(f"{m}|pass@{k}")
                 cells.append(f"<td>{pct(o)}</td>{delta_cell(o, c)}{delta(o, c)}")
             body.append(f"<tr><td class='l'>{name}</td>{''.join(cells)}</tr>")
-    n_valid = "; ".join(f"{MODELS[m]}: HEval {len(summ['heval']['valid_only'][m]['tasks'])}/6, "
-                        f"BCB {len(summ['bcb']['valid_only'][m]['tasks'])}/12" for m in MODELS)
+    n_valid = "; ".join(
+        f"{MODELS[m]}: HEval {len(summ['heval']['valid_only'][m]['tasks'])}/{len({r['id'] for r in summ['heval']['per_task']})}, "
+        f"BCB {len(summ['bcb']['valid_only'][m]['tasks'])}/{len({r['id'] for r in summ['bcb']['per_task']})}"
+        for m in MODELS
+    )
     note = ("Original = clear requirement; Combined = the same requirement with two ambiguity types injected. "
             "Δ = Combined − Original in percentage points (negative = drop, red), as in the paper. "
             "n = 5 samples per model and variant. "
@@ -130,10 +133,11 @@ def table6(rec: dict) -> str:
             cells.append(f"<td>{pct(d['precision'])}</td><td>{pct(d['recall'])}</td>"
                          + "".join(f"<td>{pct(lv[k] / n)}</td>" for k in ("unaware", "detection", "localization", "tackling")))
         body.append(f"<tr><td class='l'>{name}</td>{''.join(cells)}</tr>")
+    n_reviewed = sum(sum(d["overall_levels"].values()) for r in rec.values() for d in r.values())
     note = ("Pre / Rec: precision and recall of flagging a requirement as ambiguous (original vs combined). "
             "Una / Det / Loc / Tac: share of combined requirements graded Unaware / Detection / Localization / Tackling "
             "(paper's single label = best level over the two injected ambiguities). LLM judge: Claude-Opus-5.5; "
-            "all 72 judge grades checked by hand (100% agreement).")
+            f"all {n_reviewed} judge grades should be checked by hand.")
     return page("<b>Table 6:</b> Evaluation of LLM capability of recognizing combined ambiguity in requirements.",
                 f"<table>{head}<tbody>{''.join(body)}</tbody></table>", note)
 

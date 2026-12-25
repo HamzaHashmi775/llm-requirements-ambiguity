@@ -1,0 +1,1006 @@
+{
+ "id": "R7",
+ "task": "Separate parenthesis groups",
+ "task_id": "HumanEval/1",
+ "pair": [
+  "M",
+  "V"
+ ],
+ "kind": "io",
+ "entry_point": "separate_paren_groups",
+ "original_prompt": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"\n",
+ "reference_solution": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n\n\n    cnt, group, results = 0, \"\", []\n    for ch in paren_string:\n        if ch == \"(\": cnt += 1\n        if ch == \")\": cnt -= 1\n        if ch != \" \": group += ch\n        if cnt == 0:\n            if group != \"\": results.append(group)\n            group = \"\"\n    return results\n\n",
+ "single_type_exemplars": {
+  "Lexical": {
+   "prompt": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested brackets. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"",
+   "explanation": "\"brackets\": Could refer generally to parentheses `()`, square brackets `[]`, or curly braces `{}`. Ambiguous here because the function name `separate_paren_groups` and the example `( ) (( )) (( )( ))` specifically use parentheses `()`, creating confusion about whether the function should handle only `()` or other types like `[]` or `{}` as well."
+  },
+  "Syntactic": {
+   "prompt": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced each open brace is properly closed and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"",
+   "explanation": "Ambiguous conjunction structure: it is unclear whether \"balanced each open brace is properly closed and not nested within each other\" should be read as \"balanced (each open brace is properly closed) and not nested within each other\" or \"balanced each open brace is properly closed, and not nested within each other\"."
+  },
+  "Semantic": {
+   "prompt": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string composed of multiple groups of nested parentheses. Your goal is to\n    separate those groupings into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"",
+   "explanation": "The phrase \"separate those groupings\" is semantically ambiguous—it can mean (A) extracting each balanced group of parentheses, treating them as distinct entities without considering any potential nesting within those groups, or (B) identifying distinct outermost groups of parentheses, assuming there are no nested groups within those outermost ones, each interpretation leading to different code and results."
+  },
+  "Vagueness": {
+   "prompt": "def separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"",
+   "explanation": "The ambiguity arises from the phrase \"multiple groups of parentheses,\" which lacks a clear definition, leading different implementers to interpret what constitutes a separate group.\n\nAmbiguous Explanation:\nThe modified \"multiple groups of parentheses\" phrase obscures whether separate groups can be adjacent without a space in between or nested within each other, allowing developers to implement different behaviors based on their interpretation."
+  }
+ },
+ "atol": 0,
+ "n_base": 4,
+ "tests": [
+  {
+   "input": [
+    "(()()) ((())) () ((())()())"
+   ],
+   "expected": [
+    "(()())",
+    "((()))",
+    "()",
+    "((())()())"
+   ]
+  },
+  {
+   "input": [
+    "() (()) ((())) (((())))"
+   ],
+   "expected": [
+    "()",
+    "(())",
+    "((()))",
+    "(((())))"
+   ]
+  },
+  {
+   "input": [
+    "(()(())((())))"
+   ],
+   "expected": [
+    "(()(())((())))"
+   ]
+  },
+  {
+   "input": [
+    "( ) (( )) (( )( ))"
+   ],
+   "expected": [
+    "()",
+    "(())",
+    "(()())"
+   ]
+  },
+  {
+   "input": [
+    "()"
+   ],
+   "expected": [
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "(())"
+   ],
+   "expected": [
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "((()))()"
+   ],
+   "expected": [
+    "((()))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()()()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()(()())()"
+   ],
+   "expected": [
+    "()",
+    "(()())",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "(((()()((())))))"
+   ],
+   "expected": [
+    "(((()()((())))))"
+   ]
+  },
+  {
+   "input": [
+    "((()()))(())"
+   ],
+   "expected": [
+    "((()()))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()(()()((())))"
+   ],
+   "expected": [
+    "()",
+    "(()()((())))"
+   ]
+  },
+  {
+   "input": [
+    "()()()(((()())))()(())"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()",
+    "(((()())))",
+    "()",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(((())))()((()()))"
+   ],
+   "expected": [
+    "(((())))",
+    "()",
+    "((()()))"
+   ]
+  },
+  {
+   "input": [
+    "(((())))()(((())))()((()()))((()()))"
+   ],
+   "expected": [
+    "(((())))",
+    "()",
+    "(((())))",
+    "()",
+    "((()()))",
+    "((()()))"
+   ]
+  },
+  {
+   "input": [
+    "((((((())))()(((())))()((()()))((()())))()))(())"
+   ],
+   "expected": [
+    "((((((())))()(((())))()((()()))((()())))()))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()(()())()(()()((())))()"
+   ],
+   "expected": [
+    "()",
+    "(()())",
+    "()",
+    "(()()((())))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()(()()((()))(((()()((()))))))"
+   ],
+   "expected": [
+    "()",
+    "(()()((()))(((()()((()))))))"
+   ]
+  },
+  {
+   "input": [
+    "()()((((()()((()))))))"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "((((()()((()))))))"
+   ]
+  },
+  {
+   "input": [
+    "()()((((()()((()))))()()()))"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "((((()()((()))))()()()))"
+   ]
+  },
+  {
+   "input": [
+    "()()()(((()())))()((()))"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()",
+    "(((()())))",
+    "()",
+    "((()))"
+   ]
+  },
+  {
+   "input": [
+    "((()()((((((())))()(((())))()((()()))((()())))()))(())))(())"
+   ],
+   "expected": [
+    "((()()((((((())))()(((())))()((()()))((()())))()))(())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()()()(()()()(((()())))()((()))((()())))()(())"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()",
+    "(()()()(((()())))()((()))((()())))",
+    "()",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()()(()())()(()())()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "(()())",
+    "()",
+    "(()())",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "(((()))())()((()()))"
+   ],
+   "expected": [
+    "(((()))())",
+    "()",
+    "((()()))"
+   ]
+  },
+  {
+   "input": [
+    "()()(()())()(()()((()))())()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "(()())",
+    "()",
+    "(()()((()))())",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()()((((()()((()))))))()(()())()(()()((())))()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "((((()()((()))))))",
+    "()",
+    "(()())",
+    "()",
+    "(()()((())))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()()(((((()()((()))))))()(()())()(()))()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "(((((()()((()))))))()(()())()(()))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((() ((()()((((((  )))))))()()))) (()(()))()(()())"
+   ],
+   "expected": [
+    "((()((()()(((((()))))))()())))",
+    "(()(()))",
+    "()",
+    "(()())"
+   ]
+  },
+  {
+   "input": [
+    "((( ) ((( )) () (( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()((())()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(()) (()) ((() ((())))()) ((())(()))()"
+   ],
+   "expected": [
+    "(())",
+    "(())",
+    "((()((())))())",
+    "((())(()))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((()) ()) ()(()) (()(())())"
+   ],
+   "expected": [
+    "((())())",
+    "()",
+    "(())",
+    "(()(())())"
+   ]
+  },
+  {
+   "input": [
+    "((()) (())() (())(()))()(((())))((()()))((()))"
+   ],
+   "expected": [
+    "((())(())()(())(()))",
+    "()",
+    "(((())))",
+    "((()()))",
+    "((()))"
+   ]
+  },
+  {
+   "input": [
+    "(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())))"
+   ],
+   "expected": [
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))"
+   ]
+  },
+  {
+   "input": [
+    "(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())))()()()()()"
+   ],
+   "expected": [
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "()",
+    "()",
+    "()",
+    "()",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()()()()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "() ( ) (( )) ((( )))()(()()()) ((()())())() (()()()()()())"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "(())",
+    "((()))",
+    "()",
+    "(()()())",
+    "((()())())",
+    "()",
+    "(()()()()()())"
+   ]
+  },
+  {
+   "input": [
+    "((( ) (((()) (()) ((() ((())))()) ((())(()))()( )) () (( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()(((())(())((()((())))())((())(()))()())()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(()()()()()())"
+   ],
+   "expected": [
+    "(()()()()()())"
+   ]
+  },
+  {
+   "input": [
+    "(()) (()) "
+   ],
+   "expected": [
+    "(())",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "((( ) (((())) (()) ((() ((())((((((() ((() ((() ())))))))))))()) ((())(()))()( )) () (( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()(((()))(())((()((())((((((()((()((()())))))))))))())((())(()))()())()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(()) ((((() ((()()((((((  )))))))()()))) (()(()))()(()()))) "
+   ],
+   "expected": [
+    "(())",
+    "((((()((()()(((((()))))))()())))(()(()))()(()())))"
+   ]
+  },
+  {
+   "input": [
+    "((( ) (((()(())())) (()) ((() ((())((((((() ((() ((() ())))))))))))()) ((())(()))()( )) () (( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()(((()(())()))(())((()((())((((((()((()((()())))))))))))())((())(()))()())()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()(())"
+   ],
+   "expected": [
+    "()",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(())()"
+   ],
+   "expected": [
+    "(())",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "(()(()))"
+   ],
+   "expected": [
+    "(()(()))"
+   ]
+  },
+  {
+   "input": [
+    "((( ) (((()(())()) (()) ((() ((())((((((() ((() ((() ())))))))))))()) ((())(()))()( )) (())(()))()((((()))((())))((()()))((())))() (( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()(((()(())())(())((()((())((((((()((()((()())))))))))))())((())(()))()())(())(()))()((((()))((())))((()()))((())))()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(())(())"
+   ],
+   "expected": [
+    "(())",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    " (()) (()) ((() ((())))()) ((())(()))()"
+   ],
+   "expected": [
+    "(())",
+    "(())",
+    "((()((())))())",
+    "((())(()))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((())(()))()"
+   ],
+   "expected": [
+    "((())(()))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "()((()()()()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()))"
+   ],
+   "expected": [
+    "()",
+    "((()()()()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()((()))()()()))"
+   ]
+  },
+  {
+   "input": [
+    "(()(())())"
+   ],
+   "expected": [
+    "(()(())())"
+   ]
+  },
+  {
+   "input": [
+    ""
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    "((( ) )(((())) (()(())(( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((())(((()))(()(())(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "((()) ()) ()(( )) (()(())())"
+   ],
+   "expected": [
+    "((())())",
+    "()",
+    "(())",
+    "(()(())())"
+   ]
+  },
+  {
+   "input": [
+    "(()()()())"
+   ],
+   "expected": [
+    "(()()()())"
+   ]
+  },
+  {
+   "input": [
+    "()(()())()(())"
+   ],
+   "expected": [
+    "()",
+    "(()())",
+    "()",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()()()()()()((()))()()()((()))()()(())"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(()(()))()(()())"
+   ],
+   "expected": [
+    "(()(()))",
+    "()",
+    "(()())"
+   ]
+  },
+  {
+   "input": [
+    "((()())())()"
+   ],
+   "expected": [
+    "((()())())",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((( ) (((()) (()) ((() ((()))))()) (()()()()()())((())(()))()( )) () (( ())))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()(((())(())((()((()))))())(()()()()()())((())(()))()())()((()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "((( )) ()) ()(()) (()(())())"
+   ],
+   "expected": [
+    "((())())",
+    "()",
+    "(())",
+    "(()(())())"
+   ]
+  },
+  {
+   "input": [
+    "((((((()) ((() ((() ())))))))))"
+   ],
+   "expected": [
+    "((((((())((()((()())))))))))"
+   ]
+  },
+  {
+   "input": [
+    "(((()) ()) ())"
+   ],
+   "expected": [
+    "(((())())())"
+   ]
+  },
+  {
+   "input": [
+    "(())((()(((())))((()()))(((((()) (())() (())(())((())((( ) (((()) (()) ((() ((())))()) (()()()()()())((())(()))()( )) () (( ())))) (((( )))) (( )))))()))((())))))"
+   ],
+   "expected": [
+    "(())",
+    "((()(((())))((()()))(((((())(())()(())(())((())((()(((())(())((()((())))())(()()()()()())((())(()))()())()((()))))(((())))(()))))()))((())))))"
+   ]
+  },
+  {
+   "input": [
+    "( ) (( )) (( )( ))       ()()()"
+   ],
+   "expected": [
+    "()",
+    "(())",
+    "(()())",
+    "()",
+    "()",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "(())(()())()((((((()))))))"
+   ],
+   "expected": [
+    "(())",
+    "(()())",
+    "()",
+    "((((((()))))))"
+   ]
+  },
+  {
+   "input": [
+    "( )"
+   ],
+   "expected": [
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((()))"
+   ],
+   "expected": [
+    "((()))"
+   ]
+  },
+  {
+   "input": [
+    "((( ) ((( )) () (( )))))  (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()((())()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "((( ) ((( )((( ) ((( )) () (( ))))) (((( )))) (( ))) () (( ))))) (((( )))) (( ))"
+   ],
+   "expected": [
+    "((()((()((()((())()(()))))(((())))(()))()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "() ( ) (( )) ((( )))()(()()()) ((()())())()(()()()()()())"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "(())",
+    "((()))",
+    "()",
+    "(()()())",
+    "((()())())",
+    "()",
+    "(()()()()()())"
+   ]
+  },
+  {
+   "input": [
+    "(((())))(((())))(((())))(((())))(((())))(((())))(((())))(((())()(())))(((())))(((())))()()()()()"
+   ],
+   "expected": [
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())))",
+    "(((())()(())))",
+    "(((())))",
+    "(((())))",
+    "()",
+    "()",
+    "()",
+    "()",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((()())())()(()()()()()())"
+   ],
+   "expected": [
+    "((()())())",
+    "()",
+    "(()()()()()())"
+   ]
+  },
+  {
+   "input": [
+    "((()))(()()())"
+   ],
+   "expected": [
+    "((()))",
+    "(()()())"
+   ]
+  },
+  {
+   "input": [
+    "((( ))) (( ))"
+   ],
+   "expected": [
+    "((()))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "(((())))"
+   ],
+   "expected": [
+    "(((())))"
+   ]
+  },
+  {
+   "input": [
+    "((() ((()()))))()(()()())()(()())"
+   ],
+   "expected": [
+    "((()((()()))))",
+    "()",
+    "(()()())",
+    "()",
+    "(()())"
+   ]
+  },
+  {
+   "input": [
+    "(((((((() (((()()))))))))))"
+   ],
+   "expected": [
+    "(((((((()(((()()))))))))))"
+   ]
+  },
+  {
+   "input": [
+    "((()))()(())"
+   ],
+   "expected": [
+    "((()))",
+    "()",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "()()()()()()((()))()()()((()))()()()((()))()()()((()))()()()"
+   ],
+   "expected": [
+    "()",
+    "()",
+    "()",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "(()())()"
+   ],
+   "expected": [
+    "(()())",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((())(()(()(()))()(()())()()((()))()()()((()))()))()"
+   ],
+   "expected": [
+    "((())(()(()(()))()(()())()()((()))()()()((()))()))",
+    "()"
+   ]
+  },
+  {
+   "input": [
+    "((( ) ((( )) () (( ))))) (((( )) )) (( ))"
+   ],
+   "expected": [
+    "((()((())()(()))))",
+    "(((())))",
+    "(())"
+   ]
+  },
+  {
+   "input": [
+    "((()())())()(()(((()())()(()()))()(()())()()((())))()()()((())())()()()())"
+   ],
+   "expected": [
+    "((()())())",
+    "()",
+    "(()(((()())()(()()))()(()())()()((())))()()()((())())()()()())"
+   ]
+  },
+  {
+   "input": [
+    "(((()())))"
+   ],
+   "expected": [
+    "(((()())))"
+   ]
+  },
+  {
+   "input": [
+    "(())()()()((()))()()()"
+   ],
+   "expected": [
+    "(())",
+    "()",
+    "()",
+    "()",
+    "((()))",
+    "()",
+    "()",
+    "()"
+   ]
+  }
+ ]
+}

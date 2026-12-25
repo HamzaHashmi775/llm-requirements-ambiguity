@@ -1,0 +1,57 @@
+{
+ "id": "R7",
+ "task": "Separate parenthesis groups",
+ "task_id": "HumanEval/1",
+ "pair": [
+  "M",
+  "V"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. \"\n    \"Separate every balanced grouping into separate strings and return the list of those \"\n    \"groupings in the string. Ignore spaces in the input string.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Semantic",
+    "span": "Separate every balanced grouping",
+    "explanation": "Grouping could mean each outermost balanced span or every balanced nested span.",
+    "intended_reading": "Return each outermost balanced group.",
+    "alternative_reading": "Return every balanced span, including nested spans.",
+    "alternative_implementation": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    s = ''.join(paren_string.split())\n    result = []\n    for i, ch in enumerate(s):\n        if ch == '(':\n            depth = 0\n            for j in range(i, len(s)):\n                depth += 1 if s[j] == '(' else -1\n                if depth == 0:\n                    result.append(s[i:j + 1])\n                    break\n    return [x for i, x in enumerate(result) if not any(x in y and x != y for y in result[i + 1:i + 2])]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 83,
+     "n_tests": 87,
+     "first_witness": [
+      "(()()) ((())) () ((())()())"
+     ]
+    }
+   },
+   {
+    "type": "Vagueness",
+    "span": "Ignore spaces",
+    "explanation": "Only spaces are mentioned; tabs and other whitespace remain unspecified.",
+    "intended_reading": "Ignore ordinary space characters only.",
+    "alternative_reading": "Ignore all whitespace characters.",
+    "alternative_implementation": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    if ' ' not in paren_string:\n        return [paren_string]\n    return [group for group in paren_string.split(' ') if group]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 73,
+     "n_tests": 87,
+     "first_witness": [
+      "( ) (( )) (( )( ))"
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

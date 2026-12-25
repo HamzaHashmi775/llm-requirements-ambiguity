@@ -1,0 +1,68 @@
+{
+ "id": "R17",
+ "task": "Find the longest string",
+ "task_id": "HumanEval/12",
+ "pair": [
+  "L",
+  "S"
+ ],
+ "original_prompt": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of a list of strings, return the longest one. Use the leading one if multiple strings \"\n    \"have the same length. Return None for an empty list.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Lexical",
+    "span": "leading one",
+    "explanation": "Leading could mean first in input order or lexicographically first.",
+    "intended_reading": "Use the first one in input order.",
+    "alternative_reading": "Use the lexicographically smallest longest string.",
+    "alternative_implementation": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    if not strings:\n        return None\n    maxlen = max(map(len, strings))\n    return min(s for s in strings if len(s) == maxlen)\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 73,
+     "n_tests": 936,
+     "first_witness": [
+      [
+       "x",
+       "yyy",
+       "zzzz",
+       "www",
+       "kkkk",
+       "abc"
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Syntactic",
+    "span": "if multiple strings",
+    "explanation": "The tie instruction can be attached to the search or treated as a separate return rule.",
+    "intended_reading": "Choose the first longest string only after finding maximum length.",
+    "alternative_reading": "Return a list of all longest strings.",
+    "alternative_implementation": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    if not strings:\n        return None\n    maxlen = max(map(len, strings))\n    matches = [s for s in strings if len(s) == maxlen]\n    return matches if len(matches) > 1 else matches[0]\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 227,
+     "n_tests": 936,
+     "first_witness": [
+      [
+       "x",
+       "y",
+       "z"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

@@ -4,6 +4,18 @@
   {"id": "R3", "task": "Remove duplicates",      "task_id": "HumanEval/26", "pair": ["M", "V"]},
   {"id": "R4", "task": "Search a string",        "task_id": "HumanEval/18", "pair": ["L", "S"]},
   {"id": "R5", "task": "Transform a list",       "task_id": "HumanEval/21", "pair": ["S", "M"]},
-  {"id": "R6", "task": "Find matching elements", "task_id": "HumanEval/22", "pair": ["L", "V"]}
+  {"id": "R6", "task": "Find matching elements", "task_id": "HumanEval/22", "pair": ["L", "V"]},
+  {"id": "R7", "task": "Separate parenthesis groups", "task_id": "HumanEval/1", "pair": ["M", "V"]},
+  {"id": "R8", "task": "Return a decimal remainder", "task_id": "HumanEval/2", "pair": ["M", "V"]},
+  {"id": "R9", "task": "Detect a negative balance", "task_id": "HumanEval/3", "pair": ["L", "S"]},
+  {"id": "R10", "task": "Calculate mean absolute deviation", "task_id": "HumanEval/4", "pair": ["S", "M"]},
+  {"id": "R11", "task": "Intersperse a delimiter", "task_id": "HumanEval/5", "pair": ["S", "M"]},
+  {"id": "R12", "task": "Parse nested parentheses", "task_id": "HumanEval/6", "pair": ["L", "M"]},
+  {"id": "R13", "task": "Sum and multiply a sequence", "task_id": "HumanEval/8", "pair": ["L", "V"]},
+  {"id": "R14", "task": "Track rolling maxima", "task_id": "HumanEval/9", "pair": ["S", "V"]},
+  {"id": "R15", "task": "Construct a palindrome", "task_id": "HumanEval/10", "pair": ["S", "V"]},
+  {"id": "R16", "task": "Perform string XOR", "task_id": "HumanEval/11", "pair": ["L", "M"]},
+  {"id": "R17", "task": "Find the longest string", "task_id": "HumanEval/12", "pair": ["L", "S"]},
+  {"id": "R18", "task": "Find the greatest common divisor", "task_id": "HumanEval/13", "pair": ["L", "M"]},
+  {"id": "R19", "task": "Generate string prefixes", "task_id": "HumanEval/14", "pair": ["S", "V"]}
 ]
- 

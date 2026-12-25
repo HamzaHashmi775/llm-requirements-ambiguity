@@ -1,0 +1,59 @@
+{
+ "id": "R18",
+ "task": "Find the greatest common divisor",
+ "task_id": "HumanEval/13",
+ "pair": [
+  "L",
+  "M"
+ ],
+ "original_prompt": "\n\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n",
+ "ambiguous_prompt": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of the two numbers a and b.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Lexical",
+    "span": "numbers",
+    "explanation": "Numbers could mean integers or all numeric types.",
+    "intended_reading": "Use integers.",
+    "alternative_reading": "Allow general numeric values and return their absolute difference.",
+    "alternative_implementation": "def greatest_common_divisor(a: int, b: int) -> int:\n    return abs(a - b)\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 850,
+     "n_tests": 991,
+     "first_witness": [
+      3,
+      7
+     ]
+    }
+   },
+   {
+    "type": "Semantic",
+    "span": "greatest",
+    "explanation": "Greatest could consider positive values only or signed divisors.",
+    "intended_reading": "Return a positive greatest common divisor.",
+    "alternative_reading": "Return a negative signed greatest common divisor.",
+    "alternative_implementation": "def greatest_common_divisor(a: int, b: int) -> int:\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return -a\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 991,
+     "n_tests": 991,
+     "first_witness": [
+      3,
+      7
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

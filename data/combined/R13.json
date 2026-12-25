@@ -1,0 +1,60 @@
+{
+ "id": "R13",
+ "task": "Sum and multiply a sequence",
+ "task_id": "HumanEval/8",
+ "pair": [
+  "L",
+  "V"
+ ],
+ "original_prompt": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple of the sum and product of the significant integers.\n    Empty results should use suitable identity values.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Lexical",
+    "span": "significant integers",
+    "explanation": "Significant could mean non-zero or all integers.",
+    "intended_reading": "Use all integers.",
+    "alternative_reading": "Use only non-zero integers.",
+    "alternative_implementation": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    selected = [x for x in numbers if x != 0]\n    total = sum(selected)\n    product = 1\n    for x in selected:\n        product *= x\n    return total, product\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 682,
+     "n_tests": 1005,
+     "first_witness": [
+      [
+       100,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Vagueness",
+    "span": "suitable identity values",
+    "explanation": "The required identities for empty input are omitted.",
+    "intended_reading": "The empty sum is 0 and the empty product is 1.",
+    "alternative_reading": "Both empty results are 0.",
+    "alternative_implementation": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    if not numbers:\n        return 0, 0\n    total = sum(numbers)\n    product = 1\n    for x in numbers:\n        product *= x\n    return total, product\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 3,
+     "n_tests": 1005,
+     "first_witness": [
+      []
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

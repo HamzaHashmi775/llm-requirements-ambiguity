@@ -1,0 +1,591 @@
+{
+ "id": "R12",
+ "task": "Parse nested parentheses",
+ "task_id": "HumanEval/6",
+ "pair": [
+  "L",
+  "M"
+ ],
+ "kind": "io",
+ "entry_point": "parse_nested_parens",
+ "original_prompt": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    \"\"\"\n",
+ "reference_solution": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n\n    \n    def count_depth(s: str) -> int:\n        max_depth, cnt = 0, 0\n        for ch in s:\n            if ch == \"(\": cnt += 1\n            if ch == \")\": cnt -= 1\n            max_depth = max(max_depth, cnt)\n        return max_depth\n    \n    return [count_depth(s) for s in paren_string.split(\" \") if s != \"\"]\n\n",
+ "single_type_exemplars": {
+  "Lexical": {
+   "prompt": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the key level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    \"\"\"",
+   "explanation": "\"key\": Could mean important, significant, crucial, or primary. Ambiguous here because it replaces the specific instruction \"deepest\" with the vague term \"key,\" making it unclear *which* nesting level (e.g., the deepest, the shallowest, the most frequent) is the intended one to output for each group."
+  },
+  "Syntactic": {
+   "prompt": "from typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses in the string.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    \"\"\"",
+   "explanation": "Ambiguous phrase \"in the string\": it is unclear whether \"in the string\" modifies \"each of the group\" (meaning the deepest level within each individual group) or \"output the deepest level\" (meaning the overall deepest level across all groups in the entire string)."
+  },
+  "Semantic": {
+   "prompt": "def parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses each separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    \"\"\"",
+   "explanation": "The phrase \"represented multiple groups for nested parentheses\" is semantically ambiguous—it can mean (A) a string that contains groups of nested parentheses, where each group is clearly delineated by spaces (e.g., '(()()) ((()))'), or (B) a string that contains a continuous sequence of nested parentheses, and the groups must be inferred based on nesting levels or other characteristics (e.g., '(()()())(()())'), each interpretation leading to different parsing logic and results."
+  },
+  "Vagueness": {
+   "prompt": "def parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n    \"\"\"",
+   "explanation": "The ambiguity arises from the phrase \"groups for nested parentheses\", which can lead to confusion about what exactly constitutes a group in the given context.\n\nAmbiguous Explanation:\nThe modified phrase \"groups for nested parentheses\" can be interpreted in two ways. One interpretation could be that a group is defined by any set of parentheses, nested or otherwise. Another interpretation could be that a group is only a set of nested parentheses, excluding parentheses that are not nested. This ambiguity can lead to different implementations depending on the developer's understanding."
+  }
+ },
+ "atol": 0,
+ "n_base": 3,
+ "tests": [
+  {
+   "input": [
+    "(()()) ((())) () ((())()())"
+   ],
+   "expected": [
+    2,
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "input": [
+    "() (()) ((())) (((())))"
+   ],
+   "expected": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "input": [
+    "(()(())((())))"
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    ""
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    "((()))"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "(())(()())"
+   ],
+   "expected": [
+    2
+   ]
+  },
+  {
+   "input": [
+    "(())(()(()))((()()))"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "(()()(((())))(()(())))()"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "()((()))"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "(())"
+   ],
+   "expected": [
+    2
+   ]
+  },
+  {
+   "input": [
+    "()()()"
+   ],
+   "expected": [
+    1
+   ]
+  },
+  {
+   "input": [
+    "()(())"
+   ],
+   "expected": [
+    2
+   ]
+  },
+  {
+   "input": [
+    "(((())(()(()))((()()))))(()(()))((()()))"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "(()()(()(())((()()(((())))(()(())))())(((()))))(()(())))()"
+   ],
+   "expected": [
+    8
+   ]
+  },
+  {
+   "input": [
+    "((()(())(()(()))((()()))))"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "(()()(((())))(()(())(((())(()(()))((()()))))(()(()))((()()))))()"
+   ],
+   "expected": [
+    7
+   ]
+  },
+  {
+   "input": [
+    "((()()(((())))(()(())))())((()()))"
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "input": [
+    "(()()(((())((()()(((())))(()(())))())(((()))))(()(()))))()"
+   ],
+   "expected": [
+    9
+   ]
+  },
+  {
+   "input": [
+    "()(()()(((())))(()(())(((())(()(()))((()()))))(()(()))((()()))))()((()))"
+   ],
+   "expected": [
+    7
+   ]
+  },
+  {
+   "input": [
+    "((()(())((()(()))((()())))))"
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "input": [
+    "((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))"
+   ],
+   "expected": [
+    11
+   ]
+  },
+  {
+   "input": [
+    "((((((())(())))())((()()()(()(((()(()))))))))()(((())(()(()))((()()()))()))((()))()(()))()"
+   ],
+   "expected": [
+    10
+   ]
+  },
+  {
+   "input": [
+    "()()()()()()"
+   ],
+   "expected": [
+    1
+   ]
+  },
+  {
+   "input": [
+    "((((((()))(()()((()))))(()))))"
+   ],
+   "expected": [
+    8
+   ]
+  },
+  {
+   "input": [
+    "(((())))"
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    "((()())()())"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "()()()()()"
+   ],
+   "expected": [
+    1
+   ]
+  },
+  {
+   "input": [
+    "((((())()))()(()))(())"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "((())()()()((((())(())))))"
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "input": [
+    "(((((((()()()((()))(())()((()))((()())(())))))))()())()())"
+   ],
+   "expected": [
+    10
+   ]
+  },
+  {
+   "input": [
+    "((((())())))(())(())"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "()(((())))"
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    "(((((((())))))))"
+   ],
+   "expected": [
+    8
+   ]
+  },
+  {
+   "input": [
+    "(((((()(((()))))(()))()()())(())))()(())(())"
+   ],
+   "expected": [
+    9
+   ]
+  },
+  {
+   "input": [
+    "((())())()()"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "((())()()((((())(())))))"
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "input": [
+    "(()(())()())"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "((((())(())))()()())((()))(())"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "((()))()()()"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "((((())())))(())"
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    "(((((((((((((((())))))))))))))))"
+   ],
+   "expected": [
+    16
+   ]
+  },
+  {
+   "input": [
+    "((((((((((((())()()()))()))))(()))(())))))"
+   ],
+   "expected": [
+    13
+   ]
+  },
+  {
+   "input": [
+    "(((((((())((((())(())))))))())))()"
+   ],
+   "expected": [
+    11
+   ]
+  },
+  {
+   "input": [
+    "((((())((())))()(())))"
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "input": [
+    "((((((((((()))))))((()))()))))"
+   ],
+   "expected": [
+    11
+   ]
+  },
+  {
+   "input": [
+    "(()(())())"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "()"
+   ],
+   "expected": [
+    1
+   ]
+  },
+  {
+   "input": [
+    "((((((((((())))))))((()))((((((((())((((())(())))(((()()((())((()))(()((((()))()())))))())((((())))((()((((((())))))))))())))))()((((())))))))))))"
+   ],
+   "expected": [
+    22
+   ]
+  },
+  {
+   "input": [
+    "((((((((()(()))))))(((()))()))))"
+   ],
+   "expected": [
+    10
+   ]
+  },
+  {
+   "input": [
+    "((((((((((((((()))))))((()))()))))))))"
+   ],
+   "expected": [
+    15
+   ]
+  },
+  {
+   "input": [
+    "((((((((((((((()))))))((()))())((((((((()(()))))))(((()))())))))))))))"
+   ],
+   "expected": [
+    17
+   ]
+  },
+  {
+   "input": [
+    "((((())())(((((((())((((())(()))))(((()()((())((()))(()((((()))()())))))())((((())))((()((((((())))))))))())))))()((((()))))))))(())(())"
+   ],
+   "expected": [
+    19
+   ]
+  },
+  {
+   "input": [
+    "((((())((()))())(())))"
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "input": [
+    "((())()())"
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    "()()()()()((((((((((()))))))((()))()))))()"
+   ],
+   "expected": [
+    11
+   ]
+  },
+  {
+   "input": [
+    "((((((((((())))))((()))))(()))))"
+   ],
+   "expected": [
+    11
+   ]
+  },
+  {
+   "input": [
+    "((((((((((())))))))((()))((((((((())((((())(())))(((()()((())((()))(()((((()))()())))))())((((()))))((()(((((((())))))))))())))))()((((())))))))))))"
+   ],
+   "expected": [
+    22
+   ]
+  },
+  {
+   "input": [
+    "((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()((((()))))))))))((((((()()()((()))(())()(((((())))))))))))"
+   ],
+   "expected": [
+    12
+   ]
+  },
+  {
+   "input": [
+    "(((((()()()((()))(())()((()))())))))(()((((((((((()))))))((())))))))"
+   ],
+   "expected": [
+    12
+   ]
+  },
+  {
+   "input": [
+    "((((((()))(()()((())))))))"
+   ],
+   "expected": [
+    8
+   ]
+  },
+  {
+   "input": [
+    "(((((((()))))(()))))"
+   ],
+   "expected": [
+    8
+   ]
+  },
+  {
+   "input": [
+    "()()()()"
+   ],
+   "expected": [
+    1
+   ]
+  },
+  {
+   "input": [
+    "(((((()()()((()))(())()((()))((()())((((((()))(()()((()))))(()))))(())))))))"
+   ],
+   "expected": [
+    14
+   ]
+  },
+  {
+   "input": [
+    "((((((()))(()()((())(((((()()()((()))(())()((()))((()())(())))))))))))))"
+   ],
+   "expected": [
+    14
+   ]
+  },
+  {
+   "input": [
+    "(((())((((((()(()))))))((((((((((((()))))))((())(()))())))((()))))))((()))))"
+   ],
+   "expected": [
+    16
+   ]
+  },
+  {
+   "input": [
+    "((((((((()(())))()))(((())))()))))"
+   ],
+   "expected": [
+    10
+   ]
+  },
+  {
+   "input": [
+    "((((((((((()))))))((()))())))((())()()))"
+   ],
+   "expected": [
+    11
+   ]
+  },
+  {
+   "input": [
+    "(((((((())((((())(())))(((()()((())((()))(()(((((()))()())))))))((((())))((()((((((())))))))))())))))())((((()))))))"
+   ],
+   "expected": [
+    18
+   ]
+  },
+  {
+   "input": [
+    "(((((((((())((((())(())))(((()()((())((()))(()((((()))()())))))())((((())))((()((((((())))))))))())))))()((((()))))))((((())())))(())(())((((((((()))))))((())))())))((())()()))"
+   ],
+   "expected": [
+    20
+   ]
+  }
+ ]
+}

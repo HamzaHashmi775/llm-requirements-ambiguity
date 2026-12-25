@@ -1,0 +1,3199 @@
+{
+ "id": "R11",
+ "task": "Intersperse a delimiter",
+ "task_id": "HumanEval/5",
+ "pair": [
+  "S",
+  "M"
+ ],
+ "kind": "io",
+ "entry_point": "intersperse",
+ "original_prompt": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    \"\"\"\n",
+ "reference_solution": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n\n\n    res = []\n    for i in range(len(numbers)):\n        res.append(numbers[i])\n        if i != len(numbers) - 1:\n            res.append(delimeter)\n    return res\n\n",
+ "single_type_exemplars": {
+  "Lexical": {
+   "prompt": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Integrate a number 'delimeter' between every two consecutive elements of input list `numbers'\n    \"\"\"",
+   "explanation": "\"Integrate\": Could mean to combine things to form a whole, or to incorporate into a larger structure. Ambiguous here, as it might imply a merging or mathematical operation involving the delimiter and the list elements, rather than simply placing the delimiter between them."
+  },
+  "Syntactic": {
+   "prompt": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of the input list 'numbers'\n    \"\"\"",
+   "explanation": "Ambiguous phrase \"between every two consecutive elements\": it is unclear whether the delimeter should be inserted (1) strictly between pairs (resulting in no delimeter after last element) or (2) after every element except the last (which would require a trailing delimeter in some interpretations). The current implementation follows interpretation (1)."
+  },
+  "Semantic": {
+   "prompt": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every pair of consecutive elements of input list `numbers`\n    \"\"\"",
+   "explanation": "The phrase \"pair of consecutive elements\" is semantically ambiguous—it can mean (A) elements that are adjacent to each other in sequence (e.g., insert the delimiter between each pair of adjacent elements in [1, 2, 3] to get [1, 4, 2, 4, 3]), or (B) pairs formed from any two consecutive elements without necessarily being adjacent (e.g., considering [1, 2, 3, 4] as pairs (1, 2), (2, 3), and (3, 4) and inserting the delimiter between such pairs), each interpretation leading to different outcomes."
+  },
+  "Vagueness": {
+   "prompt": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between some elements of input list `numbers'\n    \"\"\"",
+   "explanation": "The ambiguity arises from the phrase \"between some elements\", which lacks a clear definition, leading different implementers to interpret where to insert the delimiter based on their own understanding.\n\nAmbiguous Explanation:\nThe modified \"Insert a number 'delimeter' between some elements\" phrase obscures whether the delimeter is to be inserted between all consecutive elements or only certain, undefined ones, allowing developers to implement different behaviors based on their interpretation."
+  }
+ },
+ "atol": 0,
+ "n_base": 3,
+ "tests": [
+  {
+   "input": [
+    [],
+    7
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     5,
+     6,
+     3,
+     2
+    ],
+    8
+   ],
+   "expected": [
+    5,
+    8,
+    6,
+    8,
+    3,
+    8,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     2,
+     2
+    ],
+    2
+   ],
+   "expected": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2,
+    0,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     4,
+     6,
+     8
+    ],
+    1
+   ],
+   "expected": [
+    2,
+    1,
+    4,
+    1,
+    6,
+    1,
+    8
+   ]
+  },
+  {
+   "input": [
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    7
+   ],
+   "expected": [
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     10
+    ],
+    5
+   ],
+   "expected": [
+    10
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     7
+    ],
+    2
+   ],
+   "expected": [
+    5,
+    2,
+    7
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     3,
+     5,
+     7
+    ],
+    4
+   ],
+   "expected": [
+    1,
+    4,
+    3,
+    4,
+    5,
+    4,
+    7
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3
+    ],
+    1
+   ],
+   "expected": [
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     10,
+     15
+    ],
+    0
+   ],
+   "expected": [
+    5,
+    0,
+    10,
+    0,
+    15
+   ]
+  },
+  {
+   "input": [
+    [
+     0,
+     0,
+     0
+    ],
+    7
+   ],
+   "expected": [
+    0,
+    7,
+    0,
+    7,
+    0
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     9,
+     5,
+     6
+    ],
+    3
+   ],
+   "expected": [
+    1,
+    3,
+    9,
+    3,
+    5,
+    3,
+    6
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3
+    ],
+    0
+   ],
+   "expected": [
+    2,
+    0,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     0,
+     0,
+     0
+    ],
+    8
+   ],
+   "expected": [
+    0,
+    8,
+    0,
+    8,
+    0
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     2
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    0,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     7
+    ],
+    2
+   ],
+   "expected": [
+    7
+   ]
+  },
+  {
+   "input": [
+    [
+     3
+    ],
+    1
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     7
+    ],
+    3
+   ],
+   "expected": [
+    5,
+    3,
+    7
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     7
+    ],
+    5
+   ],
+   "expected": [
+    5,
+    5,
+    7
+   ]
+  },
+  {
+   "input": [
+    [],
+    2
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    7
+   ],
+   "expected": [
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9,
+    7,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     7
+    ],
+    15
+   ],
+   "expected": [
+    5,
+    15,
+    7
+   ]
+  },
+  {
+   "input": [
+    [
+     3
+    ],
+    0
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     9,
+     5,
+     6,
+     5
+    ],
+    3
+   ],
+   "expected": [
+    1,
+    3,
+    9,
+    3,
+    5,
+    3,
+    6,
+    3,
+    5
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     2
+    ],
+    1
+   ],
+   "expected": [
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     0,
+     0,
+     0,
+     -1
+    ],
+    7
+   ],
+   "expected": [
+    0,
+    7,
+    0,
+    7,
+    0,
+    7,
+    -1
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     9
+    ],
+    15
+   ],
+   "expected": [
+    7,
+    15,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     2,
+     -46
+    ],
+    0
+   ],
+   "expected": [
+    2,
+    0,
+    3,
+    0,
+    2,
+    0,
+    -46
+   ]
+  },
+  {
+   "input": [
+    [],
+    1
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     3
+    ],
+    7
+   ],
+   "expected": [
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     5,
+     10,
+     -5,
+     2
+    ],
+    -8
+   ],
+   "expected": [
+    -2,
+    -8,
+    5,
+    -8,
+    10,
+    -8,
+    -5,
+    -8,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     2,
+     5,
+     1,
+     9
+    ],
+    0
+   ],
+   "expected": [
+    3,
+    0,
+    6,
+    0,
+    2,
+    0,
+    5,
+    0,
+    1,
+    0,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     3,
+     6,
+     8,
+     4,
+     2,
+     1
+    ],
+    -1
+   ],
+   "expected": [
+    7,
+    -1,
+    3,
+    -1,
+    6,
+    -1,
+    8,
+    -1,
+    4,
+    -1,
+    2,
+    -1,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    1,
+    4,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    4
+   ],
+   "expected": [
+    1,
+    4,
+    2,
+    4,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4
+    ],
+    4
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -1,
+     -2,
+     -3
+    ],
+    -4
+   ],
+   "expected": [
+    -1,
+    -4,
+    -2,
+    -4,
+    -3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    1,
+    10000,
+    2,
+    10000,
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [],
+    8
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     4
+    ],
+    -8
+   ],
+   "expected": [
+    3,
+    -8,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     2,
+     5,
+     1,
+     9
+    ],
+    1
+   ],
+   "expected": [
+    3,
+    1,
+    6,
+    1,
+    2,
+    1,
+    5,
+    1,
+    1,
+    1,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     5,
+     10,
+     -5,
+     2
+    ],
+    -7
+   ],
+   "expected": [
+    -2,
+    -7,
+    5,
+    -7,
+    10,
+    -7,
+    -5,
+    -7,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     2,
+     3,
+     5,
+     1
+    ],
+    -1
+   ],
+   "expected": [
+    3,
+    -1,
+    6,
+    -1,
+    2,
+    -1,
+    3,
+    -1,
+    5,
+    -1,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    -5
+   ],
+   "expected": [
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     4
+    ],
+    -5
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    1,
+    10000,
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    2,
+    10000,
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     3,
+     4
+    ],
+    -8
+   ],
+   "expected": [
+    -2,
+    -8,
+    3,
+    -8,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     5,
+     10,
+     -5,
+     2,
+     5
+    ],
+    5
+   ],
+   "expected": [
+    -2,
+    5,
+    5,
+    5,
+    10,
+    5,
+    -5,
+    5,
+    2,
+    5,
+    5
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     4
+    ],
+    -5
+   ],
+   "expected": [
+    4,
+    -5,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     3,
+     4,
+     1
+    ],
+    6
+   ],
+   "expected": [
+    1,
+    6,
+    3,
+    6,
+    4,
+    6,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    6
+   ],
+   "expected": [
+    1,
+    6,
+    2,
+    6,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     5,
+     1,
+     9
+    ],
+    0
+   ],
+   "expected": [
+    3,
+    0,
+    6,
+    0,
+    5,
+    0,
+    1,
+    0,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     2,
+     5,
+     10,
+     -5,
+     2
+    ],
+    -7
+   ],
+   "expected": [
+    -2,
+    -7,
+    2,
+    -7,
+    5,
+    -7,
+    10,
+    -7,
+    -5,
+    -7,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    -5
+   ],
+   "expected": [
+    7,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     7,
+     5,
+     1,
+     9
+    ],
+    9
+   ],
+   "expected": [
+    3,
+    9,
+    7,
+    9,
+    5,
+    9,
+    1,
+    9,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    9
+   ],
+   "expected": [
+    1,
+    9,
+    2,
+    9,
+    3,
+    9,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     2,
+     4
+    ],
+    -8
+   ],
+   "expected": [
+    3,
+    -8,
+    2,
+    -8,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     4
+    ],
+    5
+   ],
+   "expected": [
+    2,
+    5,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    -5
+   ],
+   "expected": [
+    7,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     7,
+     5,
+     6,
+     1,
+     9
+    ],
+    9
+   ],
+   "expected": [
+    3,
+    9,
+    7,
+    9,
+    5,
+    9,
+    6,
+    9,
+    1,
+    9,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     4
+    ],
+    10001
+   ],
+   "expected": [
+    2,
+    10001,
+    3,
+    10001,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     2,
+     4,
+     4
+    ],
+    -8
+   ],
+   "expected": [
+    -2,
+    -8,
+    2,
+    -8,
+    4,
+    -8,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     4
+    ],
+    -4
+   ],
+   "expected": [
+    4,
+    -4,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    -3
+   ],
+   "expected": [
+    7,
+    -3,
+    1,
+    -3,
+    1,
+    -3,
+    1,
+    -3,
+    1,
+    -3,
+    1,
+    -3,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     3,
+     4
+    ],
+    5
+   ],
+   "expected": [
+    3,
+    5,
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     7,
+     2,
+     1,
+     9
+    ],
+    1
+   ],
+   "expected": [
+    3,
+    1,
+    7,
+    1,
+    2,
+    1,
+    1,
+    1,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     6,
+     3,
+     7,
+     5,
+     1,
+     9,
+     3
+    ],
+    7
+   ],
+   "expected": [
+    6,
+    7,
+    3,
+    7,
+    7,
+    7,
+    5,
+    7,
+    1,
+    7,
+    9,
+    7,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    9999
+   ],
+   "expected": [
+    1,
+    9999,
+    2,
+    9999,
+    3,
+    9999,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     7,
+     5,
+     7,
+     9
+    ],
+    9
+   ],
+   "expected": [
+    3,
+    9,
+    7,
+    9,
+    5,
+    9,
+    7,
+    9,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     6,
+     3,
+     7,
+     7,
+     1,
+     9,
+     3
+    ],
+    7
+   ],
+   "expected": [
+    6,
+    7,
+    3,
+    7,
+    7,
+    7,
+    7,
+    7,
+    1,
+    7,
+    9,
+    7,
+    3
+   ]
+  },
+  {
+   "input": [
+    [],
+    -5
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    10000
+   ],
+   "expected": [
+    1,
+    10000,
+    1,
+    10000,
+    1,
+    10000,
+    1,
+    10000,
+    1,
+    10000,
+    1,
+    10000,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     -4,
+     6,
+     5,
+     1,
+     9
+    ],
+    1
+   ],
+   "expected": [
+    3,
+    1,
+    -4,
+    1,
+    6,
+    1,
+    5,
+    1,
+    1,
+    1,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     3,
+     6,
+     8,
+     4,
+     2,
+     1
+    ],
+    10
+   ],
+   "expected": [
+    7,
+    10,
+    3,
+    10,
+    6,
+    10,
+    8,
+    10,
+    4,
+    10,
+    2,
+    10,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     7,
+     2,
+     1,
+     9
+    ],
+    2
+   ],
+   "expected": [
+    -2,
+    2,
+    7,
+    2,
+    2,
+    2,
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     15,
+     63,
+     2,
+     -2,
+     5,
+     9,
+     100,
+     5,
+     -9
+    ],
+    8
+   ],
+   "expected": [
+    5,
+    8,
+    15,
+    8,
+    63,
+    8,
+    2,
+    8,
+    -2,
+    8,
+    5,
+    8,
+    9,
+    8,
+    100,
+    8,
+    5,
+    8,
+    -9
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4,
+     4
+    ],
+    6
+   ],
+   "expected": [
+    1,
+    6,
+    2,
+    6,
+    4,
+    6,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     4
+    ],
+    -5
+   ],
+   "expected": [
+    3,
+    -5,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     5,
+     1,
+     9,
+     6,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    3,
+    0,
+    6,
+    0,
+    5,
+    0,
+    1,
+    0,
+    9,
+    0,
+    6,
+    0,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     7
+    ],
+    -5
+   ],
+   "expected": [
+    7,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    1,
+    -5,
+    7
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    -6
+   ],
+   "expected": [
+    1,
+    -6,
+    1,
+    -6,
+    1,
+    -6,
+    1,
+    -6,
+    1,
+    -6,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    -4
+   ],
+   "expected": [
+    7,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     7,
+     2,
+     1,
+     -1
+    ],
+    2
+   ],
+   "expected": [
+    -2,
+    2,
+    7,
+    2,
+    2,
+    2,
+    1,
+    2,
+    -1
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     5,
+     1,
+     9,
+     6,
+     1
+    ],
+    10001
+   ],
+   "expected": [
+    3,
+    10001,
+    6,
+    10001,
+    5,
+    10001,
+    1,
+    10001,
+    9,
+    10001,
+    6,
+    10001,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     -4,
+     -4,
+     6,
+     5,
+     1,
+     9
+    ],
+    1
+   ],
+   "expected": [
+    -4,
+    1,
+    -4,
+    1,
+    6,
+    1,
+    5,
+    1,
+    1,
+    1,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     -6,
+     4
+    ],
+    4
+   ],
+   "expected": [
+    -6,
+    4,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -4,
+     -4,
+     6,
+     5,
+     1,
+     9
+    ],
+    2
+   ],
+   "expected": [
+    -4,
+    2,
+    -4,
+    2,
+    6,
+    2,
+    5,
+    2,
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     63,
+     3
+    ],
+    10000
+   ],
+   "expected": [
+    3,
+    10000,
+    63,
+    10000,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     63,
+     3,
+     3
+    ],
+    10000
+   ],
+   "expected": [
+    3,
+    10000,
+    63,
+    10000,
+    3,
+    10000,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     4
+    ],
+    63
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     5,
+     1,
+     9,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    3,
+    0,
+    6,
+    0,
+    5,
+    0,
+    1,
+    0,
+    9,
+    0,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3,
+     2
+    ],
+    2
+   ],
+   "expected": [
+    4,
+    2,
+    1,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     -2,
+     2,
+     4,
+     4
+    ],
+    -7
+   ],
+   "expected": [
+    -2,
+    -7,
+    2,
+    -7,
+    4,
+    -7,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     3,
+     6,
+     8,
+     4,
+     2,
+     2
+    ],
+    10
+   ],
+   "expected": [
+    7,
+    10,
+    3,
+    10,
+    6,
+    10,
+    8,
+    10,
+    4,
+    10,
+    2,
+    10,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     15,
+     63,
+     2,
+     -2,
+     5,
+     9,
+     100,
+     5,
+     -9,
+     100
+    ],
+    8
+   ],
+   "expected": [
+    5,
+    8,
+    15,
+    8,
+    63,
+    8,
+    2,
+    8,
+    -2,
+    8,
+    5,
+    8,
+    9,
+    8,
+    100,
+    8,
+    5,
+    8,
+    -9,
+    8,
+    100
+   ]
+  },
+  {
+   "input": [
+    [
+     15,
+     63,
+     2,
+     -2,
+     5,
+     -93,
+     100,
+     5,
+     -9
+    ],
+    9
+   ],
+   "expected": [
+    15,
+    9,
+    63,
+    9,
+    2,
+    9,
+    -2,
+    9,
+    5,
+    9,
+    -93,
+    9,
+    100,
+    9,
+    5,
+    9,
+    -9
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    -4
+   ],
+   "expected": [
+    7,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    1,
+    -4,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     4,
+     4
+    ],
+    -5
+   ],
+   "expected": [
+    4,
+    -5,
+    4,
+    -5,
+    4
+   ]
+  },
+  {
+   "input": [
+    [],
+    4
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     4
+    ],
+    8
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     9,
+     3
+    ],
+    6
+   ],
+   "expected": [
+    9,
+    6,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     5
+    ],
+    5
+   ],
+   "expected": [
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    4
+   ],
+   "expected": [
+    1,
+    4,
+    1,
+    4,
+    2,
+    4,
+    2,
+    4,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     3,
+     2
+    ],
+    3
+   ],
+   "expected": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "input": [
+    [],
+    0
+   ],
+   "expected": []
+  },
+  {
+   "input": [
+    [
+     5
+    ],
+    2
+   ],
+   "expected": [
+    5
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     4
+    ],
+    1
+   ],
+   "expected": [
+    2,
+    1,
+    3,
+    1,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    5
+   ],
+   "expected": [
+    5,
+    5,
+    6,
+    5,
+    7,
+    5,
+    8
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4,
+     4
+    ],
+    3
+   ],
+   "expected": [
+    1,
+    3,
+    2,
+    3,
+    4,
+    3,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3,
+     4,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2,
+    0,
+    3,
+    0,
+    4,
+    0,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4,
+     4
+    ],
+    2
+   ],
+   "expected": [
+    1,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     3,
+     6,
+     8,
+     4,
+     2,
+     1,
+     3
+    ],
+    -1
+   ],
+   "expected": [
+    7,
+    -1,
+    3,
+    -1,
+    6,
+    -1,
+    8,
+    -1,
+    4,
+    -1,
+    2,
+    -1,
+    1,
+    -1,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    1,
+    4,
+    1,
+    4,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     6,
+     2,
+     5,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    3,
+    0,
+    6,
+    0,
+    2,
+    0,
+    5,
+    0,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     -1,
+     1,
+     -2,
+     -3
+    ],
+    -3
+   ],
+   "expected": [
+    -1,
+    -3,
+    1,
+    -3,
+    -2,
+    -3,
+    -3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   "expected": [
+    1,
+    4,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3,
+     3
+    ],
+    7
+   ],
+   "expected": [
+    4,
+    7,
+    1,
+    7,
+    2,
+    7,
+    3,
+    7,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     10,
+     -2,
+     5,
+     10,
+     -5,
+     2,
+     10
+    ],
+    -8
+   ],
+   "expected": [
+    10,
+    -8,
+    -2,
+    -8,
+    5,
+    -8,
+    10,
+    -8,
+    -5,
+    -8,
+    2,
+    -8,
+    10
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     4
+    ],
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3
+    ],
+    6
+   ],
+   "expected": [
+    4,
+    6,
+    1,
+    6,
+    2,
+    6,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     4,
+     4
+    ],
+    -2
+   ],
+   "expected": [
+    1,
+    -2,
+    1,
+    -2,
+    4,
+    -2,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3,
+     3,
+     4
+    ],
+    3
+   ],
+   "expected": [
+    4,
+    3,
+    1,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -1,
+     -2,
+     -3
+    ],
+    2
+   ],
+   "expected": [
+    -1,
+    2,
+    -2,
+    2,
+    -3
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3,
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    4,
+    10000,
+    1,
+    10000,
+    2,
+    10000,
+    3,
+    10000,
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     1,
+     2,
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    3,
+    10000,
+    1,
+    10000,
+    2,
+    10000,
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     4,
+     4,
+     4
+    ],
+    3
+   ],
+   "expected": [
+    3,
+    3,
+    4,
+    3,
+    4,
+    3,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -1,
+     -2,
+     -3,
+     -3
+    ],
+    2
+   ],
+   "expected": [
+    -1,
+    2,
+    -2,
+    2,
+    -3,
+    2,
+    -3
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     2,
+     3,
+     4
+    ],
+    10000
+   ],
+   "expected": [
+    3,
+    10000,
+    2,
+    10000,
+    3,
+    10000,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     -48,
+     4,
+     1,
+     2,
+     3
+    ],
+    3
+   ],
+   "expected": [
+    -48,
+    3,
+    4,
+    3,
+    1,
+    3,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     -8,
+     3,
+     4
+    ],
+    -48
+   ],
+   "expected": [
+    3,
+    -48,
+    -8,
+    -48,
+    3,
+    -48,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     1,
+     2,
+     3,
+     3,
+     -5
+    ],
+    10000
+   ],
+   "expected": [
+    4,
+    10000,
+    1,
+    10000,
+    2,
+    10000,
+    3,
+    10000,
+    3,
+    10000,
+    -5
+   ]
+  },
+  {
+   "input": [
+    [
+     -22,
+     1,
+     2,
+     18
+    ],
+    5
+   ],
+   "expected": [
+    -22,
+    5,
+    1,
+    5,
+    2,
+    5,
+    18
+   ]
+  },
+  {
+   "input": [
+    [
+     7,
+     3,
+     6,
+     8,
+     4,
+     2,
+     1,
+     3,
+     4
+    ],
+    -1
+   ],
+   "expected": [
+    7,
+    -1,
+    3,
+    -1,
+    6,
+    -1,
+    8,
+    -1,
+    4,
+    -1,
+    2,
+    -1,
+    1,
+    -1,
+    3,
+    -1,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4
+    ],
+    -1
+   ],
+   "expected": [
+    1,
+    -1,
+    2,
+    -1,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4
+    ],
+    9
+   ],
+   "expected": [
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4,
+     4,
+     1
+    ],
+    2
+   ],
+   "expected": [
+    1,
+    2,
+    2,
+    2,
+    4,
+    2,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2,
+    0,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     4,
+     4,
+     4
+    ],
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     2,
+     3
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     -8,
+     4,
+     4
+    ],
+    -48
+   ],
+   "expected": [
+    3,
+    -48,
+    -8,
+    -48,
+    4,
+    -48,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     2,
+     3,
+     4
+    ],
+    4
+   ],
+   "expected": [
+    2,
+    4,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     2,
+     3,
+     4,
+     3
+    ],
+    19
+   ],
+   "expected": [
+    3,
+    19,
+    2,
+    19,
+    3,
+    19,
+    4,
+    19,
+    3
+   ]
+  },
+  {
+   "input": [
+    [
+     10,
+     -2,
+     5,
+     10,
+     -5,
+     2,
+     10
+    ],
+    -9
+   ],
+   "expected": [
+    10,
+    -9,
+    -2,
+    -9,
+    5,
+    -9,
+    10,
+    -9,
+    -5,
+    -9,
+    2,
+    -9,
+    10
+   ]
+  },
+  {
+   "input": [
+    [
+     -1,
+     1,
+     -2,
+     -2,
+     -3
+    ],
+    10000
+   ],
+   "expected": [
+    -1,
+    10000,
+    1,
+    10000,
+    -2,
+    10000,
+    -2,
+    10000,
+    -3
+   ]
+  },
+  {
+   "input": [
+    [
+     -22,
+     1,
+     2,
+     18,
+     1
+    ],
+    5
+   ],
+   "expected": [
+    -22,
+    5,
+    1,
+    5,
+    2,
+    5,
+    18,
+    5,
+    1
+   ]
+  },
+  {
+   "input": [
+    [
+     3,
+     -8,
+     3,
+     4,
+     -8
+    ],
+    -48
+   ],
+   "expected": [
+    3,
+    -48,
+    -8,
+    -48,
+    3,
+    -48,
+    4,
+    -48,
+    -8
+   ]
+  },
+  {
+   "input": [
+    [
+     -22,
+     1,
+     2,
+     -52
+    ],
+    5
+   ],
+   "expected": [
+    -22,
+    5,
+    1,
+    5,
+    2,
+    5,
+    -52
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     4,
+     4
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2,
+    0,
+    4,
+    0,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     2,
+     -9,
+     4,
+     4
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    2,
+    0,
+    -9,
+    0,
+    4,
+    0,
+    4
+   ]
+  },
+  {
+   "input": [
+    [
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    0
+   ],
+   "expected": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1
+   ]
+  }
+ ]
+}

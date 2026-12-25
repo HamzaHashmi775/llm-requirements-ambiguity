@@ -1,0 +1,67 @@
+{
+ "id": "R10",
+ "task": "Calculate mean absolute deviation",
+ "task_id": "HumanEval/4",
+ "pair": [
+  "S",
+  "M"
+ ],
+ "original_prompt": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    \"\"\"\n",
+ "ambiguous_prompt": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" Calculate Mean Absolute Deviation around the mean of the dataset, comparing each element \"\n    \"with the centerpoint and then averaging the absolute differences.\n    \"\"\"\n",
+ "judge_passed": null,
+ "iterations_used": 0,
+ "source": "manual_reinjection",
+ "explanation": {
+  "ambiguities": [
+   {
+    "type": "Syntactic",
+    "span": "comparing each element with the centerpoint",
+    "explanation": "This could mean each element against the mean or every pair of elements.",
+    "intended_reading": "Compare each element with the mean.",
+    "alternative_reading": "Compare all pairs of elements with one another.",
+    "alternative_implementation": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    differences = [abs(a - b) for i, a in enumerate(numbers) for b in numbers[i + 1:]]\n    return sum(differences) / len(differences) if differences else 0.0\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 778,
+     "n_tests": 788,
+     "first_witness": [
+      [
+       1.0,
+       2.0,
+       3.0
+      ]
+     ]
+    }
+   },
+   {
+    "type": "Semantic",
+    "span": "dataset",
+    "explanation": "Dataset could be a list preserving duplicates or a set with unique values.",
+    "intended_reading": "Include duplicate values as separate observations.",
+    "alternative_reading": "Remove duplicate values before calculating.",
+    "alternative_implementation": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    unique = list(dict.fromkeys(numbers))\n    mean = sum(unique) / len(unique)\n    return sum(abs(x - mean) for x in unique) / len(unique)\n",
+    "divergence_check": {
+     "verified": true,
+     "n_diverging_tests": 541,
+     "n_tests": 788,
+     "first_witness": [
+      [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       9.232092283615625
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "history": [],
+ "status": "approved",
+ "human_review": {
+  "approved": true,
+  "notes": "Approved by the user for the 19-task benchmark run."
+ },
+ "rejected_attempts": []
+}

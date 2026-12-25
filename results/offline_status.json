@@ -1,0 +1,28 @@
+{
+ "subset": "heval",
+ "requirements": 19,
+ "original_records": 19,
+ "combined_records": 19,
+ "human_approval_status": "approved",
+ "verified_witnesses": "26/26",
+ "pair_counts": {
+  "LM": 4,
+  "LS": 3,
+  "LV": 2,
+  "SM": 3,
+  "SV": 4,
+  "MV": 3
+ },
+ "type_counts": {
+  "Lexical": 9,
+  "Syntactic": 10,
+  "Semantic": 10,
+  "Vagueness": 9
+ },
+ "generation_status": "blocked",
+ "generation_blocker": "Claude Code is not logged in",
+ "existing_generation_records": 120,
+ "existing_generation_scope": "R1-R6",
+ "result_status": "R1-R6 evaluated offline; R7-R19 not generated or evaluated",
+ "recognition_status": "not rerun for R7-R19"
+}
